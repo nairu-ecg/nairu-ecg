@@ -1578,13 +1578,6 @@
           <polyline points="15 9 18 12 15 15"></polyline>
         </svg>
       </button>
-
-      <button id="btn-labels" class="btn" type="button" title="Toggle waveform labels" aria-label="Waveform Labels Off">
-        <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-          <line x1="7" y1="7" x2="7.01" y2="7"></line>
-        </svg>
-      </button>
     </div>
   </header>
 
@@ -1947,7 +1940,6 @@
         isPaused: false,
         soundEnabled: false,
         gridTheme: "dark",
-        showLabels: false,
         showCalipers: false,
         marchOut: false,
         searchQuery: "",
@@ -2003,7 +1995,7 @@
           "btn-pause", "pause-icon",
           "btn-sound", "sound-icon",
           "btn-grid", "grid-icon",
-          "btn-calipers", "btn-labels",
+          "btn-calipers",
           "workstation", "rhythm-sidebar", "rhythm-count", "rhythm-search", "rhythm-list",
           "center-stage", "idle-ambient-hud", "idle-acuity-pill", "idle-rhythm-title", "idle-pearl-line",
           "idle-ring-fill", "idle-countdown", "idle-reel-strip",
@@ -2472,66 +2464,6 @@
         return gridCacheCanvas;
       }
 
-      function drawWaveformLabels(ctx, width, height, activeTime, rhythmId, hr, isDark) {
-        const locked = state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered;
-        if (!state.showLabels || locked) return;
-        if (["asystole", "vfib", "tdp", "vtach", "ivr", "aivr"].includes(rhythmId)) return;
-
-        const rr = 60 / Math.max(20, hr || 72);
-        const baselineY = height * 0.56;
-        const mvToPx = Math.min(height * 0.25, 92);
-        const firstBeat = Math.floor(activeTime / rr) - 1;
-        const lastBeat = Math.ceil((activeTime + WINDOW_SECONDS) / rr) + 1;
-
-        ctx.save();
-        ctx.font = '700 10px "JetBrains Mono", monospace';
-        ctx.textAlign = "center";
-        ctx.textBaseline = "bottom";
-
-        const labelColor = isDark ? "#7DD3FC" : "#0284C7";
-        const tColor = isDark ? "#FCD34D" : "#D97706";
-        const qrsColor = isDark ? "#6EE7B7" : "#059669";
-
-        for (let b = firstBeat; b <= lastBeat; b++) {
-          const bStart = b * rr;
-          if (isPVCBeat(b, rhythmId)) {
-            const tx = ((bStart + 0.21 - activeTime) / WINDOW_SECONDS) * width;
-            if (tx > 14 && tx < width - 14) {
-              ctx.fillStyle = isDark ? "#FCA5A5" : "#DC2626";
-              ctx.fillText("PVC", tx, baselineY - 1.38 * mvToPx - 6);
-            }
-            continue;
-          }
-
-          let qrsCenter = 0.32, pOffset = 0.16;
-          if (rhythmId === "av1") { qrsCenter = 0.40; pOffset = 0.29; }
-          else if (rhythmId === "svt") { qrsCenter = Math.min(0.14, rr * 0.42); }
-          else if (rhythmId === "sinus_tach") { qrsCenter = Math.min(0.24, rr * 0.44); pOffset = 0.14; }
-          else if (rhythmId === "sinus_brady") { qrsCenter = 0.34; pOffset = 0.16; }
-          else if (rhythmId === "junctional" || rhythmId === "accel_junctional") { qrsCenter = 0.36; pOffset = 0.10; }
-          else if (rhythmId === "jtach") { qrsCenter = Math.min(0.22, rr * 0.44); pOffset = 0.095; }
-
-          if (rhythmId !== "svt" && !["afib", "aflutter"].includes(rhythmId)) {
-            const px = ((bStart + (qrsCenter - pOffset) - activeTime) / WINDOW_SECONDS) * width;
-            if (px > 12 && px < width - 12) {
-              ctx.fillStyle = labelColor;
-              ctx.fillText("P", px, baselineY - 0.22 * mvToPx - 6);
-            }
-          }
-          const qx = ((bStart + qrsCenter - activeTime) / WINDOW_SECONDS) * width;
-          if (qx > 14 && qx < width - 14) {
-            ctx.fillStyle = qrsColor;
-            ctx.fillText("QRS", qx, baselineY - 1.24 * mvToPx - 6);
-          }
-          const tWaveX = ((bStart + qrsCenter + Math.min(0.22, rr * 0.32) - activeTime) / WINDOW_SECONDS) * width;
-          if (tWaveX > 12 && tWaveX < width - 12) {
-            ctx.fillStyle = tColor;
-            ctx.fillText("T", tWaveX, baselineY - 0.32 * mvToPx - 6);
-          }
-        }
-        ctx.restore();
-      }
-
       function drawCalipers(ctx, width, height) {
         if (!state.showCalipers) return;
         const xA = state.caliperA * width;
@@ -2661,7 +2593,6 @@
         ctx.stroke();
         ctx.restore();
 
-        drawWaveformLabels(ctx, width, height, activeTime, active.rhythmId, active.hr, isDark);
         drawCalipers(ctx, width, height);
       }
 
@@ -3319,7 +3250,6 @@
         } else {
           requestAnimationFrame(syncPearlTicker);
         }
-        updateHoverAndLabelLocks();
         renderECG();
       }
 
@@ -3338,19 +3268,11 @@
         }
       }
 
-      function updateHoverAndLabelLocks() {
-        const locked = state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered;
-        el["btn-labels"].disabled = locked;
-        el["btn-labels"].setAttribute("aria-label", locked ? "Waveform Labels Locked" : (state.showLabels ? "Waveform Labels On" : "Waveform Labels Off"));
-        el["btn-labels"].classList.toggle("btn-active-cyan", !locked && state.showLabels);
-      }
-
       function togglePause() {
         state.isPaused = !state.isPaused;
         state.lastFrameTs = null;
         if (state.isPaused) stopFlatlineTone();
         updatePauseUI();
-        updateHoverAndLabelLocks();
         renderECG();
       }
 
@@ -3637,8 +3559,6 @@
         state.hardSearchQuery = "";
         if (el["hard-search"]) el["hard-search"].value = "";
 
-        updateHoverAndLabelLocks();
-
         setTextCached(el["q-num"], String(state.quizIndex + 1));
         el["q-total-wrap"].classList.toggle("hidden", isEndless);
         if (!isEndless) {
@@ -3684,7 +3604,6 @@
       function handleAnswer(selectedId) {
         if (state.quizAnswered) return;
         state.quizAnswered = true;
-        updateHoverAndLabelLocks();
 
         const sc = state.currentScenario;
         const target = RHYTHM_MAP[sc.rhythmId];
@@ -3761,7 +3680,6 @@
       function showSummary() {
         state.quizPhase = "summary";
         updateHardLayoutClass();
-        updateHoverAndLabelLocks();
         el["quiz-active"].classList.add("hidden");
         el["quiz-setup"].classList.add("hidden");
         el["quiz-summary"].classList.remove("hidden");
@@ -3884,12 +3802,6 @@
           }
         });
 
-        el["btn-labels"].addEventListener("click", () => {
-          state.showLabels = !state.showLabels;
-          updateHoverAndLabelLocks();
-          renderECG();
-        });
-
         el["btn-calipers"].addEventListener("click", () => {
           state.showCalipers = !state.showCalipers;
           if (state.showCalipers) {
@@ -3897,29 +3809,29 @@
             state.lastFrameTs = null;
             stopFlatlineTone();
             updatePauseUI();
-            updateHoverAndLabelLocks();
           } else {
             state.isPaused = false;
             state.lastFrameTs = null;
             updatePauseUI();
-            updateHoverAndLabelLocks();
             scheduleLoop();
           }
           el["btn-calipers"].setAttribute("aria-label", state.showCalipers ? "Calipers On" : "Calipers Off");
           el["btn-calipers"].classList.toggle("btn-active-cyan", state.showCalipers);
           el["caliper-inline"].classList.toggle("hidden", !state.showCalipers);
-          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers);
+          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers && !state.caliperLocked);
+          el["monitor-bezel"].classList.toggle("caliper-grab", state.showCalipers && state.caliperLocked);
           renderECG();
-          requestAnimationFrame(syncPearlTicker);
         });
 
         el["btn-caliper-lock"].addEventListener("click", () => {
           state.caliperLocked = !state.caliperLocked;
           setTextCached(el["caliper-lock-label"], state.caliperLocked ? "Locked" : "Lock");
-          el["btn-caliper-lock"].classList.toggle("btn-active-amber", state.caliperLocked);
           el["caliper-lock-icon"].innerHTML = state.caliperLocked
             ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>'
             : '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+          el["btn-caliper-lock"].classList.toggle("btn-active-amber", state.caliperLocked);
+          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers && !state.caliperLocked);
+          el["monitor-bezel"].classList.toggle("caliper-grab", state.showCalipers && state.caliperLocked);
           renderECG();
         });
 
@@ -3937,90 +3849,23 @@
         });
 
         el["hr-slider"].addEventListener("input", (e) => {
-          state.simHR = Number(e.target.value);
-          setTextCached(el["hr-slider-val"], state.simHR + " BPM");
-          renderReferenceCard(state.simRhythmId);
-          renderECG();
-        });
-
-        el["btn-hr-reset"].addEventListener("click", () => {
-          const r = RHYTHM_MAP[state.simRhythmId];
-          if (r && r.hrAdjustable) {
-            state.simHR = r.defaultHR;
-            syncHRSlider(r);
-            renderReferenceCard(r.id);
+          const val = parseInt(e.target.value, 10);
+          if (!Number.isNaN(val)) {
+            state.simHR = val;
+            setTextCached(el["hr-slider-val"], val + " BPM");
+            renderReferenceCard(state.simRhythmId);
             renderECG();
           }
         });
 
-        const getCoords = (e) => {
-          const rect = el["monitor-bezel"].getBoundingClientRect();
-          const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
-          const cy = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
-          return {
-            frac: Math.max(0.01, Math.min(0.99, (cx - rect.left) / Math.max(1, rect.width))),
-            y: cy - rect.top
-          };
-        };
-
-        const applyCaliperDrag = (frac) => {
-          if (state.draggingCaliper === "A") {
-            state.caliperA = frac;
-          } else if (state.draggingCaliper === "B") {
-            state.caliperB = frac;
-          } else if (state.draggingCaliper === "BAR") {
-            const delta = frac - state.dragStartFrac;
-            const span = state.dragStartB - state.dragStartA;
-            let newA = state.dragStartA + delta;
-            let newB = newA + span;
-            if (Math.min(newA, newB) < 0.01) { const shift = 0.01 - Math.min(newA, newB); newA += shift; newB += shift; }
-            if (Math.max(newA, newB) > 0.99) { const shift = Math.max(newA, newB) - 0.99; newA -= shift; newB -= shift; }
-            state.caliperA = newA;
-            state.caliperB = newB;
-          }
-        };
-
-        el["monitor-bezel"].addEventListener("mousemove", (e) => {
-          if (!state.showCalipers || state.draggingCaliper) return;
-          const { frac, y } = getCoords(e);
-          const minF = Math.min(state.caliperA, state.caliperB);
-          const maxF = Math.max(state.caliperA, state.caliperB);
-          const nearBar = y >= 56 && y <= 92 && frac > minF + 0.015 && frac < maxF - 0.015;
-          el["monitor-bezel"].classList.toggle("caliper-grab", nearBar);
-          el["monitor-bezel"].classList.toggle("caliper-cursor", !nearBar);
+        el["btn-hr-reset"].addEventListener("click", () => {
+          const r = RHYTHM_MAP[state.simRhythmId];
+          if (!r || !r.hrAdjustable) return;
+          state.simHR = r.defaultHR;
+          syncHRSlider(r);
+          renderReferenceCard(r.id);
+          renderECG();
         });
-
-        const onDown = (e) => {
-          if (!state.showCalipers) return;
-          const { frac, y } = getCoords(e);
-          const minF = Math.min(state.caliperA, state.caliperB);
-          const maxF = Math.max(state.caliperA, state.caliperB);
-          const dA = Math.abs(frac - state.caliperA);
-          const dB = Math.abs(frac - state.caliperB);
-
-          if (state.caliperLocked || (y >= 52 && y <= 96 && frac > minF + 0.015 && frac < maxF - 0.015 && dA > 0.02 && dB > 0.02)) {
-            state.draggingCaliper = "BAR";
-            state.dragStartFrac = frac;
-            state.dragStartA = state.caliperA;
-            state.dragStartB = state.caliperB;
-            el["monitor-bezel"].classList.add("caliper-grabbing");
-          } else {
-            state.draggingCaliper = dA <= dB ? "A" : "B";
-            applyCaliperDrag(frac);
-          }
-          renderECG();
-        };
-
-        el["monitor-bezel"].addEventListener("mousedown", onDown);
-        window.addEventListener("mouseup", () => { state.draggingCaliper = null; el["monitor-bezel"].classList.remove("caliper-grabbing"); });
-        el["monitor-bezel"].addEventListener("touchstart", onDown, { passive: true });
-        window.addEventListener("touchmove", (e) => {
-          if (!state.showCalipers || !state.draggingCaliper) return;
-          if (e.cancelable) e.preventDefault();
-          applyCaliperDrag(getCoords(e).frac);
-          renderECG();
-        }, { passive: false });
-        window.addEventListener("touchend", () => { state.draggingCaliper = null; el["monitor-bezel"].classList.remove("caliper-grabbing"); });
 
         el["diff-grid"].querySelectorAll(".diff-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -4029,84 +3874,156 @@
             state.quizDifficulty = btn.dataset.diff;
           });
         });
-
         el["len-grid"].querySelectorAll(".len-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             el["len-grid"].querySelectorAll(".len-btn").forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
-            state.quizLength = btn.dataset.len === "endless" ? "endless" : Number(btn.dataset.len);
+            state.quizLength = btn.dataset.len === "endless" ? "endless" : parseInt(btn.dataset.len, 10);
           });
         });
 
         el["btn-start-quiz"].addEventListener("click", startQuiz);
-        el["btn-end-quiz"].addEventListener("click", showSummary);
         el["btn-next-q"].addEventListener("click", () => { state.quizIndex += 1; loadQuestion(); });
+        el["btn-end-quiz"].addEventListener("click", () => {
+          if (state.quizHistory.length > 0) showSummary();
+          else {
+            state.quizPhase = "setup";
+            updateHardLayoutClass();
+            el["quiz-active"].classList.add("hidden");
+            el["quiz-setup"].classList.remove("hidden");
+          }
+        });
         el["btn-restart-quiz"].addEventListener("click", () => {
           state.quizPhase = "setup";
           updateHardLayoutClass();
           el["quiz-summary"].classList.add("hidden");
           el["quiz-setup"].classList.remove("hidden");
-          updateHoverAndLabelLocks();
-          renderECG();
         });
         el["btn-back-sim"].addEventListener("click", () => setMode("simulator"));
 
-        window.addEventListener("keydown", (e) => {
-          const inInput = ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName);
-          if (e.code === "Space" && !inInput) {
-            e.preventDefault();
-            togglePause();
-          } else if ((e.key === "g" || e.key === "G") && !inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
-            e.preventDefault();
-            toggleGridTheme();
+        const bezel = el["monitor-bezel"];
+        const getFrac = (evt) => {
+          const rect = bezel.getBoundingClientRect();
+          return Math.max(0.01, Math.min(0.99, (evt.clientX - rect.left) / rect.width));
+        };
+
+        bezel.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("#heart-mini-widget")) return;
+          if (!state.showCalipers) return;
+          const f = getFrac(e);
+          const dA = Math.abs(f - state.caliperA);
+          const dB = Math.abs(f - state.caliperB);
+          const minX = Math.min(state.caliperA, state.caliperB);
+          const maxX = Math.max(state.caliperA, state.caliperB);
+
+          if (state.caliperLocked && (dA < 0.04 || dB < 0.04 || (f >= minX && f <= maxX))) {
+            state.draggingCaliper = "BOTH";
+            state.dragStartFrac = f;
+            state.dragStartA = state.caliperA;
+            state.dragStartB = state.caliperB;
+            bezel.classList.add("caliper-grabbing");
+          } else {
+            state.draggingCaliper = dA <= dB ? "A" : "B";
+            if (state.draggingCaliper === "A") state.caliperA = f;
+            else state.caliperB = f;
+          }
+          bezel.setPointerCapture(e.pointerId);
+          renderECG();
+        });
+
+        bezel.addEventListener("pointermove", (e) => {
+          if (state.draggingCaliper) {
+            const f = getFrac(e);
+            if (state.draggingCaliper === "BOTH") {
+              const span = Math.abs(state.dragStartB - state.dragStartA);
+              const rawDelta = f - state.dragStartFrac;
+              let newA = state.dragStartA + rawDelta;
+              let newB = state.dragStartB + rawDelta;
+              const minOld = Math.min(newA, newB);
+              const maxOld = Math.max(newA, newB);
+              if (minOld < 0.01) {
+                const shift = 0.01 - minOld;
+                newA += shift; newB += shift;
+              } else if (maxOld > 0.99) {
+                const shift = maxOld - 0.99;
+                newA -= shift; newB -= shift;
+              }
+              if (span < 0.98) {
+                state.caliperA = Math.max(0.01, Math.min(0.99, newA));
+                state.caliperB = Math.max(0.01, Math.min(0.99, newB));
+              }
+            } else if (state.draggingCaliper === "A") {
+              state.caliperA = f;
+            } else {
+              state.caliperB = f;
+            }
+            renderECG();
           }
         });
 
-        bindIntervalPopoverEvents();
+        const endDrag = () => {
+          state.draggingCaliper = null;
+          bezel.classList.remove("caliper-grabbing");
+        };
+        bezel.addEventListener("pointerup", endDrag);
+        bezel.addEventListener("pointercancel", endDrag);
 
-        if (typeof ResizeObserver !== "undefined") {
-          new ResizeObserver(() => { gridCacheKey = ""; renderECG(); syncPearlTicker(); }).observe(el["monitor-bezel"]);
-          if (el["control-bar"]) {
-            new ResizeObserver(() => { syncPearlTicker(); }).observe(el["control-bar"]);
+        document.addEventListener("keydown", (e) => {
+          if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+          if (e.code === "Escape" && state.pinnedIntervalKey) { clearIntervalPin(); return; }
+          if (e.code === "Space") { e.preventDefault(); togglePause(); return; }
+          if (e.key === "g" || e.key === "G") { toggleGridTheme(); return; }
+          if (state.mode === "quiz" && state.quizPhase === "active") {
+            if (!state.quizAnswered && state.quizDifficulty === "normal") {
+              const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+              const idx = map[e.key.toLowerCase()];
+              if (idx !== undefined && state.currentOptions[idx]) handleAnswer(state.currentOptions[idx]);
+            } else if (state.quizAnswered && e.key === "Enter") {
+              state.quizIndex += 1; loadQuestion();
+            }
           }
-        }
-        window.addEventListener("resize", () => { gridCacheKey = ""; renderECG(); syncPearlTicker(); });
+        });
+
+        window.addEventListener("resize", () => {
+          gridCacheKey = "";
+          if (state.pinnedIntervalKey) {
+            const card = document.querySelector('.int-card[data-int-key="' + state.pinnedIntervalKey + '"]');
+            if (card) showIntervalPopover(state.pinnedIntervalKey, "Pinned", card);
+          }
+          requestAnimationFrame(syncPearlTicker);
+          renderECG();
+        });
+
+        bindIntervalPopoverEvents();
       }
 
       /* =========================================================
-       * 11. SAFE INITIALIZATION
+       * 11. INITIALIZE
        * ========================================================= */
       function init() {
+        cacheDOM();
         try {
-          const savedGrid = localStorage.getItem("nairu_ecg_grid_theme");
-          if (savedGrid === "dark" || savedGrid === "paper") {
-            state.gridTheme = savedGrid;
+          const savedTheme = localStorage.getItem("nairu_ecg_grid_theme");
+          if (savedTheme === "paper" || savedTheme === "dark") {
+            state.gridTheme = savedTheme;
           }
         } catch (e) {}
-
-        cacheDOM();
         updateGridThemeUI();
-        setTextCached(el["rhythm-count"], String(RHYTHMS.length));
         renderRhythmSidebar();
         syncHRSlider(RHYTHM_MAP[state.simRhythmId]);
         renderReferenceCard(state.simRhythmId);
-        syncTreatmentSectionVisibility();
-        updateSoundIcon();
         updatePauseUI();
-        updateHoverAndLabelLocks();
+        updateSoundIcon();
         bindEvents();
         renderECG();
-        renderMiniHeart(0, state.sweepTime);
         scheduleLoop();
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
-        try {
-          init();
-        } catch (err) {
-          console.error("Nairu ECG init error:", err);
-        }
-      });
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
