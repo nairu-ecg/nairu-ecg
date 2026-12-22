@@ -948,67 +948,6 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      position: relative;
-    }
-    .int-card {
-      position: relative;
-      background: var(--bg-input);
-      border: 1px solid var(--border-hairline);
-      border-radius: 6px;
-      padding: 6px 8px;
-      cursor: pointer;
-      transition: border-color 0.14s ease, background 0.14s ease;
-    }
-    .int-card:hover { border-color: rgba(56, 189, 248, 0.45); }
-    .int-card.is-pinned {
-      border-color: rgba(56, 189, 248, 0.8);
-      background: rgba(56, 189, 248, 0.08);
-    }
-    .int-card .k { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
-    .int-card .v {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #F8FAFC;
-      margin-top: 1px;
-    }
-    .int-card .v.is-abnormal { color: #F87171; }
-    .int-range-popover {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: calc(100% + 6px);
-      z-index: 25;
-      padding: 6px 8px;
-      border-radius: 7px;
-      background: rgba(8, 13, 20, 0.97);
-      border: 1px solid rgba(56, 189, 248, 0.72);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.72);
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .int-range-popover.is-pinned {
-      border-color: rgba(52, 211, 153, 0.78);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.78);
-    }
-    .int-popover-mode {
-      font-family: var(--font-mono);
-      font-size: 0.52rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: #7DD3FC;
-    }
-    .int-range-popover.is-pinned .int-popover-mode { color: #6EE7B7; }
-    .int-popover-range {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: #F8FAFC;
-      white-space: nowrap;
     }
     .int-card {
       background: var(--bg-input);
@@ -1556,16 +1495,38 @@
 
         <div>
           <div class="section-label">Calculated Intervals (Bazett)</div>
-          <div id="interval-grid-2x3" class="interval-grid-2x3">
-            <div id="ref-card-rr" class="int-card" data-interval-key="RR" data-normal-range="600–1000 ms" tabindex="0" role="button" aria-pressed="false"><div class="k">RR</div><div id="ref-int-rr" class="v">--</div></div>
-            <div id="ref-card-pp" class="int-card" data-interval-key="PP" data-normal-range="600–1000 ms" tabindex="0" role="button" aria-pressed="false"><div class="k">PP</div><div id="ref-int-pp" class="v">--</div></div>
-            <div id="ref-card-pr" class="int-card" data-interval-key="PR" data-normal-range="120–200 ms" tabindex="0" role="button" aria-pressed="false"><div class="k">PR</div><div id="ref-int-pr" class="v">--</div></div>
-            <div id="ref-card-qrs" class="int-card" data-interval-key="QRS" data-normal-range="≤ 120 ms" tabindex="0" role="button" aria-pressed="false"><div class="k">QRS</div><div id="ref-int-qrs" class="v">--</div></div>
-            <div id="ref-card-qt" class="int-card" data-interval-key="QT" data-normal-range="350–440 ms" tabindex="0" role="button" aria-pressed="false"><div class="k">QT</div><div id="ref-int-qt" class="v">--</div></div>
-            <div id="ref-card-qtc" class="int-card" data-interval-key="QTc" data-normal-range="350–460 ms" tabindex="0" role="button" aria-pressed="false"><div class="k">QTc</div><div id="ref-int-qtc" class="v">--</div></div>
-            <div id="int-range-popover" class="int-range-popover hidden" role="status" aria-live="polite">
-              <span id="int-popover-mode" class="int-popover-mode">Hover</span>
-              <span id="int-popover-range" class="int-popover-range">--</span>
+          <div class="interval-grid-2x3">
+            <div id="ref-card-rr" class="int-card" title="Normal range: 600–1000 ms"><div class="k">RR</div><div id="ref-int-rr" class="v">--</div></div>
+            <div id="ref-card-pp" class="int-card" title="Normal range: 600–1000 ms"><div class="k">PP</div><div id="ref-int-pp" class="v">--</div></div>
+            <div id="ref-card-pr" class="int-card" title="Normal range: 120–200 ms"><div class="k">PR</div><div id="ref-int-pr" class="v">--</div></div>
+            <div id="ref-card-qrs" class="int-card" title="Normal range: ≤ 120 ms"><div class="k">QRS</div><div id="ref-int-qrs" class="v">--</div></div>
+            <div id="ref-card-qt" class="int-card" title="Normal range: 350–440 ms"><div class="k">QT</div><div id="ref-int-qt" class="v">--</div></div>
+            <div id="ref-card-qtc" class="int-card" title="Normal range: 350–460 ms"><div class="k">QTc</div><div id="ref-int-qtc" class="v">--</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Key Characteristics</div>
+          <div class="char-list">
+            <div class="char-row"><span class="char-k">Rhythm Regularity</span><span id="ref-regularity" class="char-v">Regular</span></div>
+            <div class="char-row"><span class="char-k">Rate</span><span id="ref-rate" class="char-v" title="Normal range: 60–100 bpm">60–100 BPM</span></div>
+            <div class="char-row"><span class="char-k">P Wave Presence</span><span id="ref-pwave" class="char-v">Upright, before every QRS</span></div>
+            <div class="char-row"><span class="char-k">PR Interval</span><span id="ref-pr" class="char-v" title="Normal range: 120–200 ms">0.12–0.20 s</span></div>
+            <div class="char-row"><span class="char-k">QRS Complex</span><span id="ref-qrs" class="char-v" title="Normal range: ≤ 120 ms">&lt; 0.12 s (narrow)</span></div>
+            <div class="char-row"><span class="char-k">Presence of Abnormal Beats</span><span id="ref-abnormal" class="char-v">None</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Treatment Options</div>
+          <div class="tx-grid">
+            <div class="tx-row">
+              <span class="tx-k">Pharmacological</span>
+              <span id="ref-tx-pharm" class="tx-v is-none">None</span>
+            </div>
+            <div class="tx-row">
+              <span class="tx-k">Non-Pharmacological</span>
+              <span id="ref-tx-nonpharm" class="tx-v is-none">None</span>
             </div>
           </div>
         </div>
@@ -1742,9 +1703,6 @@
         dragStartA: 0.25,
         dragStartB: 0.42,
 
-        pinnedIntervalKey: null,
-        hoveredIntervalKey: null,
-
         quizDifficulty: "normal",
         quizLength: 10,
         quizPhase: "setup",
@@ -1790,7 +1748,6 @@
           "hover-tooltip", "ht-title", "ht-badge", "ht-desc", "ht-mv", "ht-ms", "ht-int-body",
           "ref-card", "ref-title", "ref-badge",
           "ref-card-rr", "ref-card-pp", "ref-card-pr", "ref-card-qrs", "ref-card-qt", "ref-card-qtc",
-          "int-range-popover", "int-popover-mode", "int-popover-range",
           "ref-int-rr", "ref-int-pp", "ref-int-pr", "ref-int-qrs", "ref-int-qt", "ref-int-qtc",
           "ref-regularity", "ref-rate", "ref-pwave", "ref-pr", "ref-qrs", "ref-abnormal",
           "ref-tx-pharm", "ref-tx-nonpharm", "ref-pearl",
@@ -3038,7 +2995,6 @@
           stopFlatlineTone();
           el["center-stage"].style.removeProperty("--idle-glow");
         }
-        clearIntervalPopoverState();
         state.mode = newMode;
         state.lastFrameTs = null;
         state.hoverFrac = null;
@@ -3187,60 +3143,6 @@
         node.classList.toggle("is-abnormal", abn);
       }
 
-      function getIntervalCards() {
-        return [
-          el["ref-card-rr"], el["ref-card-pp"], el["ref-card-pr"],
-          el["ref-card-qrs"], el["ref-card-qt"], el["ref-card-qtc"]
-        ].filter(Boolean);
-      }
-
-      function clearIntervalPopoverState() {
-        state.pinnedIntervalKey = null;
-        state.hoveredIntervalKey = null;
-        syncIntervalPopoverUI();
-      }
-
-      function syncIntervalPopoverUI() {
-        const cards = getIntervalCards();
-        const activeKey = state.pinnedIntervalKey || state.hoveredIntervalKey;
-        const isPinned = Boolean(state.pinnedIntervalKey);
-        let activeCard = null;
-
-        cards.forEach((card) => {
-          const key = card.dataset.intervalKey;
-          const pinned = isPinned && key === state.pinnedIntervalKey;
-          card.classList.toggle("is-pinned", pinned);
-          card.setAttribute("aria-pressed", String(pinned));
-          card.removeAttribute("title");
-          if (key === activeKey) activeCard = card;
-        });
-
-        const pop = el["int-range-popover"];
-        if (!pop) return;
-
-        if (!activeCard) {
-          pop.classList.add("hidden");
-          pop.classList.remove("is-pinned");
-          return;
-        }
-
-        const key = activeCard.dataset.intervalKey;
-        const range = activeCard.dataset.normalRange || "--";
-        setTextCached(el["int-popover-mode"], isPinned ? "Pinned • " + key : "Hover • " + key);
-        setTextCached(el["int-popover-range"], "Normal: " + range);
-        pop.classList.toggle("is-pinned", isPinned);
-
-        const gridRect = el["interval-grid-2x3"].getBoundingClientRect();
-        const cardRect = activeCard.getBoundingClientRect();
-        const left = Math.max(0, cardRect.left - gridRect.left);
-        const top = Math.max(0, cardRect.top - gridRect.top - pop.offsetHeight - 6);
-        pop.style.left = left + "px";
-        pop.style.right = "auto";
-        pop.style.top = top + "px";
-        pop.style.bottom = "auto";
-        pop.classList.remove("hidden");
-      }
-
       function renderReferenceCard(id) {
         const r = RHYTHM_MAP[id];
         if (!r) return;
@@ -3260,10 +3162,64 @@
         intMap.forEach(([key, valNode, cardNode, val, range]) => {
           setTextCached(valNode, val);
           applyIntervalColor(valNode, key, val);
-          cardNode.dataset.normalRange = range;
-          cardNode.removeAttribute("title");
+          cardNode.title = key + " normal range: " + range;
         });
-        syncIntervalPopoverUI();
+
+        setTextCached(el["ref-regularity"], r.regularityText);
+        setTextCached(el["ref-rate"], r.rateText);
+        el["ref-rate"].classList.toggle("is-abnormal", r.hrAdjustable && (state.simHR < 60 || state.simHR > 100));
+        setTextCached(el["ref-pwave"], r.pWaveText);
+        setTextCached(el["ref-pr"], r.prText);
+        setTextCached(el["ref-qrs"], r.qrsText);
+        setTextCached(el["ref-abnormal"], r.abnormalBeatsText);
+
+        const pharmVal = r.pharmTx || "None";
+        const nonPharmVal = r.nonPharmTx || "None";
+        setTextCached(el["ref-tx-pharm"], pharmVal);
+        el["ref-tx-pharm"].classList.toggle("is-none", pharmVal === "None");
+        setTextCached(el["ref-tx-nonpharm"], nonPharmVal);
+        el["ref-tx-nonpharm"].classList.toggle("is-none", nonPharmVal === "None");
+
+        setTextCached(el["ref-pearl"], r.pearl);
+      }
+
+      /* =========================================================
+       * 9. QUIZ ENGINE (FISHER-YATES, NON-REPEATING BAG, HARD 30)
+       * ========================================================= */
+      function shuffleArray(arr) {
+        const out = arr.slice();
+        for (let i = out.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = out[i];
+          out[i] = out[j];
+          out[j] = tmp;
+        }
+        return out;
+      }
+
+      function buildQuizDeck(lastRhythmId) {
+        const hrFracs = [0.25, 0.55, 0.85];
+        const shuffledRhythms = shuffleArray(RHYTHMS);
+        if (lastRhythmId && shuffledRhythms.length > 1 && shuffledRhythms[0].id === lastRhythmId) {
+          const swapIdx = 1 + Math.floor(Math.random() * (shuffledRhythms.length - 1));
+          const tmp = shuffledRhythms[0];
+          shuffledRhythms[0] = shuffledRhythms[swapIdx];
+          shuffledRhythms[swapIdx] = tmp;
+        }
+        return shuffledRhythms.map((r) => {
+          const frac = hrFracs[Math.floor(Math.random() * hrFracs.length)];
+          const hr = r.hrAdjustable ? Math.round(r.minHR + (r.maxHR - r.minHR) * frac) : r.defaultHR;
+          return { rhythmId: r.id, hr: hr };
+        });
+      }
+
+      function buildNormalOptions(target) {
+        const seen = new Set([target.id]);
+        const chosenDistractors = [];
+
+        const lookAlikes = shuffleArray((target.distractors || []).filter((id) => RHYTHM_MAP[id] && !seen.has(id)));
+        for (const id of lookAlikes) {
+          if (chosenDistractors.length >= 3) break;
           seen.add(id);
           chosenDistractors.push(id);
         }
@@ -3706,43 +3662,104 @@
         });
         el["btn-back-sim"].addEventListener("click", () => setMode("simulator"));
 
-        getIntervalCards().forEach((card) => {
-          const key = card.dataset.intervalKey;
-          card.addEventListener("mouseenter", () => {
-            if (state.pinnedIntervalKey) return;
-            state.hoveredIntervalKey = key;
-            syncIntervalPopoverUI();
-          });
-          card.addEventListener("mouseleave", () => {
-            if (state.hoveredIntervalKey === key) {
-              state.hoveredIntervalKey = null;
-              syncIntervalPopoverUI();
-            }
-          });
-          card.addEventListener("click", (e) => {
-            e.stopPropagation();
-            state.hoveredIntervalKey = null;
-            state.pinnedIntervalKey = state.pinnedIntervalKey === key ? null : key;
-            syncIntervalPopoverUI();
-          });
-          card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              e.stopPropagation();
-              state.hoveredIntervalKey = null;
-              state.pinnedIntervalKey = state.pinnedIntervalKey === key ? null : key;
-              syncIntervalPopoverUI();
-            }
-          });
-        });
-
-        document.addEventListener("click", (e) => {
-          if (!state.pinnedIntervalKey) return;
-          if (!e.target.closest || !e.target.closest(".int-card")) {
-            state.pinnedIntervalKey = null;
-            syncIntervalPopoverUI();
+        window.addEventListener("keydown", (e) => {
+          if (e.code === "Space" && !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
+            e.preventDefault();
+            togglePause();
           }
         });
+
+        if (typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(() => { gridCacheKey = ""; renderECG(); }).observe(el["monitor-bezel"]);
+        }
+        window.addEventListener("resize", () => { gridCacheKey = ""; renderECG(); });
+      }
+
+      /* =========================================================
+       * 11. BACKGROUND SELF-HEALING DEBUGGER & AUTO-RECOVERY TOAST
+       * ========================================================= */
+      function initBackgroundDiagnostics() {
+        const MAX_LOGS = 80;
+        const logs = [];
+        let toastTimer = null;
+
+        const toastEl = document.createElement("div");
+        toastEl.id = "nairu-recovery-toast";
+        toastEl.setAttribute("role", "status");
+        toastEl.setAttribute("aria-live", "polite");
+        toastEl.style.cssText =
+          "position:fixed;bottom:14px;right:14px;z-index:9999;pointer-events:none;" +
+          "padding:6px 12px;border-radius:999px;background:rgba(11,17,24,0.92);" +
+          "border:1px solid rgba(56,189,248,0.45);color:#E2E8F0;" +
+          "font-family:var(--font-mono);font-size:11px;font-weight:600;" +
+          "box-shadow:0 8px 24px rgba(0,0,0,0.45);opacity:0;transform:translateY(8px);" +
+          "transition:opacity 0.22s ease,transform 0.22s ease;";
+        document.body.appendChild(toastEl);
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.style.opacity = "1";
+          toastEl.style.transform = "translateY(0)";
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.style.opacity = "0";
+            toastEl.style.transform = "translateY(8px)";
+          }, 2800);
+        }
+
+        function record(level, message, recovered) {
+          logs.push({ ts: new Date().toISOString(), mode: state.mode, level, message });
+          if (logs.length > MAX_LOGS) logs.shift();
+          if (recovered) showToast(message);
+        }
+
+        window.addEventListener("error", (ev) => {
+          record("error", (ev.message || "Runtime error") + " @" + (ev.lineno || 0), false);
+        });
+        window.addEventListener("unhandledrejection", (ev) => {
+          record("error", "Unhandled promise rejection: " + String(ev.reason), false);
+        });
+
+        setInterval(() => {
+          try {
+            const bezel = el["monitor-bezel"];
+            if (bezel && (bezel.clientWidth === 0 || bezel.clientHeight === 0)) {
+              gridCacheKey = "";
+              renderECG();
+              record("warn", "Monitor canvas recovered", true);
+            }
+            if (state.soundEnabled && audioCtx && audioCtx.state === "suspended") {
+              audioCtx.resume().catch(() => {});
+              record("info", "Audio engine resumed", true);
+            }
+            if (state.mode === "idle" && state.idleTimerId === null) {
+              startIdleCycle();
+              record("warn", "Idle timer resynced", true);
+            }
+            if (state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered) {
+              if (el["bpm-value"] && el["bpm-value"].textContent !== "--") {
+                setTextCached(el["bpm-value"], "--");
+                setClassCached(el["quiz-bpm-badge"], "bpm-badge quiz-hidden");
+                record("warn", "Quiz BPM concealment restored", true);
+              }
+            }
+          } catch (err) {
+            record("error", "Health check error: " + err.message, false);
+          }
+        }, 4000);
+
+        window.__NAIRU_DEBUG__ = {
+          report: () => ({
+            mode: state.mode,
+            rhythmId: state.simRhythmId,
+            isPaused: state.isPaused,
+            caliperLocked: state.caliperLocked,
+            audioState: audioCtx ? audioCtx.state : "inactive",
+            idleSecondsLeft: state.idleSecondsLeft,
+            logs: logs.slice()
+          }),
+          clear: () => { logs.length = 0; }
+        };
 
         window.addEventListener("keydown", (e) => {
           if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "d") {
