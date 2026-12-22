@@ -151,7 +151,6 @@
     .acuity-dot.normal { background: var(--accent-green); }
     .acuity-dot.warning { background: var(--accent-amber); }
     .acuity-dot.critical { background: var(--accent-red); }
-    .acuity-dot.neutral { background: var(--accent-green-neutral); }
 
     .bpm-badge {
       display: inline-flex;
@@ -169,11 +168,6 @@
     }
     .bpm-badge.warning { border-color: rgba(245, 158, 11, 0.55); color: #FCD34D; }
     .bpm-badge.critical { border-color: rgba(239, 68, 68, 0.65); color: #FCA5A5; }
-    .bpm-badge.quiz-hidden {
-      border-color: var(--border-strong);
-      color: var(--text-muted);
-      background: var(--bg-input);
-    }
     .bpm-num { font-size: 1.05rem; font-weight: 700; line-height: 1.1; }
     .bpm-unit { font-size: 0.6rem; font-weight: 700; opacity: 0.85; letter-spacing: 0.04em; }
 
@@ -680,6 +674,12 @@
       transition: opacity 0.2s ease, border-color 0.2s ease;
     }
     .heart-mini-widget:hover { border-color: rgba(148, 163, 184, 0.36); }
+    /* Idle Mode: hide 3D Model widget completely */
+    .center-stage.idle-stage .heart-mini-widget,
+    body.mode-idle .heart-mini-widget,
+    body[data-mode="idle"] .heart-mini-widget {
+      display: none !important;
+    }
     .heart-mini-header {
       display: flex;
       align-items: center;
@@ -852,13 +852,6 @@
       font-size: 0.68rem;
       white-space: nowrap;
     }
-    .status-hint {
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
 
     /* RIGHT PANEL (292px / 560px in Hard Quiz Mode) */
     .right-panel {
@@ -1021,31 +1014,21 @@
       line-height: 1.35;
     }
 
-    .char-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    /* Clinical Pearls Box (Simulator Mode, below Treatment Options) */
+    .pearls-box {
       background: var(--bg-input);
       border: 1px solid var(--border-hairline);
+      border-left: 2px solid var(--accent-cyan);
       border-radius: 7px;
       padding: 8px 10px;
-      font-size: 0.72rem;
+      font-size: 0.69rem;
+      color: var(--text-primary);
+      line-height: 1.4;
     }
     .char-row { display: flex; flex-direction: column; gap: 1px; }
     .char-k { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700; }
     .char-v { color: #F8FAFC; font-family: var(--font-mono); font-size: 0.69rem; line-height: 1.25; }
     .char-v.is-abnormal { color: #F87171; }
-
-    .pearl-box {
-      margin-top: 8px;
-      background: rgba(56, 189, 248, 0.07);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-left: 3px solid var(--accent-cyan);
-      border-radius: 7px;
-      padding: 9px 10px;
-    }
-    .pearl-box h3 { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #7DD3FC; margin-bottom: 3px; }
-    .pearl-box p { font-size: 0.72rem; color: var(--text-primary); line-height: 1.42; }
 
     /* Quiz Mode Panel */
     .quiz-panel-section { display: flex; flex-direction: column; gap: 9px; }
@@ -1294,14 +1277,13 @@
       </div>
     </div>
 
-    <div class="topbar-center">
+    <div class="topbar-center"></div>
+
+    <div class="topbar-right">
       <div id="quiz-bpm-badge" class="bpm-badge" aria-label="Displayed Heart Rate" title="Normal adult HR: 60–100 BPM">
         <span id="bpm-value" class="bpm-num">72</span>
         <span class="bpm-unit">BPM</span>
       </div>
-    </div>
-
-    <div class="topbar-right">
       <button id="btn-pause" class="btn btn-primary" type="button" title="Play/Pause strip (Spacebar)" aria-label="Pause strip">
         <svg id="pause-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="6" y="4" width="4" height="16" rx="1"></rect>
@@ -1474,8 +1456,6 @@
           </button>
           <button id="btn-caliper-reset" class="btn btn-xs" type="button">Reset</button>
         </div>
-
-        <span id="status-hint" class="status-hint">Pause (Space) and hover strip to inspect intervals &amp; formulas.</span>
       </div>
 
       <!-- Idle Mode 6-Card Frosted Horizontal Key Characteristics Grid -->
@@ -1542,7 +1522,7 @@
           </div>
         </div>
 
-        <!-- Revamped AHA/ACLS Treatment Options (visible in Simulator mode below Key Characteristics) -->
+        <!-- AHA/ACLS Treatment Options (visible in Simulator mode below Key Characteristics) -->
         <div id="ref-treatment-section">
           <div class="section-label">Treatment Options (AHA / ACLS)</div>
           <div class="treatment-options">
@@ -1557,9 +1537,12 @@
           </div>
         </div>
 
-        <div class="pearl-box">
-          <h3>Clinical Pearl</h3>
-          <p id="ref-pearl"></p>
+        <!-- Clinical Pearls Box (visible in Simulator mode below Treatment Options) -->
+        <div id="ref-pearls-section">
+          <div class="section-label">Clinical Pearls</div>
+          <div class="pearls-box">
+            <span id="ref-pearls-text"></span>
+          </div>
         </div>
       </div>
 
@@ -1788,13 +1771,13 @@
           "caliper-inline", "cal-ms", "cal-small", "cal-large", "cal-bpm",
           "btn-caliper-lock", "caliper-lock-icon", "caliper-lock-label",
           "btn-caliper-march", "caliper-march-label", "btn-caliper-reset",
-          "status-hint",
           "hover-tooltip", "ht-title", "ht-badge", "ht-desc", "ht-mv", "ht-ms", "ht-int-body",
           "ref-card", "ref-title", "ref-badge",
           "ref-card-rr", "ref-card-pp", "ref-card-pr", "ref-card-qrs", "ref-card-qt", "ref-card-qtc",
           "ref-int-rr", "ref-int-pp", "ref-int-pr", "ref-int-qrs", "ref-int-qt", "ref-int-qtc",
           "ref-treatment-section", "ref-pharm", "ref-nonpharm",
-          "ref-regularity", "ref-rate", "ref-pwave", "ref-pr", "ref-qrs", "ref-abnormal", "ref-pearl",
+          "ref-pearls-section", "ref-pearls-text",
+          "ref-regularity", "ref-rate", "ref-pwave", "ref-pr", "ref-qrs", "ref-abnormal",
           "interval-popover", "interval-popover-mode", "interval-popover-range", "interval-popover-status",
           "quiz-view", "quiz-setup", "quiz-active", "quiz-summary",
           "diff-grid", "len-grid", "btn-start-quiz",
@@ -2165,7 +2148,7 @@
       }
 
       /* =========================================================
-       * 6. CANVAS RENDERING (OFFSCREEN GRID CACHE + 1000 HZ TRACE)
+       * 6. CANVAS RENDERING (OFFSCREEN GRID CACHE + LEAD II TRACE)
        * ========================================================= */
       let gridCacheCanvas = null;
       let gridCacheKey = "";
@@ -2200,6 +2183,7 @@
         return { ctx, width, height, dpr };
       }
 
+      // Offscreen DPR-scaled ECG grid cache (single drawImage blit per frame)
       function ensureGridCache(width, height, dpr, isDark) {
         const key = width + "x" + height + "@" + dpr.toFixed(2) + (isDark ? ":dark" : ":paper");
         if (gridCacheCanvas && gridCacheKey === key) return gridCacheCanvas;
@@ -2245,45 +2229,50 @@
         const lastBeat = Math.ceil((activeTime + WINDOW_SECONDS) / rr) + 1;
 
         ctx.save();
-        ctx.font = "700 10px ui-monospace, Menlo, monospace";
+        ctx.font = '700 10px "JetBrains Mono", monospace';
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
-        const labelColor = isDark ? "#7DD3FC" : "#0369A1";
-        const bgCol = isDark ? "rgba(6, 16, 13, 0.85)" : "rgba(255, 255, 255, 0.9)";
 
-        const drawTag = (tSec, text, yOffset) => {
-          const x = ((tSec - activeTime) / WINDOW_SECONDS) * width;
-          if (x < 16 || x > width - 16) return;
-          const mv = sampleECG(tSec, rhythmId, hr);
-          const y = baselineY - mv * mvToPx + yOffset;
-          const tw = ctx.measureText(text).width;
-          ctx.fillStyle = bgCol;
-          ctx.fillRect(x - tw / 2 - 3, y - 11, tw + 6, 13);
-          ctx.fillStyle = labelColor;
-          ctx.fillText(text, x, y);
-        };
+        const labelColor = isDark ? "#7DD3FC" : "#0284C7";
+        const tColor = isDark ? "#FCD34D" : "#D97706";
+        const qrsColor = isDark ? "#6EE7B7" : "#059669";
 
         for (let b = firstBeat; b <= lastBeat; b++) {
-          const t0 = b * rr;
-          if (rhythmId === "sinus_pause") {
-            const cp = ((b % 6) + 6) % 6;
-            if (cp === 3 || cp === 4) continue;
+          const bStart = b * rr;
+          if (isPVCBeat(b, rhythmId)) {
+            const tx = ((bStart + 0.21 - activeTime) / WINDOW_SECONDS) * width;
+            if (tx > 14 && tx < width - 14) {
+              ctx.fillStyle = "#FCA5A5";
+              ctx.fillText("PVC", tx, baselineY - 1.38 * mvToPx - 6);
+            }
+            continue;
           }
-          if (isPVCBeat(b, rhythmId)) { drawTag(t0 + 0.21, "PVC", -8); continue; }
-          if (rhythmId === "vpaced") { drawTag(t0 + 0.28, "Spike", -8); continue; }
-          if (rhythmId === "apaced") { drawTag(t0 + 0.13, "A-Spk", -8); continue; }
-          if (rhythmId === "dpaced") { drawTag(t0 + 0.13, "A", -8); drawTag(t0 + 0.30, "V", -8); continue; }
-          if (rhythmId === "aflutter") { drawTag(t0 + 0.062, "QRS", -8); continue; }
+
           let qrsCenter = 0.32, pOffset = 0.16;
           if (rhythmId === "av1") { qrsCenter = 0.40; pOffset = 0.29; }
           else if (rhythmId === "svt") { qrsCenter = Math.min(0.14, rr * 0.42); }
           else if (rhythmId === "sinus_tach") { qrsCenter = Math.min(0.24, rr * 0.44); pOffset = 0.14; }
+          else if (rhythmId === "sinus_brady") { qrsCenter = 0.34; pOffset = 0.16; }
           else if (rhythmId === "junctional" || rhythmId === "accel_junctional") { qrsCenter = 0.36; pOffset = 0.10; }
           else if (rhythmId === "jtach") { qrsCenter = Math.min(0.22, rr * 0.44); pOffset = 0.095; }
 
-          if (rhythmId !== "svt") drawTag(t0 + qrsCenter - pOffset, "P", -6);
-          drawTag(t0 + qrsCenter, "R", -7);
-          drawTag(t0 + qrsCenter + Math.min(0.22, rr * 0.32), "T", -6);
+          if (rhythmId !== "svt" && !["afib", "aflutter"].includes(rhythmId)) {
+            const px = ((bStart + (qrsCenter - pOffset) - activeTime) / WINDOW_SECONDS) * width;
+            if (px > 12 && px < width - 12) {
+              ctx.fillStyle = labelColor;
+              ctx.fillText("P", px, baselineY - 0.22 * mvToPx - 6);
+            }
+          }
+          const qx = ((bStart + qrsCenter - activeTime) / WINDOW_SECONDS) * width;
+          if (qx > 14 && qx < width - 14) {
+            ctx.fillStyle = qrsColor;
+            ctx.fillText("QRS", qx, baselineY - 1.24 * mvToPx - 6);
+          }
+          const tWaveX = ((bStart + qrsCenter + Math.min(0.22, rr * 0.32) - activeTime) / WINDOW_SECONDS) * width;
+          if (tWaveX > 12 && tWaveX < width - 12) {
+            ctx.fillStyle = tColor;
+            ctx.fillText("T", tWaveX, baselineY - 0.32 * mvToPx - 6);
+          }
         }
         ctx.restore();
       }
@@ -2292,94 +2281,77 @@
         if (!state.showCalipers) return;
         const xA = state.caliperA * width;
         const xB = state.caliperB * width;
-        const xMin = Math.min(xA, xB);
-        const xMax = Math.max(xA, xB);
-        const span = Math.abs(xB - xA);
+        const minX = Math.min(xA, xB);
+        const maxX = Math.max(xA, xB);
+        const spanPx = maxX - minX;
         const dtSec = Math.abs(state.caliperB - state.caliperA) * WINDOW_SECONDS;
-        const ms = Math.round(dtSec * 1000);
-        const smallBoxes = (ms / 40).toFixed(1);
-        const largeBoxes = (ms / 200).toFixed(2);
-        const bpmStr = ms > 120 ? Math.round(60000 / ms) + " BPM" : "--";
+        const dtMs = Math.round(dtSec * 1000);
+        const smallBoxes = dtSec / 0.04;
+        const largeBoxes = dtSec / 0.20;
+        const estBpm = dtSec > 0.05 ? Math.round(60 / dtSec) : 0;
+
+        setTextCached(el["cal-ms"], dtMs + " ms");
+        setTextCached(el["cal-small"], smallBoxes.toFixed(1));
+        setTextCached(el["cal-large"], largeBoxes.toFixed(2));
+        setTextCached(el["cal-bpm"], estBpm > 0 ? estBpm + " BPM" : "--");
 
         ctx.save();
-
-        if (state.marchOut && span > 10) {
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.38)";
-          ctx.lineWidth = 1.1;
+        // Optional march-out ghost legs
+        if (state.marchOut && spanPx > 14) {
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.32)";
+          ctx.lineWidth = 1.2;
           ctx.setLineDash([4, 4]);
-          ctx.font = "700 9px ui-monospace, Menlo, monospace";
-          ctx.textAlign = "center";
-          ctx.fillStyle = "rgba(125, 211, 252, 0.72)";
-
-          for (let step = 1; step <= 12; step++) {
-            const xRight = xMax + span * step;
-            if (xRight <= width) {
-              ctx.beginPath(); ctx.moveTo(xRight, 42); ctx.lineTo(xRight, height - 26); ctx.stroke();
-              ctx.fillText("+" + step + "×", xRight, height - 12);
-            }
-            const xLeft = xMin - span * step;
-            if (xLeft >= 0) {
-              ctx.beginPath(); ctx.moveTo(xLeft, 42); ctx.lineTo(xLeft, height - 26); ctx.stroke();
-              ctx.fillText("-" + step + "×", xLeft, height - 12);
-            }
+          ctx.beginPath();
+          for (let gx = maxX + spanPx; gx < width; gx += spanPx) {
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx, height);
           }
+          for (let gx = minX - spanPx; gx > 0; gx -= spanPx) {
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx, height);
+          }
+          ctx.stroke();
           ctx.setLineDash([]);
         }
 
-        ctx.fillStyle = "rgba(56, 189, 248, 0.09)";
-        ctx.fillRect(xMin, 0, xMax - xMin, height);
+        // Translucent span tint
+        ctx.fillStyle = state.caliperLocked ? "rgba(245, 158, 11, 0.09)" : "rgba(56, 189, 248, 0.08)";
+        ctx.fillRect(minX, 0, spanPx, height);
 
-        const barY = 74;
+        const legColor = state.caliperLocked ? "#F59E0B" : "#38BDF8";
+        ctx.strokeStyle = legColor;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.strokeStyle = "#38BDF8";
-        ctx.lineWidth = 2.2;
-        ctx.moveTo(xMin, barY);
-        ctx.lineTo(xMax, barY);
+        ctx.moveTo(xA, 0); ctx.lineTo(xA, height);
+        ctx.moveTo(xB, 0); ctx.lineTo(xB, height);
+        // Horizontal drag bar
+        ctx.moveTo(minX, 74); ctx.lineTo(maxX, 74);
         ctx.stroke();
 
-        const label = ms + " ms  |  " + smallBoxes + " sm  |  " + largeBoxes + " lg  |  " + bpmStr;
-        ctx.font = "700 10px ui-monospace, Menlo, monospace";
-        const tw = ctx.measureText(label).width;
-        const midX = Math.max(tw / 2 + 10, Math.min(width - tw / 2 - 10, (xMin + xMax) / 2));
-        ctx.fillStyle = "rgba(11, 17, 23, 0.94)";
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.78)";
-        ctx.lineWidth = 1.2;
+        // Handles
+        ctx.fillStyle = legColor;
         ctx.beginPath();
-        ctx.roundRect(midX - tw / 2 - 8, barY - 12, tw + 16, 22, 5);
+        ctx.arc(xA, 74, 4.5, 0, Math.PI * 2);
+        ctx.arc(xB, 74, 4.5, 0, Math.PI * 2);
         ctx.fill();
+
+        // Measurement pill above bar
+        const midX = (minX + maxX) / 2;
+        const label = dtMs + " ms" + (estBpm > 0 ? " • " + estBpm + " BPM" : "");
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        const tw = ctx.measureText(label).width + 12;
+        ctx.fillStyle = "rgba(8, 13, 20, 0.92)";
+        ctx.beginPath();
+        ctx.roundRect(midX - tw / 2, 48, tw, 18, 4);
+        ctx.fill();
+        ctx.strokeStyle = legColor;
+        ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.fillStyle = "#E0F2FE";
+        ctx.fillStyle = "#F8FAFC";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(label, midX, barY - 1);
-
-        [xA, xB].forEach((x, idx) => {
-          ctx.beginPath();
-          ctx.strokeStyle = "#38BDF8";
-          ctx.lineWidth = 1.8;
-          ctx.setLineDash([4, 3]);
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, height);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.fillStyle = "#38BDF8";
-          ctx.beginPath();
-          ctx.arc(x, height - 18, 7, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#0B1117";
-          ctx.font = "700 9px ui-monospace, Menlo, monospace";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(idx === 0 ? "A" : "B", x, height - 18);
-        });
-
+        ctx.fillText(label, midX, 57);
         ctx.restore();
-
-        setTextCached(el["cal-ms"], ms + " ms");
-        setTextCached(el["cal-small"], smallBoxes);
-        setTextCached(el["cal-large"], largeBoxes);
-        setTextCached(el["cal-bpm"], bpmStr);
       }
 
       function renderECG() {
@@ -2387,36 +2359,38 @@
         const active = getActiveStrip();
         const r = RHYTHM_MAP[active.rhythmId];
         const isDark = state.gridTheme === "dark";
+        const activeTime = state.mode === "quiz" ? state.quizSweepTime : state.sweepTime;
+
+        // Update live BPM badge (cached)
+        const bpmStr = active.rhythmId === "asystole" ? "0" : (active.rhythmId === "vfib" ? "---" : String(active.hr || 0));
+        setTextCached(el["bpm-value"], bpmStr);
         const isQuiz = state.mode === "quiz";
-        const activeTime = isQuiz ? state.quizSweepTime : state.sweepTime;
+        const bpmClass = isQuiz ? "bpm-badge" : ("bpm-badge" + (r && r.acuity === "critical" ? " critical" : r && r.acuity === "warning" ? " warning" : ""));
+        setClassCached(el["quiz-bpm-badge"], bpmClass);
 
-        const gridBuf = ensureGridCache(width, height, dpr, isDark);
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.drawImage(gridBuf, 0, 0);
-        ctx.restore();
+        // Blit offscreen DPR-scaled ECG grid cache
+        const gridCanvas = ensureGridCache(width, height, dpr, isDark);
+        ctx.drawImage(gridCanvas, 0, 0, width, height);
 
-        const bpmEl = el["bpm-value"];
-        const badgeEl = el["quiz-bpm-badge"];
-        setTextCached(bpmEl, active.rhythmId === "vfib" ? "---" : String(active.hr));
-        if (isQuiz) {
-          setClassCached(badgeEl, "bpm-badge");
-        } else {
-          const cls = "bpm-badge" + (r && r.acuity === "critical" ? " critical" : r && r.acuity === "warning" ? " warning" : "");
-          setClassCached(badgeEl, cls);
-        }
-
-        let traceColor = "#111827";
-        if (isDark) {
-          if (isQuiz) traceColor = "#34D399";
-          else traceColor = r && r.acuity === "critical" ? "#EF4444" : r && r.acuity === "warning" ? "#F59E0B" : "#4ADE80";
-        }
+        const traceColor = isQuiz
+          ? (isDark ? "#34D399" : "#0F172A")
+          : (r && r.acuity === "critical"
+              ? (isDark ? "#F87171" : "#DC2626")
+              : r && r.acuity === "warning"
+                  ? (isDark ? "#FBBF24" : "#B45309")
+                  : (isDark ? "#4ADE80" : "#047857"));
 
         const baselineY = height * 0.56;
         const mvToPx = Math.min(height * 0.25, 92);
         const pxPerSec = width / WINDOW_SECONDS;
-        const sampleDt = Math.min(0.001, 0.25 / Math.max(1, pxPerSec));
-        const totalSamples = Math.ceil(WINDOW_SECONDS / sampleDt);
+        // Dense sub-pixel time stepping aligned to activeTime prevents aliasing/flickering
+        // on sharp QRS spikes and high-frequency rhythms (VFib, Torsades, VTach, SVT, AFlutter)
+        const isHighFreq = ["vfib", "tdp", "vtach", "svt", "aflutter"].includes(active.rhythmId);
+        const sampleDt = isHighFreq
+          ? Math.max(0.0015, Math.min(0.003, 0.9 / Math.max(1, pxPerSec)))
+          : Math.max(0.002, Math.min(0.004, 1.0 / Math.max(1, pxPerSec)));
+        const firstSampleT = Math.floor(activeTime / sampleDt) * sampleDt;
+        const endSampleT = activeTime + WINDOW_SECONDS + sampleDt;
 
         ctx.save();
         ctx.beginPath();
@@ -2425,13 +2399,16 @@
         ctx.lineJoin = "round";
         ctx.lineCap = "round";
 
-        for (let i = 0; i <= totalSamples; i++) {
-          const dt = i * sampleDt;
-          const tSec = activeTime + dt;
-          const x = (dt / WINDOW_SECONDS) * width;
+        let started = false;
+        for (let tSec = firstSampleT; tSec <= endSampleT; tSec += sampleDt) {
+          const x = ((tSec - activeTime) / WINDOW_SECONDS) * width;
           const y = baselineY - sampleECG(tSec, active.rhythmId, active.hr) * mvToPx;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
         }
         ctx.stroke();
         ctx.restore();
@@ -2479,7 +2456,7 @@
             el["ht-int-body"].innerHTML = iv.rows.map((row) => {
               const abn = isIntervalAbnormal(row.key, row.val) ? " is-abnormal" : "";
               return (
-                "<tr title=\"Normal range: " + row.range + "\">" +
+                '<tr title="Normal range: ' + row.range + '">' +
                   '<td class="ht-col-name">' + row.key + "</td>" +
                   '<td class="ht-col-val' + abn + '">' + row.val + "</td>" +
                   '<td class="ht-col-formula">' + row.formula + "</td>" +
@@ -2590,12 +2567,10 @@
         };
 
         if (isCorrect) {
-          // Ascending C5 -> E5 -> G5 clinical confirmation chime
           playNote(523.25, 0.00, 0.16, 0.085, "sine");
           playNote(659.25, 0.08, 0.18, 0.085, "sine");
           playNote(783.99, 0.16, 0.28, 0.09, "sine");
         } else {
-          // Muted descending E4 -> C#4 two-pulse caution tone
           playNote(329.63, 0.00, 0.14, 0.075, "triangle");
           playNote(277.18, 0.15, 0.22, 0.075, "triangle");
         }
@@ -2675,11 +2650,42 @@
       /* =========================================================
        * 7B. MINI 3-D VOLUMETRIC HEART MODEL & LOOP GUARDS
        * ========================================================= */
+      let heartVGradCache = null;
+      let heartVGradAsysCache = null;
+      let heartBgGradCache = {};
+      let lastHeartGlowColor = "";
+
+      function ensureHeartGradients(ctx) {
+        if (!heartVGradCache) {
+          heartVGradCache = ctx.createLinearGradient(-50, -18, 46, 78);
+          heartVGradCache.addColorStop(0, "#1d3550");
+          heartVGradCache.addColorStop(0.5, "#2e1f36");
+          heartVGradCache.addColorStop(1, "#090f18");
+
+          heartVGradAsysCache = ctx.createLinearGradient(-50, -18, 46, 78);
+          heartVGradAsysCache.addColorStop(0, "#1e293b");
+          heartVGradAsysCache.addColorStop(0.5, "#0f172a");
+          heartVGradAsysCache.addColorStop(1, "#090f18");
+        }
+      }
+
+      function getHeartBgGrad(ctx, key, colorStop) {
+        if (!heartBgGradCache[key]) {
+          const g = ctx.createRadialGradient(0, -4, 8, 0, -4, 96);
+          g.addColorStop(0, colorStop);
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          heartBgGradCache[key] = g;
+        }
+        return heartBgGradCache[key];
+      }
+
       function renderMiniHeart(ts, activeTime) {
         const canvas = el["heart-mini-canvas"];
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
+
+        ensureHeartGradients(ctx);
 
         const active = getActiveStrip();
         const r = RHYTHM_MAP[active.rhythmId];
@@ -2688,12 +2694,13 @@
         const rr = 60 / hr;
         const isQuiz = state.mode === "quiz";
 
+        const acuityKey = isQuiz ? "quiz" : (rId === "asystole" ? "asystole" : (r && r.acuity ? r.acuity : "normal"));
         const glowColor = isQuiz
           ? "#34D399"
           : (r && r.acuity === "critical" ? "#EF4444" : r && r.acuity === "warning" ? "#F59E0B" : "#4ADE80");
         const glowSoft = isQuiz
           ? "rgba(52, 211, 153, 0.28)"
-          : (r && r.acuity === "critical" ? "rgba(239, 68, 68, 0.32)" : r && r.acuity === "warning" ? "rgba(245, 158, 11, 0.3)" : "rgba(74, 222, 128, 0.28)");
+          : (rId === "asystole" ? "rgba(100, 116, 139, 0.12)" : (r && r.acuity === "critical" ? "rgba(239, 68, 68, 0.32)" : r && r.acuity === "warning" ? "rgba(245, 158, 11, 0.3)" : "rgba(74, 222, 128, 0.28)"));
 
         const t = activeTime;
         const phase = (((t % rr) + rr) % rr) / rr;
@@ -2704,8 +2711,11 @@
         if (heartSig === lastHeartSig) return;
         lastHeartSig = heartSig;
 
-        el["heart-mini-dot"].style.background = glowColor;
-        el["heart-mini-dot"].style.boxShadow = "0 0 6px " + glowColor;
+        if (lastHeartGlowColor !== glowColor) {
+          lastHeartGlowColor = glowColor;
+          el["heart-mini-dot"].style.background = glowColor;
+          el["heart-mini-dot"].style.boxShadow = "0 0 6px " + glowColor;
+        }
 
         const W = canvas.width;
         const H = canvas.height;
@@ -2773,10 +2783,7 @@
         ctx.save();
         ctx.translate(W / 2 + jitterX, H / 2 + 8 + jitterY);
 
-        const bgGrad = ctx.createRadialGradient(0, -4, 8, 0, -4, 96);
-        bgGrad.addColorStop(0, rId === "asystole" ? "rgba(100,116,139,0.12)" : glowSoft);
-        bgGrad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = bgGrad;
+        ctx.fillStyle = getHeartBgGrad(ctx, acuityKey, glowSoft);
         ctx.beginPath();
         ctx.arc(0, -4, 96, 0, Math.PI * 2);
         ctx.fill();
@@ -2805,10 +2812,7 @@
 
         ctx.save();
         ctx.scale(aScale, aScale);
-        const raGrad = ctx.createRadialGradient(-28, -32, 4, -24, -26, 36);
-        raGrad.addColorStop(0, rId === "asystole" ? "#334155" : "rgba(56, 189, 248, " + (0.28 + atrialAct * 0.42) + ")");
-        raGrad.addColorStop(1, "#0f1c2e");
-        ctx.fillStyle = raGrad;
+        ctx.fillStyle = rId === "asystole" ? "#334155" : "rgba(56, 189, 248, " + (0.28 + atrialAct * 0.42).toFixed(2) + ")";
         ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -2816,10 +2820,7 @@
         ctx.fill();
         ctx.stroke();
 
-        const laGrad = ctx.createRadialGradient(24, -28, 4, 22, -24, 34);
-        laGrad.addColorStop(0, rId === "asystole" ? "#334155" : "rgba(251, 113, 133, " + (0.26 + atrialAct * 0.4) + ")");
-        laGrad.addColorStop(1, "#1f1828");
-        ctx.fillStyle = laGrad;
+        ctx.fillStyle = rId === "asystole" ? "#334155" : "rgba(251, 113, 133, " + (0.26 + atrialAct * 0.4).toFixed(2) + ")";
         ctx.beginPath();
         ctx.ellipse(24, -24, 25, 21, 0.25, 0, Math.PI * 2);
         ctx.fill();
@@ -2828,11 +2829,7 @@
 
         ctx.save();
         ctx.scale(vScale, vScale);
-        const vGrad = ctx.createLinearGradient(-50, -18, 46, 78);
-        vGrad.addColorStop(0, rId === "asystole" ? "#1e293b" : "#1d3550");
-        vGrad.addColorStop(0.5, rId === "asystole" ? "#0f172a" : "#2e1f36");
-        vGrad.addColorStop(1, "#090f18");
-        ctx.fillStyle = vGrad;
+        ctx.fillStyle = rId === "asystole" ? heartVGradAsysCache : heartVGradCache;
         ctx.strokeStyle = rId === "asystole" ? "rgba(148,163,184,0.28)" : "rgba(186,230,253,0.45)";
         ctx.lineWidth = 2.4;
         ctx.beginPath();
@@ -2868,8 +2865,6 @@
           ctx.strokeStyle = glowColor;
           ctx.lineWidth = 2.2 + ventAct * 2.4;
           ctx.globalAlpha = Math.min(1, ventAct * 1.1);
-          ctx.shadowColor = glowColor;
-          ctx.shadowBlur = 12 * ventAct;
           ctx.beginPath();
           ctx.moveTo(0, 14);
           ctx.lineTo(-22, 48);
@@ -2880,29 +2875,33 @@
           ctx.moveTo(16, 38);
           ctx.lineTo(34, 28);
           ctx.stroke();
-          ctx.shadowBlur = 0;
           ctx.globalAlpha = 1;
         }
         ctx.restore();
 
         if (saGlow > 0.05) {
           ctx.save();
-          ctx.fillStyle = "#FCD34D";
-          ctx.shadowColor = "#F59E0B";
-          ctx.shadowBlur = 14 * saGlow;
+          ctx.fillStyle = "rgba(245, 158, 11, 0.3)";
           ctx.beginPath();
-          ctx.arc(-32, -32, 4 + saGlow * 4.5, 0, Math.PI * 2);
+          ctx.arc(-32, -32, 8 + saGlow * 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#FCD34D";
+          ctx.beginPath();
+          ctx.arc(-32, -32, 4 + saGlow * 4, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
 
         if (avAct > 0.05) {
           ctx.save();
+          ctx.globalAlpha = 0.28;
           ctx.fillStyle = glowColor;
-          ctx.shadowColor = glowColor;
-          ctx.shadowBlur = 14 * avAct;
           ctx.beginPath();
-          ctx.arc(-4, -10, 3.8 + avAct * 3.8, 0, Math.PI * 2);
+          ctx.arc(-4, -10, 8 + avAct * 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(-4, -10, 3.8 + avAct * 3.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
@@ -2917,25 +2916,27 @@
           }
         } else if (rId === "aflutter") {
           const ang = t * 14.0;
+          ctx.fillStyle = "rgba(245, 158, 11, 0.3)";
+          ctx.beginPath();
+          ctx.arc(-26 + Math.cos(ang) * 15, -26 + Math.sin(ang) * 12, 8.5, 0, Math.PI * 2);
+          ctx.fill();
           ctx.fillStyle = "#F59E0B";
-          ctx.shadowColor = "#F59E0B";
-          ctx.shadowBlur = 10;
           ctx.beginPath();
           ctx.arc(-26 + Math.cos(ang) * 15, -26 + Math.sin(ang) * 12, 4.2, 0, Math.PI * 2);
           ctx.fill();
-          ctx.shadowBlur = 0;
         }
 
         if (pacerSpikeGlow > 0.08) {
           const px = rId === "vpaced" ? 18 : -36;
           const py = rId === "vpaced" ? 42 : -36;
-          ctx.fillStyle = "#38BDF8";
-          ctx.shadowColor = "#38BDF8";
-          ctx.shadowBlur = 16;
+          ctx.fillStyle = "rgba(56, 189, 248, 0.32)";
           ctx.beginPath();
-          ctx.arc(px, py, 3.5 + pacerSpikeGlow * 4.5, 0, Math.PI * 2);
+          ctx.arc(px, py, 7.5 + pacerSpikeGlow * 6, 0, Math.PI * 2);
           ctx.fill();
-          ctx.shadowBlur = 0;
+          ctx.fillStyle = "#38BDF8";
+          ctx.beginPath();
+          ctx.arc(px, py, 3.5 + pacerSpikeGlow * 4, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         ctx.restore();
@@ -2963,7 +2964,9 @@
           stopFlatlineTone();
         }
         renderECG();
-        renderMiniHeart(ts, state.mode === "quiz" ? state.quizSweepTime : state.sweepTime);
+        if (state.mode !== "idle") {
+          renderMiniHeart(ts, state.mode === "quiz" ? state.quizSweepTime : state.sweepTime);
+        }
         scheduleLoop();
       }
 
@@ -3037,7 +3040,6 @@
           lastHoverIntSig = "";
 
           syncHRSlider(next);
-          updateHeaderPill();
           renderReferenceCard(next.id);
           updateIdleReelContent(next);
           updateIdleBannerUI();
@@ -3072,6 +3074,7 @@
       function syncTreatmentSectionVisibility() {
         const isSim = state.mode === "simulator";
         document.body.classList.toggle("mode-simulator", isSim);
+        document.body.classList.toggle("mode-idle", state.mode === "idle");
         document.body.setAttribute("data-mode", state.mode);
         if (el["ref-treatment-section"]) {
           el["ref-treatment-section"].hidden = false;
@@ -3122,21 +3125,9 @@
 
         if (isIdle) {
           startIdleCycle();
-        } else if (isQuiz && !state.quizAnswered && state.quizPhase === "active") {
-          setTextCached(el["header-rhythm-name"], "Quiz Active — Identify Strip");
-          setClassCached(el["header-acuity-dot"], "acuity-dot neutral");
-        } else {
-          updateHeaderPill();
         }
         updateHoverAndLabelLocks();
         renderECG();
-      }
-
-      function updateHeaderPill() {
-        const r = RHYTHM_MAP[state.simRhythmId];
-        if (!r) return;
-        setTextCached(el["header-rhythm-name"], r.name);
-        setClassCached(el["header-acuity-dot"], "acuity-dot " + (state.mode === "quiz" ? "neutral" : r.acuity));
       }
 
       function updatePauseUI() {
@@ -3221,7 +3212,6 @@
               state.lastFrameTs = null;
               lastHoverIntSig = "";
               syncHRSlider(r);
-              updateHeaderPill();
               renderRhythmSidebar();
               renderReferenceCard(r.id);
               renderECG();
@@ -3248,12 +3238,22 @@
         }
       }
 
+      function renderAcuityBox(r) {
+        const acuityMeta = {
+          normal: { badgeText: "Normal" },
+          warning: { badgeText: "Caution" },
+          critical: { badgeText: "Lethal" }
+        };
+        const meta = acuityMeta[r.acuity] || acuityMeta.normal;
+        setTextCached(el["ref-badge"], meta.badgeText);
+        setClassCached(el["ref-badge"], "acuity-badge " + r.acuity);
+      }
+
       function renderReferenceCard(id) {
         const r = RHYTHM_MAP[id];
         if (!r) return;
         setTextCached(el["ref-title"], r.name);
-        setTextCached(el["ref-badge"], r.acuityLabel);
-        setClassCached(el["ref-badge"], "acuity-badge " + r.acuity);
+        renderAcuityBox(r);
 
         const iv = computeIntervals(id, state.simHR);
         const intMap = [
@@ -3270,6 +3270,9 @@
         });
 
         renderTreatmentOptions(r);
+        if (el["ref-pearls-text"]) {
+          setTextCached(el["ref-pearls-text"], r.pearl || "");
+        }
         syncTreatmentSectionVisibility();
 
         setTextCached(el["ref-regularity"], r.regularityText);
@@ -3279,7 +3282,6 @@
         setTextCached(el["ref-pr"], r.prText);
         setTextCached(el["ref-qrs"], r.qrsText);
         setTextCached(el["ref-abnormal"], r.abnormalBeatsText);
-        setTextCached(el["ref-pearl"], r.pearl);
 
         if (state.pinnedIntervalKey) {
           const pinnedCard = document.querySelector('.int-card[data-int-key="' + state.pinnedIntervalKey + '"]');
@@ -3397,8 +3399,6 @@
         state.hardSearchQuery = "";
         if (el["hard-search"]) el["hard-search"].value = "";
 
-        setTextCached(el["header-rhythm-name"], "Quiz Active — Identify Strip");
-        setClassCached(el["header-acuity-dot"], "acuity-dot neutral");
         updateHoverAndLabelLocks();
 
         setTextCached(el["q-num"], String(state.quizIndex + 1));
@@ -3455,9 +3455,6 @@
         if (isCorrect) state.quizScore += 1;
         state.quizHistory.push({ scenario: sc, selectedId: selectedId, correct: isCorrect });
         playQuizFeedbackTone(isCorrect);
-
-        setTextCached(el["header-rhythm-name"], target.name);
-        setClassCached(el["header-acuity-dot"], "acuity-dot neutral");
 
         if (state.quizDifficulty === "hard") {
           el["hard-search"].disabled = true;
@@ -3641,7 +3638,6 @@
           el["btn-calipers"].classList.toggle("btn-active-cyan", state.showCalipers);
           el["caliper-inline"].classList.toggle("hidden", !state.showCalipers);
           el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers);
-          el["status-hint"].classList.toggle("hidden", state.showCalipers);
           renderECG();
         });
 
@@ -3928,7 +3924,6 @@
         cacheDOM();
         renderRhythmSidebar();
         syncHRSlider(RHYTHM_MAP[state.simRhythmId]);
-        updateHeaderPill();
         renderReferenceCard(state.simRhythmId);
         syncTreatmentSectionVisibility();
         updatePauseUI();
