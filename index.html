@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="x-nairu-build" content="v1.1.0" />
   <title>Nairu ECG — Telemetry Simulator &amp; Clinical Quiz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -128,7 +129,7 @@
     }
     html[data-theme="light"] .sidebar-watermark {
       border-top-color: var(--border-hairline);
-      color: rgba(51, 65, 85, 0.55);
+      color: rgba(51, 65, 85, 0.65);
     }
     html[data-theme="light"] .sidebar-watermark:hover { color: #0F172A; }
 
@@ -141,7 +142,7 @@
     }
     html[data-theme="light"] .idle-ambient-hud,
     html[data-theme="light"] .idle-reel-strip {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       border-color: rgba(15, 23, 42, 0.12);
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
@@ -159,7 +160,7 @@
     html[data-theme="light"] .idle-acuity-pill.normal { background: #ECFDF5; border-color: rgba(5, 150, 105, 0.4); color: #065F46; }
     html[data-theme="light"] .idle-acuity-pill.warning { background: #FFFBEB; border-color: rgba(217, 119, 6, 0.45); color: #92400E; }
     html[data-theme="light"] .idle-acuity-pill.critical { background: #FEF2F2; border-color: rgba(220, 38, 38, 0.45); color: #991B1B; }
-    html[data-theme="light"] .idle-watermark-corner { color: rgba(51, 65, 85, 0.58); }
+    html[data-theme="light"] .idle-watermark-corner { color: rgba(51, 65, 85, 0.65); }
 
     /* Light Mode Control Bar & Scrolling Clinical Pearl Ticker */
     html[data-theme="light"] .caliper-inline {
@@ -284,6 +285,14 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hairline);
+      flex-shrink: 0;
+      margin: 0 2px;
     }
 
     .brand-icon {
@@ -446,12 +455,11 @@
       overflow: hidden;
     }
     .sidebar-head {
-      padding: 9px 10px 6px;
+      padding: 9px 10px 8px;
       border-bottom: 1px solid var(--border-hairline);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 7px;
     }
     .search-wrap {
@@ -460,7 +468,6 @@
       align-items: center;
       width: 100%;
       max-width: 212px;
-      margin: 0 auto;
     }
     .search-icon-svg {
       position: absolute;
@@ -472,7 +479,7 @@
     }
     .search-input {
       width: 100%;
-      padding: 5px 8px 5px 27px;
+      padding: 5px 24px 5px 27px;
       border-radius: 6px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-input);
@@ -487,6 +494,57 @@
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.14);
     }
     .search-input::placeholder { color: var(--text-muted); }
+    .search-clear-btn {
+      position: absolute;
+      right: 5px;
+      width: 16px;
+      height: 16px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-panel-elevated);
+    }
+
+    .acuity-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3px;
+      width: 100%;
+      max-width: 212px;
+    }
+    .acuity-filter-btn {
+      padding: 3px 4px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .acuity-filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .acuity-filter-btn.active {
+      background: var(--accent-cyan-soft);
+      border-color: rgba(56, 189, 248, 0.52);
+      color: var(--accent-cyan);
+    }
 
     .rhythm-list {
       flex: 1;
@@ -542,26 +600,24 @@
       flex-shrink: 0;
       padding: 6px 12px;
       border-top: 1px solid rgba(51, 65, 85, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
       font-size: 9.5px;
       line-height: 1.35;
       letter-spacing: 0.02em;
-      color: rgba(148, 163, 184, 0.38);
+      color: rgba(148, 163, 184, 0.45);
       user-select: none;
       transition: color 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .sidebar-watermark:hover { color: rgba(148, 163, 184, 0.78); }
+    .sidebar-watermark:hover { color: rgba(148, 163, 184, 0.85); }
     .version-tag {
       font-family: var(--font-mono);
       font-size: 9px;
-      font-weight: 600;
-      opacity: 0.72;
-      letter-spacing: 0.04em;
+      opacity: 0.9;
+      white-space: nowrap;
     }
-    .sidebar-watermark:hover { color: rgba(148, 163, 184, 0.78); }
 
     /* =========================================================
      * SPACIOUS IDLE MODE
@@ -677,6 +733,13 @@
       letter-spacing: 0.01em;
     }
 
+    .idle-hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
     .idle-ring-wrap {
       position: relative;
       width: 58px;
@@ -744,6 +807,7 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
       transition: opacity 0.38s ease, transform 0.38s ease;
     }
+    .idle-reel-strip.is-clean-hidden { display: none; }
 
     .idle-reel-cell {
       display: flex;
@@ -787,7 +851,7 @@
       align-self: flex-end;
       font-size: 10px;
       letter-spacing: 0.03em;
-      color: rgba(148, 163, 184, 0.42);
+      color: rgba(148, 163, 184, 0.48);
       user-select: none;
       pointer-events: none;
     }
@@ -821,7 +885,6 @@
     .monitor-bezel.caliper-grab { cursor: grab; }
     .monitor-bezel.caliper-grabbing { cursor: grabbing; }
 
-    /* Synced light/frosted chrome when Pink Paper grid theme is active */
     .monitor-bezel[data-grid-theme="paper"] {
       background: #FFF6F7;
       border-color: rgba(215, 55, 72, 0.35);
@@ -888,6 +951,30 @@
     }
     .status-chip.paused .status-dot {
       background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber);
+    }
+
+    .bezel-pearl-pill {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      z-index: 4;
+      max-width: calc(100% - 20px);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(8, 13, 20, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      color: #E2E8F0;
+      font-size: 0.67rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+    .monitor-bezel[data-grid-theme="paper"] .bezel-pearl-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(2, 132, 199, 0.38);
+      color: #0F172A;
     }
 
     /* =========================================================
@@ -1057,7 +1144,8 @@
     .sim-pearl-track.is-scrolling {
       animation: pearlTicker var(--pearl-dur, 14s) linear infinite;
     }
-    .sim-pearl-inline:hover .sim-pearl-track.is-scrolling {
+    .sim-pearl-inline:hover .sim-pearl-track.is-scrolling,
+    .sim-pearl-track.is-dragging-paused {
       animation-play-state: paused;
     }
     .sim-pearl-copy {
@@ -1424,12 +1512,19 @@
     .quiz-feedback.correct { background: var(--accent-green-soft); border: 1px solid rgba(74, 222, 128, 0.45); }
     .quiz-feedback.wrong { background: var(--accent-red-soft); border: 1px solid rgba(239, 68, 68, 0.45); }
     .fb-title { font-weight: 700; margin-bottom: 3px; }
+    .fb-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
     .fb-choices {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-top: 8px;
-      max-height: 220px;
+      margin-top: 6px;
+      max-height: 185px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -1545,28 +1640,11 @@
         <span class="bpm-unit">BPM</span>
       </div>
 
+      <!-- Strip Tools Group -->
       <button id="btn-pause" class="btn" type="button" title="Pause / Resume ECG Strip (Space)" aria-label="Pause strip">
         <svg id="pause-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="6" y="4" width="4" height="16" rx="1"></rect>
           <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-        </svg>
-      </button>
-
-      <button id="btn-sound" class="btn" type="button" title="Toggle heart rhythm beep sounds" aria-label="Sound Off">
-        <svg id="sound-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
-
-      <button id="btn-grid" class="btn" type="button" title="Switch to Pink Paper (G)" aria-label="Grid Theme: Phosphor Dark">
-        <svg id="grid-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-          <line x1="3" y1="9" x2="21" y2="9"></line>
-          <line x1="3" y1="15" x2="21" y2="15"></line>
-          <line x1="9" y1="3" x2="9" y2="21"></line>
-          <line x1="15" y1="3" x2="15" y2="21"></line>
         </svg>
       </button>
 
@@ -1577,6 +1655,27 @@
           <line x1="6" y1="12" x2="18" y2="12"></line>
           <polyline points="9 9 6 12 9 15"></polyline>
           <polyline points="15 9 18 12 15 15"></polyline>
+        </svg>
+      </button>
+
+      <span class="topbar-divider" aria-hidden="true"></span>
+
+      <!-- Display & Audio Group -->
+      <button id="btn-sound" class="btn" type="button" title="Toggle heart rhythm beep sounds" aria-label="Sound Off">
+        <svg id="sound-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <button id="btn-grid" class="btn" type="button" title="Switch to Light Mode (G)" aria-label="Theme: Dark (Phosphor)">
+        <svg id="grid-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="3" y1="15" x2="21" y2="15"></line>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+          <line x1="15" y1="3" x2="15" y2="21"></line>
         </svg>
       </button>
     </div>
@@ -1593,10 +1692,17 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <input id="rhythm-search" class="search-input" type="search" placeholder="Search rhythms..." aria-label="Search rhythms" />
+          <button id="rhythm-search-clear" class="search-clear-btn hidden" type="button" title="Clear search" aria-label="Clear search">&times;</button>
+        </div>
+        <div id="acuity-filter-bar" class="acuity-filter-bar" role="group" aria-label="Filter rhythms by acuity">
+          <button class="acuity-filter-btn active" data-acuity="all" type="button">All</button>
+          <button class="acuity-filter-btn" data-acuity="normal" type="button">Normal</button>
+          <button class="acuity-filter-btn" data-acuity="warning" type="button">Caution</button>
+          <button class="acuity-filter-btn" data-acuity="critical" type="button">Lethal</button>
         </div>
       </div>
       <div id="rhythm-list" class="rhythm-list"></div>
-      <div class="sidebar-watermark"><span>Developed by Nairu. 2026-2027.</span><span id="sidebar-version" class="version-tag">v1.0.1</span></div>
+      <div class="sidebar-watermark"><span>Developed by Nairu. 2026-2027.</span><span id="sidebar-version" class="version-tag">v1.1.0</span></div>
     </aside>
 
     <!-- CENTER STAGE (1fr) -->
@@ -1618,12 +1724,15 @@
             <span>Upright P before every narrow QRS; fixed PR 0.12–0.20 s and steady R–R at 60–100 bpm.</span>
           </div>
         </div>
-        <div class="idle-ring-wrap" aria-label="Next rhythm countdown">
-          <svg class="idle-ring-svg" viewBox="0 0 58 58">
-            <circle class="idle-ring-track" cx="29" cy="29" r="24"></circle>
-            <circle id="idle-ring-fill" class="idle-ring-fill" cx="29" cy="29" r="24"></circle>
-          </svg>
-          <span id="idle-countdown" class="idle-ring-text">30s</span>
+        <div class="idle-hud-controls">
+          <button id="btn-idle-clean" class="btn btn-xs" type="button" title="Toggle 6-card strip for calmer background study" aria-pressed="false">Clean Trace</button>
+          <div class="idle-ring-wrap" aria-label="Next rhythm countdown">
+            <svg class="idle-ring-svg" viewBox="0 0 58 58">
+              <circle class="idle-ring-track" cx="29" cy="29" r="24"></circle>
+              <circle id="idle-ring-fill" class="idle-ring-fill" cx="29" cy="29" r="24"></circle>
+            </svg>
+            <span id="idle-countdown" class="idle-ring-text">30s</span>
+          </div>
         </div>
       </div>
 
@@ -1637,6 +1746,8 @@
             <span id="status-text">LIVE</span>
           </span>
         </div>
+
+        <div id="bezel-pearl-pill" class="bezel-pearl-pill hidden" aria-live="polite"></div>
 
         <!-- Compact Floating Mini 3-D Heart Model Widget -->
         <div id="heart-mini-widget" class="heart-mini-widget" role="region" aria-label="Mini 3-D Heart Model">
@@ -1723,7 +1834,7 @@
         </div>
       </div>
 
-      <div id="idle-watermark-corner" class="idle-watermark-corner hidden">Developed by Nairu. 2026-2027. &bull; <span id="idle-version">v1.0.1</span></div>
+      <div id="idle-watermark-corner" class="idle-watermark-corner hidden">Developed by Nairu. 2026-2027. &bull; <span id="idle-version" class="version-tag">v1.1.0</span></div>
     </section>
 
     <!-- RIGHT PANEL (292px / 560px in Hard Quiz Mode) -->
@@ -1834,7 +1945,10 @@
           <div id="quiz-feedback" class="quiz-feedback hidden" aria-live="polite">
             <div id="fb-title" class="fb-title"></div>
             <div id="fb-text"></div>
-            <div id="fb-choices" class="fb-choices"></div>
+            <div class="fb-toggle-row">
+              <button id="btn-toggle-fb-choices" class="btn btn-xs" type="button" aria-expanded="false">Show Option Breakdown</button>
+            </div>
+            <div id="fb-choices" class="fb-choices hidden"></div>
           </div>
 
           <button id="btn-next-q" class="btn btn-primary hidden" style="width:100%;padding:8px 12px;" type="button">Next Question &rarr;</button>
@@ -1878,7 +1992,6 @@
       /* =========================================================
        * 1. CLINICAL RHYTHM DEFINITIONS (35 RHYTHMS)
        * ========================================================= */
-      const APP_VERSION = "v1.0.1";
       const RHYTHMS = [
         { id: "nsr", name: "Normal Sinus Rhythm", category: "Sinus", acuity: "normal", acuityLabel: "Normal", minHR: 60, maxHR: 100, defaultHR: 72, hrAdjustable: true, regularityText: "Regular", rateText: "60–100 BPM", pWaveText: "Upright, before every QRS", prText: "0.12–0.20 s (normal)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "None required", nonPharm: "Routine monitoring & reassurance", pearl: "Upright P before every narrow QRS; fixed PR 0.12–0.20 s and steady R–R at 60–100 bpm.", distractors: ["sinus_brady", "sinus_tach", "sinus_arrhythmia", "av1"] },
         { id: "sinus_brady", name: "Sinus Bradycardia", category: "Sinus", acuity: "warning", acuityLabel: "Caution", minHR: 40, maxHR: 59, defaultHR: 50, hrAdjustable: true, regularityText: "Regular", rateText: "< 60 BPM", pWaveText: "Upright, before every QRS", prText: "0.12–0.20 s (normal)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "If symptomatic: Atropine 1 mg IV q3–5 min (max 3 mg); dopamine or epinephrine infusion", nonPharm: "Observe if stable; transcutaneous pacing if unstable", pearl: "Identical Lead II morphology to NSR (upright P, fixed PR, narrow QRS), just < 60 bpm.", distractors: ["nsr", "junctional", "mobitz1", "av3"] },
@@ -1918,6 +2031,7 @@
       ];
 
       const RHYTHM_MAP = Object.fromEntries(RHYTHMS.map((r) => [r.id, r]));
+      const APP_VERSION = "v1.1.0";
       const WINDOW_SECONDS = 6.0;
       const INTERVAL_RANGES = {
         RR: "600–1000 ms",
@@ -1941,6 +2055,9 @@
         showCalipers: false,
         marchOut: false,
         searchQuery: "",
+        acuityFilter: "all",
+        idleCleanTrace: false,
+        quizBreakdownExpanded: false,
 
         idleTimerId: null,
         idleSecondsLeft: 30,
@@ -1994,13 +2111,13 @@
           "btn-sound", "sound-icon",
           "btn-grid", "grid-icon",
           "btn-calipers",
-          "workstation", "rhythm-sidebar", "rhythm-search", "rhythm-list",
-          "center-stage", "idle-ambient-hud", "idle-acuity-pill", "idle-rhythm-title", "idle-pearl-line",
+          "workstation", "rhythm-sidebar", "rhythm-search", "rhythm-search-clear", "acuity-filter-bar", "rhythm-list",
+          "center-stage", "idle-ambient-hud", "btn-idle-clean", "idle-acuity-pill", "idle-rhythm-title", "idle-pearl-line",
           "idle-ring-fill", "idle-countdown", "idle-reel-strip",
           "idle-key-regularity", "idle-key-rate", "idle-key-pwave",
           "idle-key-pr", "idle-key-qrs", "idle-key-abnormal", "idle-watermark-corner",
           "sidebar-version", "idle-version",
-          "control-bar", "monitor-bezel", "ecg-canvas", "status-chip", "status-text",
+          "control-bar", "monitor-bezel", "ecg-canvas", "bezel-pearl-pill", "status-chip", "status-text",
           "heart-mini-widget", "heart-mini-dot", "heart-mini-canvas",
           "hr-inline-wrap", "hr-slider", "hr-slider-val", "btn-hr-reset",
           "sim-pearl-inline", "sim-pearl-viewport", "sim-pearl-track", "sim-pearl-text", "sim-pearl-text-dup",
@@ -2018,7 +2135,7 @@
           "q-num", "q-total-wrap", "q-total", "q-score", "q-answered", "q-acc",
           "btn-end-quiz", "quiz-progress-fill", "quiz-options",
           "hard-picker", "hard-search", "hard-list",
-          "quiz-feedback", "fb-title", "fb-text", "fb-choices", "btn-next-q",
+          "quiz-feedback", "fb-title", "fb-text", "btn-toggle-fb-choices", "fb-choices", "btn-next-q",
           "sum-sub", "sum-pct", "sum-frac", "breakdown-grid", "btn-restart-quiz", "btn-back-sim"
         ];
         ids.forEach((id) => { el[id] = document.getElementById(id); });
@@ -3204,6 +3321,22 @@
         }
       }
 
+      function syncCaliperPearlLayout() {
+        const isSim = state.mode === "simulator";
+        const hideInlinePearl = !isSim || state.showCalipers;
+        if (el["sim-pearl-inline"]) {
+          el["sim-pearl-inline"].classList.toggle("hidden", hideInlinePearl);
+        }
+        if (el["bezel-pearl-pill"]) {
+          const showPill = isSim && state.showCalipers;
+          el["bezel-pearl-pill"].classList.toggle("hidden", !showPill);
+          if (showPill) {
+            const text = el["sim-pearl-text"] ? el["sim-pearl-text"].textContent : "";
+            setTextCached(el["bezel-pearl-pill"], "Clinical Pearl: " + text);
+          }
+        }
+      }
+
       function setMode(newMode) {
         if (state.mode === "idle" && newMode !== "idle") {
           stopIdleCycle();
@@ -3236,12 +3369,13 @@
         el["center-stage"].classList.toggle("idle-stage", isIdle);
         el["idle-ambient-hud"].classList.toggle("hidden", !isIdle);
         el["idle-reel-strip"].classList.toggle("hidden", !isIdle);
+        el["idle-reel-strip"].classList.toggle("is-clean-hidden", isIdle && state.idleCleanTrace);
         el["idle-watermark-corner"].classList.toggle("hidden", !isIdle);
         el["control-bar"].classList.toggle("hidden", isIdle);
 
         el["ref-card"].classList.toggle("hidden", isQuiz || isIdle);
         el["hr-inline-wrap"].classList.toggle("hidden", isQuiz || isIdle);
-        el["sim-pearl-inline"].classList.toggle("hidden", isQuiz || isIdle);
+        syncCaliperPearlLayout();
         el["quiz-view"].classList.toggle("hidden", !isQuiz);
 
         if (isIdle) {
@@ -3293,6 +3427,9 @@
       function renderRhythmSidebar() {
         const list = el["rhythm-list"];
         const q = state.searchQuery.trim().toLowerCase();
+        if (el["rhythm-search-clear"]) {
+          el["rhythm-search-clear"].classList.toggle("hidden", !q);
+        }
         list.innerHTML = "";
 
         const categoryOrder = [
@@ -3313,10 +3450,11 @@
           critical: 2
         };
 
-        const filtered = (q
-          ? RHYTHMS.filter((r) => r.name.toLowerCase().includes(q) || r.category.toLowerCase().includes(q))
-          : RHYTHMS.slice()
-        ).sort((a, b) => {
+        const filtered = (RHYTHMS.filter((r) => {
+          const matchesAcuity = state.acuityFilter === "all" || r.acuity === state.acuityFilter;
+          const matchesQuery = !q || r.name.toLowerCase().includes(q) || r.category.toLowerCase().includes(q);
+          return matchesAcuity && matchesQuery;
+        })).sort((a, b) => {
           const catA = categoryOrder.indexOf(a.category);
           const catB = categoryOrder.indexOf(b.category);
           const rankCatA = catA === -1 ? categoryOrder.length : catA;
@@ -3395,6 +3533,7 @@
         if (!r) return;
         setTextCached(el["ref-title"], r.name);
         setTextCached(el["sim-pearl-text"], r.pearl || "");
+        syncCaliperPearlLayout();
         requestAnimationFrame(syncPearlTicker);
         renderAcuityBox(r);
 
@@ -3629,6 +3768,10 @@
         setClassCached(el["quiz-feedback"], "quiz-feedback " + (isCorrect ? "correct" : "wrong"));
         setTextCached(el["fb-title"], isCorrect ? "Correct — " + target.name : "Actual: " + target.name);
         setTextCached(el["fb-text"], target.pearl);
+        state.quizBreakdownExpanded = false;
+        el["fb-choices"].classList.add("hidden");
+        setTextCached(el["btn-toggle-fb-choices"], "Show Option Breakdown");
+        el["btn-toggle-fb-choices"].setAttribute("aria-expanded", "false");
 
         const buildItem = (opt, labelPrefix, isTarget, isChosen) => {
           let cls = "fb-choice-item";
@@ -3784,76 +3927,49 @@
           state.searchQuery = e.target.value || "";
           renderRhythmSidebar();
         });
+        el["rhythm-search-clear"].addEventListener("click", () => {
+          state.searchQuery = "";
+          el["rhythm-search"].value = "";
+          renderRhythmSidebar();
+          el["rhythm-search"].focus();
+        });
+        el["acuity-filter-bar"].querySelectorAll(".acuity-filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.acuityFilter = btn.dataset.acuity || "all";
+            el["acuity-filter-bar"].querySelectorAll(".acuity-filter-btn").forEach((b) => {
+              b.classList.toggle("active", b === btn);
+            });
+            renderRhythmSidebar();
+          });
+        });
+
+        el["btn-idle-clean"].addEventListener("click", () => {
+          state.idleCleanTrace = !state.idleCleanTrace;
+          el["btn-idle-clean"].setAttribute("aria-pressed", String(state.idleCleanTrace));
+          el["btn-idle-clean"].classList.toggle("btn-active-cyan", state.idleCleanTrace);
+          el["idle-reel-strip"].classList.toggle("is-clean-hidden", state.idleCleanTrace);
+        });
+
+        el["btn-toggle-fb-choices"].addEventListener("click", () => {
+          state.quizBreakdownExpanded = !state.quizBreakdownExpanded;
+          el["fb-choices"].classList.toggle("hidden", !state.quizBreakdownExpanded);
+          el["btn-toggle-fb-choices"].setAttribute("aria-expanded", String(state.quizBreakdownExpanded));
+          setTextCached(
+            el["btn-toggle-fb-choices"],
+            state.quizBreakdownExpanded ? "Hide Option Breakdown" : "Show Option Breakdown"
+          );
+        });
+
         el["hard-search"].addEventListener("input", (e) => {
           state.hardSearchQuery = e.target.value || "";
           renderHardPickerList();
         });
 
-        document.addEventListener("visibilitychange", () => {
-          if (document.hidden) {
-            stopFlatlineTone();
-            state.rafScheduled = false;
-          } else {
-            state.lastFrameTs = null;
-            renderECG();
-            scheduleLoop();
-          }
-        });
-
-        el["btn-calipers"].addEventListener("click", () => {
-          state.showCalipers = !state.showCalipers;
-          if (state.showCalipers) {
-            state.isPaused = true;
-            state.lastFrameTs = null;
-            stopFlatlineTone();
-            updatePauseUI();
-          } else {
-            state.isPaused = false;
-            state.lastFrameTs = null;
-            updatePauseUI();
-            scheduleLoop();
-          }
-          el["btn-calipers"].setAttribute("aria-label", state.showCalipers ? "Calipers On" : "Calipers Off");
-          el["btn-calipers"].classList.toggle("btn-active-cyan", state.showCalipers);
-          el["caliper-inline"].classList.toggle("hidden", !state.showCalipers);
-          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers && !state.caliperLocked);
-          el["monitor-bezel"].classList.toggle("caliper-grab", state.showCalipers && state.caliperLocked);
-          renderECG();
-        });
-
-        el["btn-caliper-lock"].addEventListener("click", () => {
-          state.caliperLocked = !state.caliperLocked;
-          setTextCached(el["caliper-lock-label"], state.caliperLocked ? "Locked" : "Lock");
-          el["caliper-lock-icon"].innerHTML = state.caliperLocked
-            ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>'
-            : '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
-          el["btn-caliper-lock"].classList.toggle("btn-active-amber", state.caliperLocked);
-          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers && !state.caliperLocked);
-          el["monitor-bezel"].classList.toggle("caliper-grab", state.showCalipers && state.caliperLocked);
-          renderECG();
-        });
-
-        el["btn-caliper-march"].addEventListener("click", () => {
-          state.marchOut = !state.marchOut;
-          setTextCached(el["caliper-march-label"], state.marchOut ? "March Out: On" : "March Out: Off");
-          el["btn-caliper-march"].classList.toggle("btn-active-cyan", state.marchOut);
-          renderECG();
-        });
-
-        el["btn-caliper-reset"].addEventListener("click", () => {
-          state.caliperA = 0.25;
-          state.caliperB = 0.42;
-          renderECG();
-        });
-
         el["hr-slider"].addEventListener("input", (e) => {
-          const val = parseInt(e.target.value, 10);
-          if (!Number.isNaN(val)) {
-            state.simHR = val;
-            setTextCached(el["hr-slider-val"], val + " BPM");
-            renderReferenceCard(state.simRhythmId);
-            renderECG();
-          }
+          state.simHR = parseInt(e.target.value, 10) || 72;
+          setTextCached(el["hr-slider-val"], state.simHR + " BPM");
+          renderReferenceCard(state.simRhythmId);
+          renderECG();
         });
 
         el["btn-hr-reset"].addEventListener("click", () => {
@@ -3865,156 +3981,201 @@
           renderECG();
         });
 
-        el["diff-grid"].querySelectorAll(".diff-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            el["diff-grid"].querySelectorAll(".diff-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            state.quizDifficulty = btn.dataset.diff;
-          });
-        });
-        el["len-grid"].querySelectorAll(".len-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            el["len-grid"].querySelectorAll(".len-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            state.quizLength = btn.dataset.len === "endless" ? "endless" : parseInt(btn.dataset.len, 10);
-          });
+        el["btn-calipers"].addEventListener("click", () => {
+          state.showCalipers = !state.showCalipers;
+          if (state.showCalipers && !state.isPaused) {
+            state.isPaused = true;
+            state.lastFrameTs = null;
+            stopFlatlineTone();
+            updatePauseUI();
+          }
+          el["btn-calipers"].setAttribute("aria-label", state.showCalipers ? "Calipers On" : "Calipers Off");
+          el["btn-calipers"].classList.toggle("btn-active-cyan", state.showCalipers);
+          el["caliper-inline"].classList.toggle("hidden", !state.showCalipers);
+          syncCaliperPearlLayout();
+          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers && !state.caliperLocked);
+          el["monitor-bezel"].classList.toggle("caliper-grab", state.showCalipers && state.caliperLocked);
+          renderECG();
         });
 
-        el["btn-start-quiz"].addEventListener("click", startQuiz);
-        el["btn-next-q"].addEventListener("click", () => { state.quizIndex += 1; loadQuestion(); });
-        el["btn-end-quiz"].addEventListener("click", () => {
-          if (state.quizHistory.length > 0) showSummary();
-          else {
-            state.quizPhase = "setup";
-            updateHardLayoutClass();
-            el["quiz-active"].classList.add("hidden");
-            el["quiz-setup"].classList.remove("hidden");
-          }
+        el["btn-caliper-lock"].addEventListener("click", () => {
+          state.caliperLocked = !state.caliperLocked;
+          el["btn-caliper-lock"].classList.toggle("btn-active-amber", state.caliperLocked);
+          setTextCached(el["caliper-lock-label"], state.caliperLocked ? "Locked" : "Lock");
+          el["caliper-lock-icon"].innerHTML = state.caliperLocked
+            ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>'
+            : '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers && !state.caliperLocked);
+          el["monitor-bezel"].classList.toggle("caliper-grab", state.showCalipers && state.caliperLocked);
+          renderECG();
         });
-        el["btn-restart-quiz"].addEventListener("click", () => {
-          state.quizPhase = "setup";
-          updateHardLayoutClass();
-          el["quiz-summary"].classList.add("hidden");
-          el["quiz-setup"].classList.remove("hidden");
+
+        el["btn-caliper-march"].addEventListener("click", () => {
+          state.marchOut = !state.marchOut;
+          el["btn-caliper-march"].classList.toggle("btn-active-cyan", state.marchOut);
+          setTextCached(el["caliper-march-label"], state.marchOut ? "March Out: On" : "March Out: Off");
+          renderECG();
         });
-        el["btn-back-sim"].addEventListener("click", () => setMode("simulator"));
+
+        el["btn-caliper-reset"].addEventListener("click", () => {
+          state.caliperA = 0.25;
+          state.caliperB = 0.42;
+          state.caliperLocked = false;
+          el["btn-caliper-lock"].classList.remove("btn-active-amber");
+          setTextCached(el["caliper-lock-label"], "Lock");
+          el["caliper-lock-icon"].innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers);
+          el["monitor-bezel"].classList.remove("caliper-grab");
+          renderECG();
+        });
 
         const bezel = el["monitor-bezel"];
-        const getFrac = (evt) => {
+        const getFracFromClientX = (clientX) => {
           const rect = bezel.getBoundingClientRect();
-          return Math.max(0.01, Math.min(0.99, (evt.clientX - rect.left) / rect.width));
+          return Math.max(0.02, Math.min(0.98, (clientX - rect.left) / Math.max(1, rect.width)));
         };
 
         bezel.addEventListener("pointerdown", (e) => {
-          if (e.target.closest("#heart-mini-widget")) return;
           if (!state.showCalipers) return;
-          const f = getFrac(e);
-          const dA = Math.abs(f - state.caliperA);
-          const dB = Math.abs(f - state.caliperB);
-          const minX = Math.min(state.caliperA, state.caliperB);
-          const maxX = Math.max(state.caliperA, state.caliperB);
-
-          if (state.caliperLocked && (dA < 0.04 || dB < 0.04 || (f >= minX && f <= maxX))) {
-            state.draggingCaliper = "BOTH";
-            state.dragStartFrac = f;
-            state.dragStartA = state.caliperA;
-            state.dragStartB = state.caliperB;
-            bezel.classList.add("caliper-grabbing");
+          const frac = getFracFromClientX(e.clientX);
+          state.dragStartFrac = frac;
+          state.dragStartA = state.caliperA;
+          state.dragStartB = state.caliperB;
+          if (state.caliperLocked) {
+            state.draggingCaliper = "both";
           } else {
+            const dA = Math.abs(frac - state.caliperA);
+            const dB = Math.abs(frac - state.caliperB);
             state.draggingCaliper = dA <= dB ? "A" : "B";
-            if (state.draggingCaliper === "A") state.caliperA = f;
-            else state.caliperB = f;
+            if (state.draggingCaliper === "A") state.caliperA = frac;
+            else state.caliperB = frac;
           }
           bezel.setPointerCapture(e.pointerId);
+          bezel.classList.add("caliper-grabbing");
+          if (el["sim-pearl-track"]) el["sim-pearl-track"].classList.add("is-dragging-paused");
           renderECG();
         });
 
         bezel.addEventListener("pointermove", (e) => {
-          if (state.draggingCaliper) {
-            const f = getFrac(e);
-            if (state.draggingCaliper === "BOTH") {
-              const span = Math.abs(state.dragStartB - state.dragStartA);
-              const rawDelta = f - state.dragStartFrac;
-              let newA = state.dragStartA + rawDelta;
-              let newB = state.dragStartB + rawDelta;
-              const minOld = Math.min(newA, newB);
-              const maxOld = Math.max(newA, newB);
-              if (minOld < 0.01) {
-                const shift = 0.01 - minOld;
-                newA += shift; newB += shift;
-              } else if (maxOld > 0.99) {
-                const shift = maxOld - 0.99;
-                newA -= shift; newB -= shift;
-              }
-              if (span < 0.98) {
-                state.caliperA = Math.max(0.01, Math.min(0.99, newA));
-                state.caliperB = Math.max(0.01, Math.min(0.99, newB));
-              }
-            } else if (state.draggingCaliper === "A") {
-              state.caliperA = f;
-            } else {
-              state.caliperB = f;
-            }
-            renderECG();
+          if (!state.showCalipers || !state.draggingCaliper) return;
+          const frac = getFracFromClientX(e.clientX);
+          if (state.draggingCaliper === "A") {
+            state.caliperA = frac;
+          } else if (state.draggingCaliper === "B") {
+            state.caliperB = frac;
+          } else if (state.draggingCaliper === "both") {
+            const delta = frac - state.dragStartFrac;
+            const span = state.dragStartB - state.dragStartA;
+            let nextA = state.dragStartA + delta;
+            let nextB = nextA + span;
+            if (nextA < 0.02) { nextA = 0.02; nextB = nextA + span; }
+            if (nextB > 0.98) { nextB = 0.98; nextA = nextB - span; }
+            state.caliperA = Math.max(0.02, Math.min(0.98, nextA));
+            state.caliperB = Math.max(0.02, Math.min(0.98, nextB));
           }
+          renderECG();
         });
 
         const endDrag = () => {
           state.draggingCaliper = null;
           bezel.classList.remove("caliper-grabbing");
+          if (el["sim-pearl-track"]) el["sim-pearl-track"].classList.remove("is-dragging-paused");
         };
         bezel.addEventListener("pointerup", endDrag);
         bezel.addEventListener("pointercancel", endDrag);
 
-        document.addEventListener("keydown", (e) => {
-          if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-          if (e.code === "Escape" && state.pinnedIntervalKey) { clearIntervalPin(); return; }
-          if (e.code === "Space") { e.preventDefault(); togglePause(); return; }
-          if (e.key === "g" || e.key === "G") { toggleGridTheme(); return; }
-          if (state.mode === "quiz" && state.quizPhase === "active") {
-            if (!state.quizAnswered && state.quizDifficulty === "normal") {
-              const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
-              const idx = map[e.key.toLowerCase()];
-              if (idx !== undefined && state.currentOptions[idx]) handleAnswer(state.currentOptions[idx]);
-            } else if (state.quizAnswered && e.key === "Enter") {
-              state.quizIndex += 1; loadQuestion();
+        el["diff-grid"].querySelectorAll(".diff-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.quizDifficulty = btn.dataset.diff || "normal";
+            el["diff-grid"].querySelectorAll(".diff-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            updateHardLayoutClass();
+          });
+        });
+
+        el["len-grid"].querySelectorAll(".len-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const raw = btn.dataset.len;
+            state.quizLength = raw === "endless" ? "endless" : parseInt(raw, 10);
+            el["len-grid"].querySelectorAll(".len-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          });
+        });
+
+        el["btn-start-quiz"].addEventListener("click", startQuiz);
+        el["btn-end-quiz"].addEventListener("click", showSummary);
+        el["btn-next-q"].addEventListener("click", () => {
+          state.quizIndex += 1;
+          loadQuestion();
+        });
+        el["btn-restart-quiz"].addEventListener("click", startQuiz);
+        el["btn-back-sim"].addEventListener("click", () => setMode("simulator"));
+
+        bindIntervalPopoverEvents();
+
+        window.addEventListener("keydown", (e) => {
+          const tag = e.target && e.target.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA") return;
+          if (e.code === "Space") { e.preventDefault(); togglePause(); }
+          else if (e.key === "g" || e.key === "G") { toggleGridTheme(); }
+          else if (e.key === "Escape") { clearIntervalPin(); }
+          else if (state.mode === "quiz" && state.quizPhase === "active" && state.quizDifficulty === "normal" && !state.quizAnswered) {
+            const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3 };
+            if (Object.prototype.hasOwnProperty.call(map, e.key)) {
+              const opt = state.currentOptions[map[e.key]];
+              if (opt) handleAnswer(opt);
             }
           }
         });
 
+        document.addEventListener("visibilitychange", () => {
+          state.lastFrameTs = null;
+          if (document.hidden) {
+            stopFlatlineTone();
+          } else {
+            scheduleLoop();
+          }
+        });
+
         window.addEventListener("resize", () => {
-          gridCacheKey = "";
+          renderECG();
+          syncPearlTicker();
           if (state.pinnedIntervalKey) {
             const card = document.querySelector('.int-card[data-int-key="' + state.pinnedIntervalKey + '"]');
             if (card) showIntervalPopover(state.pinnedIntervalKey, "Pinned", card);
           }
-          requestAnimationFrame(syncPearlTicker);
-          renderECG();
         });
-
-        bindIntervalPopoverEvents();
       }
 
-      /* =========================================================
-       * 11. INITIALIZE
-       * ========================================================= */
       function init() {
-        cacheDOM();
-        setTextCached(el["sidebar-version"], APP_VERSION);
-        setTextCached(el["idle-version"], APP_VERSION);
-        updateGridThemeUI();
-        renderRhythmSidebar();
-        syncHRSlider(RHYTHM_MAP[state.simRhythmId]);
-        renderReferenceCard(state.simRhythmId);
-        updatePauseUI();
-        updateSoundIcon();
-        bindEvents();
-        renderECG();
-        scheduleLoop();
+        try {
+          cacheDOM();
+          setTextCached(el["sidebar-version"], APP_VERSION);
+          setTextCached(el["idle-version"], APP_VERSION);
+          try {
+            const savedTheme = localStorage.getItem("nairu_ecg_grid_theme");
+            if (savedTheme === "paper" || savedTheme === "dark") {
+              state.gridTheme = savedTheme;
+            }
+          } catch (e) {}
+          updateGridThemeUI();
+          updateSoundIcon();
+          updatePauseUI();
+          syncTreatmentSectionVisibility();
+          syncCaliperPearlLayout();
+
+          const initialRhythm = RHYTHM_MAP[state.simRhythmId];
+          syncHRSlider(initialRhythm);
+          renderRhythmSidebar();
+          renderReferenceCard(state.simRhythmId);
+          bindEvents();
+          renderECG();
+          scheduleLoop();
+        } catch (err) {
+          console.error("Nairu ECG init error:", err);
+        }
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
+        document.addEventListener("DOMContentLoaded", init, { once: true });
       } else {
         init();
       }
