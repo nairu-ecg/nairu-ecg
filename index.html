@@ -744,9 +744,10 @@
       gap: 8px;
       color: var(--text-secondary);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .hr-inline input[type="range"] {
-      width: 112px;
+      width: 104px;
       accent-color: var(--accent-green-neutral);
       cursor: pointer;
     }
@@ -771,6 +772,70 @@
       font-variant-numeric: tabular-nums;
       font-size: 0.68rem;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sim-pearl-inline {
+      flex: 1;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      color: #CBD5E1;
+      font-size: 0.69rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .sim-pearl-prefix {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #7DD3FC;
+      flex-shrink: 0;
+    }
+    .sim-pearl-viewport {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+    }
+    .sim-pearl-viewport:not(.is-scrolling) {
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+    .sim-pearl-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .sim-pearl-track.is-scrolling {
+      animation: pearlTicker var(--pearl-dur, 14s) linear infinite;
+    }
+    .sim-pearl-inline:hover .sim-pearl-track.is-scrolling {
+      animation-play-state: paused;
+    }
+    .sim-pearl-copy {
+      flex-shrink: 0;
+    }
+    @keyframes pearlTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(var(--pearl-shift, -50%)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sim-pearl-track.is-scrolling {
+        animation: none;
+        transform: translateX(0);
+      }
     }
 
     /* RIGHT PANEL (292px / 560px in Hard Quiz Mode) */
@@ -819,8 +884,9 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin: 8px 0 4px;
+      margin: 8px 0 5px;
     }
+    .section-label:first-child { margin-top: 0; }
     .interval-grid-2x3 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -940,7 +1006,12 @@
     .char-v.is-abnormal { color: #FCD34D; }
     .char-v.is-critical { color: #FCA5A5; }
 
-    /* Treatment Options — framed telemetry card matching .char-card */
+    /* Framed AHA/ACLS Treatment Options Section */
+    .treatment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
     .tx-card {
       background: var(--bg-input);
       border: 1px solid var(--border-strong);
@@ -948,70 +1019,40 @@
       overflow: hidden;
       box-shadow: var(--inner-highlight);
     }
-    .tx-section + .tx-section {
-      border-top: 1px solid var(--border-hairline);
-    }
-    .tx-section-header {
+    .tx-card.pharm { border-left: 3px solid var(--accent-teal); }
+    .tx-card.nonpharm { border-left: 3px solid #FBBF24; }
+    .tx-head {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 5px 10px;
       background: rgba(16, 24, 34, 0.72);
       border-bottom: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
-      font-size: 0.56rem;
+      font-size: 0.57rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-secondary);
+      letter-spacing: 0.07em;
     }
-    .tx-section-header--pharm { border-left: 3px solid var(--accent-teal); color: #2DD4BF; }
-    .tx-section-header--nonpharm { border-left: 3px solid #FBBF24; color: #FBBF24; }
-    .tx-section-body {
-      padding: 7px 10px;
-      font-size: 0.68rem;
-      line-height: 1.45;
-      color: var(--text-primary);
+    .tx-card.pharm .tx-head { color: #2DD4BF; }
+    .tx-card.nonpharm .tx-head { color: #FBBF24; }
+    .tx-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
-    .tx-section-body--pharm { border-left: 3px solid rgba(45, 212, 191, 0.45); }
-    .tx-section-body--nonpharm { border-left: 3px solid rgba(251, 191, 36, 0.45); }
+    .tx-card.pharm .tx-dot { background: #2DD4BF; }
+    .tx-card.nonpharm .tx-dot { background: #FBBF24; }
     .tx-list {
       list-style: disc;
-      padding-left: 14px;
+      padding: 7px 12px 7px 24px;
       display: flex;
       flex-direction: column;
       gap: 3px;
-    }
-
-    /* Clinical Pearls — framed telemetry card matching .char-card */
-    .pearl-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: var(--inner-highlight);
-    }
-    .pearl-card-header {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 10px;
-      background: rgba(16, 24, 34, 0.72);
-      border-bottom: 1px solid var(--border-hairline);
-      border-left: 3px solid var(--accent-cyan);
-      font-family: var(--font-mono);
-      font-size: 0.56rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #7DD3FC;
-    }
-    .pearl-card-body {
-      padding: 8px 10px;
-      border-left: 3px solid rgba(56, 189, 248, 0.35);
       font-size: 0.69rem;
-      line-height: 1.48;
       color: var(--text-primary);
+      line-height: 1.35;
     }
 
     /* Quiz Mode Panel */
@@ -1314,7 +1355,7 @@
       <div class="sidebar-head">
         <div class="sidebar-title-row">
           <span>Clinical Rhythms</span>
-          <span id="rhythm-count">30</span>
+          <span id="rhythm-count">35</span>
         </div>
         <div class="search-wrap">
           <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1390,35 +1431,44 @@
           <button id="btn-hr-reset" class="btn btn-xs" type="button">Reset HR</button>
         </div>
 
+        <div id="sim-pearl-inline" class="sim-pearl-inline" aria-live="polite">
+          <span class="sim-pearl-prefix">
+            <svg class="btn-svg" style="width:11px;height:11px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+            </svg>
+            Clinical Pearl:
+          </span>
+          <div id="sim-pearl-viewport" class="sim-pearl-viewport">
+            <div id="sim-pearl-track" class="sim-pearl-track">
+              <span id="sim-pearl-text" class="sim-pearl-copy">Upright P before every narrow QRS; fixed PR 0.12–0.20 s and steady R–R at 60–100 bpm.</span>
+              <span id="sim-pearl-text-dup" class="sim-pearl-copy hidden" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
         <div id="caliper-inline" class="caliper-inline hidden">
           <span>&Delta;t: <strong id="cal-ms">0 ms</strong></span>
-          <span>Sm: <strong id="cal-small">0.0</strong></span>
-          <span>Lg: <strong id="cal-large">0.00</strong></span>
-          <span>Rate: <strong id="cal-bpm">--</strong></span>
-          <button id="btn-caliper-lock" class="btn btn-xs" type="button" title="Lock Leg A and Leg B span together to march across strip">
-            <svg id="caliper-lock-icon" class="btn-svg" style="width:11px;height:11px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span>Small: <strong id="cal-small">0.0</strong></span>
+          <span>Large: <strong id="cal-large">0.00</strong></span>
+          <span>Est: <strong id="cal-bpm">--</strong></span>
+          <button id="btn-caliper-lock" class="btn btn-xs" type="button" title="Lock caliper spacing and drag together">
+            <svg id="caliper-lock-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
             </svg>
             <span id="caliper-lock-label">Lock</span>
           </button>
-          <button id="btn-caliper-march" class="btn btn-xs" type="button">
-            <svg class="btn-svg" style="width:11px;height:11px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="4" y2="18"></line>
-              <line x1="12" y1="6" x2="12" y2="18"></line>
-              <line x1="20" y1="6" x2="20" y2="18"></line>
-              <line x1="4" y1="12" x2="20" y2="12" stroke-dasharray="2 2"></line>
-            </svg>
+          <button id="btn-caliper-march" class="btn btn-xs" type="button" title="Toggle march-out guides">
             <span id="caliper-march-label">March Out: Off</span>
           </button>
           <button id="btn-caliper-reset" class="btn btn-xs" type="button">Reset</button>
         </div>
       </div>
 
-      <!-- Idle Mode 6-Card Frosted Horizontal Key Characteristics Grid -->
-      <div id="idle-reel-strip" class="idle-reel-strip hidden" aria-label="Idle Rhythm Key Characteristics">
+      <!-- Idle Mode 6-Card Key Characteristics Strip -->
+      <div id="idle-reel-strip" class="idle-reel-strip hidden" aria-label="Rhythm key characteristics">
         <div class="idle-reel-cell">
-          <span class="idle-reel-k">Rhythm Regularity</span>
+          <span class="idle-reel-k">Regularity</span>
           <span id="idle-key-regularity" class="idle-reel-v">Regular</span>
         </div>
         <div class="idle-reel-cell">
@@ -1426,7 +1476,7 @@
           <span id="idle-key-rate" class="idle-reel-v">60–100 BPM</span>
         </div>
         <div class="idle-reel-cell">
-          <span class="idle-reel-k">P Wave Presence</span>
+          <span class="idle-reel-k">P Wave</span>
           <span id="idle-key-pwave" class="idle-reel-v">Upright, before every QRS</span>
         </div>
         <div class="idle-reel-cell">
@@ -1447,90 +1497,54 @@
     </section>
 
     <!-- RIGHT PANEL (292px / 560px in Hard Quiz Mode) -->
-    <aside class="right-panel" aria-label="Clinical Reference and Quiz Panel">
-      <!-- Simulator Reference Card -->
+    <aside id="right-panel" class="right-panel" aria-label="Reference and Quiz Panel">
       <div id="ref-card">
         <div class="ref-header">
-          <h2 id="ref-title" class="ref-title">Normal Sinus Rhythm</h2>
+          <div id="ref-title" class="ref-title">Normal Sinus Rhythm</div>
           <span id="ref-badge" class="acuity-badge normal">Normal</span>
         </div>
 
-        <div>
-          <div class="section-label">Calculated Intervals (Bazett)</div>
-          <div class="interval-grid-2x3">
-            <div id="ref-card-rr" class="int-card" data-int-key="RR" tabindex="0" role="button" aria-label="RR interval"><div class="k">RR</div><div id="ref-int-rr" class="v">--</div></div>
-            <div id="ref-card-pp" class="int-card" data-int-key="PP" tabindex="0" role="button" aria-label="PP interval"><div class="k">PP</div><div id="ref-int-pp" class="v">--</div></div>
-            <div id="ref-card-pr" class="int-card" data-int-key="PR" tabindex="0" role="button" aria-label="PR interval"><div class="k">PR</div><div id="ref-int-pr" class="v">--</div></div>
-            <div id="ref-card-qrs" class="int-card" data-int-key="QRS" tabindex="0" role="button" aria-label="QRS interval"><div class="k">QRS</div><div id="ref-int-qrs" class="v">--</div></div>
-            <div id="ref-card-qt" class="int-card" data-int-key="QT" tabindex="0" role="button" aria-label="QT interval"><div class="k">QT</div><div id="ref-int-qt" class="v">--</div></div>
-            <div id="ref-card-qtc" class="int-card" data-int-key="QTc" tabindex="0" role="button" aria-label="QTc interval"><div class="k">QTc</div><div id="ref-int-qtc" class="v">--</div></div>
+        <div class="section-label">Intervals (Hover or Click for Normal Range)</div>
+        <div class="interval-grid-2x3">
+          <div id="ref-card-rr" class="int-card" data-int-key="RR" tabindex="0"><div class="k">RR</div><div id="ref-int-rr" class="v">--</div></div>
+          <div id="ref-card-pp" class="int-card" data-int-key="PP" tabindex="0"><div class="k">PP</div><div id="ref-int-pp" class="v">--</div></div>
+          <div id="ref-card-pr" class="int-card" data-int-key="PR" tabindex="0"><div class="k">PR</div><div id="ref-int-pr" class="v">--</div></div>
+          <div id="ref-card-qrs" class="int-card" data-int-key="QRS" tabindex="0"><div class="k">QRS</div><div id="ref-int-qrs" class="v">--</div></div>
+          <div id="ref-card-qt" class="int-card" data-int-key="QT" tabindex="0"><div class="k">QT</div><div id="ref-int-qt" class="v">--</div></div>
+          <div id="ref-card-qtc" class="int-card" data-int-key="QTc" tabindex="0"><div class="k">QTc</div><div id="ref-int-qtc" class="v">--</div></div>
+        </div>
+
+        <div class="section-label">Key Characteristics</div>
+        <div class="char-card">
+          <div class="char-group">
+            <div class="char-group-label">Rhythm &amp; Rate</div>
+            <div class="char-row"><span class="char-k">Regularity</span><span id="ref-regularity" class="char-v">--</span></div>
+            <div class="char-row"><span class="char-k">Rate</span><span id="ref-rate" class="char-v">--</span></div>
+          </div>
+          <div class="char-group">
+            <div class="char-group-label">Conduction &amp; Morphology</div>
+            <div class="char-row"><span class="char-k">P Wave</span><span id="ref-pwave" class="char-v">--</span></div>
+            <div class="char-row"><span class="char-k">PR Interval</span><span id="ref-pr" class="char-v">--</span></div>
+            <div class="char-row"><span class="char-k">QRS Complex</span><span id="ref-qrs" class="char-v">--</span></div>
+          </div>
+          <div class="char-group">
+            <div class="char-group-label">Ectopy &amp; Drops</div>
+            <div class="char-row"><span class="char-k">Abnormal Beats</span><span id="ref-abnormal" class="char-v">--</span></div>
           </div>
         </div>
 
-        <div>
-          <div class="section-label">Key Characteristics</div>
-          <div class="char-card">
-            <div class="char-group">
-              <div class="char-group-label">Rhythm &amp; Rate</div>
-              <div class="char-row">
-                <span class="char-k">Regularity</span>
-                <span id="ref-regularity" class="char-v">Regular</span>
-              </div>
-              <div class="char-row">
-                <span class="char-k">Rate</span>
-                <span id="ref-rate" class="char-v">60–100 BPM</span>
-              </div>
-            </div>
-
-            <div class="char-group">
-              <div class="char-group-label">Conduction &amp; Morphology</div>
-              <div class="char-row">
-                <span class="char-k">P Wave</span>
-                <span id="ref-pwave" class="char-v">Upright, before every QRS</span>
-              </div>
-              <div class="char-row">
-                <span class="char-k">PR Interval</span>
-                <span id="ref-pr" class="char-v">0.12–0.20 s</span>
-              </div>
-              <div class="char-row">
-                <span class="char-k">QRS Complex</span>
-                <span id="ref-qrs" class="char-v">&lt; 0.12 s (narrow)</span>
-              </div>
-            </div>
-
-            <div class="char-group">
-              <div class="char-group-label">Ectopy</div>
-              <div class="char-row">
-                <span class="char-k">Abnormal Beats</span>
-                <span id="ref-abnormal" class="char-v">None</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <!-- AHA/ACLS Treatment Options -->
         <div id="ref-treatment-section">
           <div class="section-label">Treatment Options (AHA / ACLS)</div>
-          <div class="tx-card">
-            <div class="tx-section">
-              <div class="tx-section-header tx-section-header--pharm">Pharmacological Interventions</div>
-              <div class="tx-section-body tx-section-body--pharm">
-                <ul id="ref-pharm" class="tx-list"></ul>
-              </div>
+          <div class="treatment-options">
+            <div class="tx-card pharm">
+              <div class="tx-head"><span class="tx-dot"></span><span>Pharmacological Interventions</span></div>
+              <ul id="ref-pharm" class="tx-list"></ul>
             </div>
-            <div class="tx-section">
-              <div class="tx-section-header tx-section-header--nonpharm">Non-Pharmacological Interventions</div>
-              <div class="tx-section-body tx-section-body--nonpharm">
-                <ul id="ref-nonpharm" class="tx-list"></ul>
-              </div>
+            <div class="tx-card nonpharm">
+              <div class="tx-head"><span class="tx-dot"></span><span>Non-Pharmacological Interventions</span></div>
+              <ul id="ref-nonpharm" class="tx-list"></ul>
             </div>
-          </div>
-        </div>
-
-        <div id="ref-pearls-section">
-          <div class="section-label">Clinical Pearls</div>
-          <div class="pearl-card">
-            <div class="pearl-card-header">Bedside Takeaway</div>
-            <div id="ref-pearls-text" class="pearl-card-body"></div>
           </div>
         </div>
       </div>
@@ -1539,7 +1553,7 @@
       <div id="quiz-view" class="quiz-panel-section hidden">
         <div id="quiz-setup" class="quiz-setup">
           <h2>Clinical Rhythm Quiz</h2>
-          <p>Identify Lead II rhythms in neutral monochrome trace mode. Heart rate (BPM) remains visible in Quiz Mode.</p>
+          <p>Identify Lead II rhythms in neutral telemetry trace mode. Heart rate (BPM) remains visible in Quiz Mode.</p>
 
           <div class="section-label">Difficulty</div>
           <div id="diff-grid" class="diff-grid">
@@ -1549,7 +1563,7 @@
             </button>
             <button class="diff-btn" data-diff="hard" type="button">
               Hard
-              <small>All 30 Rhythms</small>
+              <small>All 35 Rhythms</small>
             </button>
           </div>
 
@@ -1559,7 +1573,8 @@
             <button class="len-btn" data-len="15" type="button">15 Questions</button>
             <button class="len-btn" data-len="20" type="button">20 Questions</button>
             <button class="len-btn" data-len="30" type="button">30 Questions</button>
-            <button class="len-btn" data-len="endless" type="button" style="grid-column: span 2;">Endless Practice</button>
+            <button class="len-btn" data-len="35" type="button">35 Questions</button>
+            <button class="len-btn" data-len="endless" type="button">Endless Practice</button>
           </div>
 
           <button id="btn-start-quiz" class="btn btn-primary" style="width:100%;padding:8px 12px;font-size:0.8rem;" type="button">Start Quiz Session</button>
@@ -1574,8 +1589,6 @@
             <div id="quiz-progress-fill" class="progress-fill" style="width: 0%;"></div>
           </div>
 
-          <div style="font-size:0.78rem;font-weight:600;">Identify the Lead II rhythm:</div>
-
           <div id="quiz-options" class="quiz-options-2x2"></div>
 
           <div id="hard-picker" class="hard-picker-wrap hidden">
@@ -1584,7 +1597,7 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input id="hard-search" class="search-input" type="search" placeholder="Search all 30 rhythms..." aria-label="Search all 30 rhythms" />
+              <input id="hard-search" class="search-input" type="search" placeholder="Search all 35 rhythms..." aria-label="Search all 35 rhythms" />
             </div>
             <div id="hard-list" class="hard-list"></div>
           </div>
@@ -1624,7 +1637,7 @@
 
   <!-- Mutually Exclusive Hover / Click Interval Normal-Range Popover -->
   <div id="interval-popover" class="interval-popover hidden" role="tooltip" aria-hidden="true">
-    <div id="interval-popover-mode" class="interval-popover-mode">Hover • RR</div>
+    <div id="interval-popover-mode" class="interval-popover-mode">Hover &bull; RR</div>
     <div id="interval-popover-range" class="interval-popover-range">Normal: 600–1000 ms</div>
     <div id="interval-popover-status" class="interval-popover-status">Within normal adult range</div>
   </div>
@@ -1634,7 +1647,7 @@
       "use strict";
 
       /* =========================================================
-       * 1. CLINICAL RHYTHM DEFINITIONS (EXACTLY 30 RHYTHMS)
+       * 1. CLINICAL RHYTHM DEFINITIONS (35 RHYTHMS)
        * ========================================================= */
       const RHYTHMS = [
         { id: "nsr", name: "Normal Sinus Rhythm", category: "Sinus", acuity: "normal", acuityLabel: "Normal", minHR: 60, maxHR: 100, defaultHR: 72, hrAdjustable: true, regularityText: "Regular", rateText: "60–100 BPM", pWaveText: "Upright, before every QRS", prText: "0.12–0.20 s (normal)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "None required", nonPharm: "Routine monitoring & reassurance", pearl: "Upright P before every narrow QRS; fixed PR 0.12–0.20 s and steady R–R at 60–100 bpm.", distractors: ["sinus_brady", "sinus_tach", "sinus_arrhythmia", "av1"] },
@@ -1646,17 +1659,22 @@
         { id: "mobitz1", name: "Second-Degree AV Block (Mobitz I)", category: "AV Block", acuity: "warning", acuityLabel: "Wenckebach", minHR: 45, maxHR: 85, defaultHR: 62, hrAdjustable: true, regularityText: "Grouped (repeating)", rateText: "Variable", pWaveText: "Upright; one P drops QRS", prText: "Progressively lengthening", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Dropped QRS beats", pharm: "If symptomatic: Atropine 1 mg IV; review nodal-blocking agents", nonPharm: "Observe if asymptomatic; transcutaneous pacing standby if unstable", pearl: "PR lengthens beat to beat until a P wave drops its QRS; R–R shortens before the pause.", distractors: ["mobitz2", "av1", "sinus_pause", "av3"] },
         { id: "mobitz2", name: "Second-Degree AV Block (Mobitz II)", category: "AV Block", acuity: "critical", acuityLabel: "High Risk", minHR: 35, maxHR: 65, defaultHR: 48, hrAdjustable: true, regularityText: "Regularly irregular (dropped)", rateText: "Usually < 60 BPM", pWaveText: "Upright; intermittent drops", prText: "Constant (normal or long)", qrsText: "Often wide (≥ 0.12 s)", abnormalBeatsText: "Sudden dropped QRS beats", pharm: "Dopamine or epinephrine infusion if hypotensive (atropine often ineffective)", nonPharm: "Prepare immediate transcutaneous pacing; cardiology consult for permanent pacemaker", pearl: "Constant PR on conducted beats with sudden non-conducted P waves; QRS is often wide.", distractors: ["mobitz1", "av3", "sinus_pause", "sinus_brady"] },
         { id: "av3", name: "Third-Degree AV Block (Complete)", category: "AV Block", acuity: "critical", acuityLabel: "Dissociation", minHR: 28, maxHR: 48, defaultHR: 38, hrAdjustable: true, regularityText: "Regular P–P & R–R (apart)", rateText: "20–45 BPM", pWaveText: "Marching independently", prText: "No fixed PR (dissociated)", qrsText: "Escape-dependent (often wide)", abnormalBeatsText: "AV dissociation", pharm: "Dopamine or epinephrine infusion as bridge to pacing (atropine rarely effective)", nonPharm: "Immediate transcutaneous pacing; urgent transvenous/permanent pacemaker", pearl: "Regular P–P and regular R–R march independently with no consistent PR interval.", distractors: ["mobitz2", "ivr", "junctional", "sinus_brady"] },
-        { id: "pac", name: "Premature Atrial Contraction (PAC)", category: "Atrial", acuity: "normal", acuityLabel: "Ectopic", minHR: 62, maxHR: 102, defaultHR: 76, hrAdjustable: true, regularityText: "Underlying regular + early beat", rateText: "60–100 BPM", pWaveText: "Early, different shape", prText: "May differ slightly", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Early atrial complexes", pharm: "Usually none; check/replete electrolytes (K⁺, Mg²⁺) if frequent", nonPharm: "Reassurance; reduce caffeine, stress, alcohol, and stimulants", pearl: "Early narrow QRS preceded by a morphologically distinct P wave and incomplete pause.", distractors: ["pvc", "sinus_arrhythmia", "wap", "nsr"] },
-        { id: "wap", name: "Wandering Atrial Pacemaker", category: "Atrial", acuity: "normal", acuityLabel: "Shifting Focus", minHR: 58, maxHR: 98, defaultHR: 74, hrAdjustable: true, regularityText: "Slightly irregular", rateText: "< 100 BPM", pWaveText: "≥ 3 shapes, rate < 100", prText: "Varies slightly", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "None required; treat underlying pulmonary/metabolic causes", nonPharm: "Observation & continuous monitoring", pearl: "≥ 3 P-wave morphologies and slightly shifting PR/R–R intervals at a rate < 100 bpm.", distractors: ["mat", "sinus_arrhythmia", "pac", "junctional"] },
-        { id: "mat", name: "Multifocal Atrial Tachycardia (MAT)", category: "Atrial", acuity: "warning", acuityLabel: "Multifocal", minHR: 102, maxHR: 148, defaultHR: 118, hrAdjustable: true, regularityText: "Irregularly irregular", rateText: "> 100 BPM", pWaveText: "≥ 3 shapes, rate > 100", prText: "Varies", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Multifocal atrial beats", pharm: "IV magnesium; non-dihydropyridine CCB (diltiazem/verapamil) or metoprolol", nonPharm: "Optimize oxygenation & treat underlying COPD/hypoxia; avoid cardioversion", pearl: "Irregular narrow-complex rhythm > 100 bpm with ≥ 3 distinct P-wave shapes (MAT vs AFib).", distractors: ["afib", "wap", "aflutter", "sinus_tach"] },
-        { id: "afib", name: "Atrial Fibrillation (AFib)", category: "Atrial", acuity: "warning", acuityLabel: "Irregular", minHR: 68, maxHR: 145, defaultHR: 104, hrAdjustable: true, regularityText: "Irregularly irregular", rateText: "Variable (60–150+ BPM)", pWaveText: "Absent (fibrillatory baseline)", prText: "Not measurable", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Fibrillatory baseline", pharm: "Rate control: diltiazem, metoprolol, or digoxin; anticoagulation per CHA₂DS₂-VASc", nonPharm: "Synchronized cardioversion if unstable; catheter ablation for rhythm control", pearl: "Irregularly irregular R–R intervals with no discrete P waves; fine baseline undulation.", distractors: ["mat", "aflutter", "sinus_arrhythmia", "svt"] },
-        { id: "aflutter", name: "Atrial Flutter", category: "Atrial", acuity: "warning", acuityLabel: "Flutter", minHR: 70, maxHR: 150, defaultHR: 120, hrAdjustable: true, regularityText: "Often regular (fixed block)", rateText: "75–150 BPM", pWaveText: "Sawtooth flutter (F) waves", prText: "Not applicable", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Sawtooth F waves", pharm: "Rate control: diltiazem, verapamil, or beta-blocker; anticoagulate per stroke risk", nonPharm: "Synchronized cardioversion (50–100 J) if unstable; cavotricuspid isthmus ablation", pearl: "Sawtooth baseline F waves (~300/min) with regular or fixed-ratio narrow QRS conduction.", distractors: ["svt", "sinus_tach", "afib", "mat"] },
+        { id: "av2_1", name: "Second-Degree AV Block (2:1)", category: "AV Block", acuity: "warning", acuityLabel: "2:1 Block", minHR: 35, maxHR: 75, defaultHR: 54, hrAdjustable: true, regularityText: "Regular (every 2nd P drops)", rateText: "Variable (often 35–75 BPM)", pWaveText: "Upright; every 2nd P drops", prText: "Fixed on conducted beats", qrsText: "Narrow or wide (≥ 0.12 s)", abnormalBeatsText: "1:1 non-conducted P waves", pharm: "If symptomatic: Atropine 1 mg IV; dopamine/epinephrine infusion if refractory", nonPharm: "Assess QRS width & perfusion; transcutaneous pacing standby if unstable", pearl: "Every other P wave fails to conduct (2:1), so Mobitz I vs. II cannot be separated by PR trend alone.", distractors: ["mobitz1", "mobitz2", "av3", "sinus_brady"] },
+        { id: "rbbb", name: "Right Bundle Branch Block (RBBB)", category: "Conduction", acuity: "warning", acuityLabel: "RBBB", minHR: 55, maxHR: 105, defaultHR: 74, hrAdjustable: true, regularityText: "Regular", rateText: "60–100 BPM", pWaveText: "Upright, before every QRS", prText: "0.12–0.20 s (normal)", qrsText: "Wide (≥ 0.12 s, delayed S)", abnormalBeatsText: "Right bundle delay", pharm: "None specific for RBBB; treat underlying ischemia, PE, or cardiomyopathy", nonPharm: "12-lead ECG correlation & telemetry monitoring; evaluate for acute RV strain", pearl: "Wide QRS (≥ 0.12 s) with normal P/PR; Lead II shows a slurred/delayed terminal S wave.", distractors: ["lbbb", "vpaced", "ivr", "nsr"] },
+        { id: "lbbb", name: "Left Bundle Branch Block (LBBB)", category: "Conduction", acuity: "warning", acuityLabel: "LBBB", minHR: 55, maxHR: 105, defaultHR: 74, hrAdjustable: true, regularityText: "Regular", rateText: "60–100 BPM", pWaveText: "Upright, before every QRS", prText: "0.12–0.20 s (normal)", qrsText: "Wide (≥ 0.12 s, notched)", abnormalBeatsText: "Left bundle delay", pharm: "None specific for LBBB; guideline-directed HF/ischemia therapy as indicated", nonPharm: "Compare with prior ECG; urgent ACS evaluation if new or with chest pain", pearl: "Broad, notched/slurred QRS (≥ 0.12 s) with discordant T waves; masks ST-segment interpretation.", distractors: ["rbbb", "vpaced", "dpaced", "ivr"] },
+        { id: "wpw", name: "Wolff-Parkinson-White (WPW)", category: "Pre-Excitation", acuity: "warning", acuityLabel: "Delta Wave", minHR: 60, maxHR: 120, defaultHR: 80, hrAdjustable: true, regularityText: "Regular (baseline)", rateText: "60–100 BPM (paroxysmal SVT)", pWaveText: "Upright, short PR", prText: "Short (< 0.12 s)", qrsText: "Slurred upstroke (delta wave)", abnormalBeatsText: "Accessory pathway pre-excitation", pharm: "Avoid AV nodal blockers (adenosine, CCBs, digoxin, beta-blockers) in pre-excited AFib; procainamide/ibutilide", nonPharm: "Synchronized cardioversion if unstable; EP study with catheter ablation", pearl: "Short PR (< 0.12 s) + slurred delta-wave QRS upstroke; avoid AV blockers in pre-excited AFib.", distractors: ["svt", "av1", "rbbb", "nsr"] },
+        { id: "pac", name: "Premature Atrial Contraction (PAC)", category: "Atrial", acuity: "normal", acuityLabel: "Ectopic", minHR: 62, maxHR: 102, defaultHR: 76, hrAdjustable: true, regularityText: "Underlying regular + early beat", rateText: "60–100 BPM", pWaveText: "Early, different shape", prText: "May differ slightly", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Early atrial complexes", pharm: "Usually none; check/replete electrolytes (K⁺, Mg²⁺) if frequent", nonPharm: "Reassurance; reduce caffeine, stress, alcohol, and stimulants", pearl: "Early narrow QRS preceded by a morphologically distinct P wave and incomplete pause.", distractors: ["pvc", "pjc", "sinus_arrhythmia", "wap"] },
+        { id: "wap", name: "Wandering Atrial Pacemaker", category: "Atrial", acuity: "normal", acuityLabel: "Variant", minHR: 58, maxHR: 98, defaultHR: 74, hrAdjustable: true, regularityText: "Slightly irregular", rateText: "60–100 BPM", pWaveText: "≥ 3 varying shapes", prText: "Varies slightly (< 0.20 s)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Shifting atrial focus", pharm: "None required", nonPharm: "Observation & reassurance", pearl: "Narrow QRS at 60–100 bpm with ≥ 3 distinct P-wave morphologies as the focus shifts.", distractors: ["mat", "afib", "sinus_arrhythmia", "pac"] },
+        { id: "mat", name: "Multifocal Atrial Tachycardia", category: "Atrial", acuity: "warning", acuityLabel: "Ectopic Tach", minHR: 104, maxHR: 155, defaultHR: 122, hrAdjustable: true, regularityText: "Irregularly irregular", rateText: "101–150 BPM", pWaveText: "≥ 3 distinct shapes", prText: "Varies beat to beat", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Multiple atrial foci", pharm: "Treat COPD/hypoxia first; magnesium, diltiazem, or metoprolol (avoid cardioversion)", nonPharm: "Supplemental O₂, bronchodilators, electrolyte correction", pearl: "Irregularly irregular tachycardia > 100 bpm with ≥ 3 P-wave shapes; cardioversion is ineffective.", distractors: ["afib", "wap", "sinus_tach", "aflutter"] },
+        { id: "afib", name: "Atrial Fibrillation", category: "Atrial", acuity: "warning", acuityLabel: "Irregular", minHR: 65, maxHR: 155, defaultHR: 108, hrAdjustable: true, regularityText: "Irregularly irregular", rateText: "Variable (often 60–160)", pWaveText: "Absent (fibrillatory f-waves)", prText: "Not measurable", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Chaotic atrial impulses", pharm: "Rate control: beta-blocker or diltiazem; anticoagulation (DOAC/heparin) per CHA₂DS₂-VASc", nonPharm: "Synchronized cardioversion if unstable; rhythm control/ablation evaluation", pearl: "Irregularly irregular R–R with no distinct P waves; assess stroke risk & anticoagulation.", distractors: ["aflutter", "mat", "sinus_arrhythmia", "sinus_pause"] },
+        { id: "aflutter", name: "Atrial Flutter", category: "Atrial", acuity: "warning", acuityLabel: "Sawtooth", minHR: 70, maxHR: 155, defaultHR: 125, hrAdjustable: true, regularityText: "Often regular (fixed block)", rateText: "Atrial ~300; Vent. ~75–150", pWaveText: "Sawtooth flutter waves", prText: "Not measurable", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Macro-reentry flutter", pharm: "Rate control (diltiazem/beta-blocker); anticoagulation like AFib; ibutilide/dofetilide", nonPharm: "Synchronized cardioversion (often ≤ 50–100 J) if unstable; cavotricuspid ablation", pearl: "Classic sawtooth baseline (~300/min); 2:1 conduction yields a ~150 bpm ventricular rate.", distractors: ["afib", "svt", "sinus_tach", "mat"] },
         { id: "svt", name: "SVT (AVNRT / AVRT)", category: "Supraventricular", acuity: "warning", acuityLabel: "Tachycardia", minHR: 155, maxHR: 220, defaultHR: 180, hrAdjustable: true, regularityText: "Regular", rateText: "150–220 BPM", pWaveText: "Hidden or retrograde", prText: "Not clearly measurable", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "Adenosine 6 mg rapid IV push (then 12 mg if needed); diltiazem or metoprolol", nonPharm: "Vagal maneuvers (modified Valsalva); synchronized cardioversion if unstable", pearl: "Abrupt, very regular narrow-complex tachycardia (~150–220 bpm) with hidden/retrograde P.", distractors: ["sinus_tach", "aflutter", "vtach", "jtach"] },
         { id: "junctional", name: "Junctional Escape Rhythm", category: "Junctional", acuity: "warning", acuityLabel: "Escape", minHR: 40, maxHR: 60, defaultHR: 48, hrAdjustable: true, regularityText: "Regular", rateText: "40–60 BPM", pWaveText: "Inverted, buried, or after QRS", prText: "< 0.12 s (if visible)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "If symptomatic: Atropine 1 mg IV; review digoxin/beta-blocker/CCB toxicity", nonPharm: "Observe if stable; transcutaneous pacing if hemodynamically unstable", pearl: "Regular 40–60 bpm narrow QRS with inverted/retrograde P before, in, or after QRS.", distractors: ["sinus_brady", "accel_junctional", "av3", "ivr"] },
         { id: "accel_junctional", name: "Accelerated Junctional Rhythm", category: "Junctional", acuity: "warning", acuityLabel: "Accelerated", minHR: 61, maxHR: 100, defaultHR: 78, hrAdjustable: true, regularityText: "Regular", rateText: "61–100 BPM", pWaveText: "Inverted, buried, or after QRS", prText: "< 0.12 s (if visible)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "Treat underlying cause (check digoxin toxicity, ischemia, electrolytes)", nonPharm: "Observation & continuous telemetry monitoring", pearl: "Junctional P-wave pattern (inverted/absent/retrograde) with narrow QRS at 61–100 bpm.", distractors: ["junctional", "jtach", "nsr", "svt"] },
         { id: "jtach", name: "Junctional Tachycardia", category: "Junctional", acuity: "warning", acuityLabel: "Tachycardia", minHR: 105, maxHR: 175, defaultHR: 132, hrAdjustable: true, regularityText: "Regular", rateText: "> 100 BPM", pWaveText: "Inverted or buried", prText: "< 0.12 s (if visible)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "Beta-blocker, CCB, or amiodarone; evaluate for digoxin toxicity or ischemia", nonPharm: "Vagal maneuvers rarely convert; synchronized cardioversion only if unstable", pearl: "Narrow-complex tachycardia > 100 bpm with inverted/retrograde P waves or AV dissociation.", distractors: ["svt", "sinus_tach", "accel_junctional", "aflutter"] },
-        { id: "pvc", name: "Premature Ventricular Contraction", category: "Ventricular", acuity: "warning", acuityLabel: "Ectopic", minHR: 62, maxHR: 98, defaultHR: 74, hrAdjustable: true, regularityText: "Early wide beat + pause", rateText: "60–100 BPM", pWaveText: "None before PVC", prText: "None on PVC", qrsText: "Wide (≥ 0.12 s)", abnormalBeatsText: "Premature wide QRS beats", pharm: "Replete K⁺ & Mg²⁺; beta-blockers if symptomatic or high ectopy burden", nonPharm: "Reduce caffeine/stimulants; monitor for increasing frequency or runs of VT", pearl: "Premature wide, bizarre QRS without a preceding P wave and with discordant T wave.", distractors: ["bigeminy", "trigeminy", "pac", "vtach"] },
-        { id: "bigeminy", name: "Ventricular Bigeminy", category: "Ventricular", acuity: "warning", acuityLabel: "Coupled PVC", minHR: 58, maxHR: 96, defaultHR: 72, hrAdjustable: true, regularityText: "Paired (Normal–PVC)", rateText: "60–100 BPM", pWaveText: "Present on sinus beats only", prText: "Normal on sinus beats", qrsText: "Alternating narrow & wide", abnormalBeatsText: "Every other beat is a PVC", pharm: "Replete electrolytes (K⁺, Mg²⁺); beta-blocker or amiodarone if symptomatic", nonPharm: "Assess perfusion/pulse deficit; evaluate for ischemia or hypoxia", pearl: "Every sinus beat is immediately followed by a PVC (1:1 alternating narrow/wide QRS).", distractors: ["trigeminy", "pvc", "vtach", "dpaced"] },
+        { id: "pjc", name: "Premature Junctional Contraction (PJC)", category: "Junctional", acuity: "normal", acuityLabel: "Ectopic", minHR: 60, maxHR: 100, defaultHR: 74, hrAdjustable: true, regularityText: "Underlying regular + early beat", rateText: "60–100 BPM", pWaveText: "Inverted, absent, or after QRS", prText: "< 0.12 s (if visible)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "Early junctional complexes", pharm: "Usually none; check electrolytes & review digoxin/stimulant exposure", nonPharm: "Reassurance & telemetry observation; reduce caffeine or stress", pearl: "Early narrow QRS with inverted/absent/retrograde P wave and an incomplete compensatory pause.", distractors: ["pac", "pvc", "junctional", "nsr"] },
+        { id: "pvc", name: "Premature Ventricular Contraction", category: "Ventricular", acuity: "warning", acuityLabel: "Ectopic", minHR: 62, maxHR: 98, defaultHR: 74, hrAdjustable: true, regularityText: "Early wide beat + pause", rateText: "60–100 BPM", pWaveText: "None before PVC", prText: "None on PVC", qrsText: "Wide (≥ 0.12 s)", abnormalBeatsText: "Premature wide QRS beats", pharm: "Replete K⁺ & Mg²⁺; beta-blockers if symptomatic or high ectopy burden", nonPharm: "Reduce caffeine/stimulants; monitor for increasing frequency or runs of VT", pearl: "Premature wide, bizarre QRS without a preceding P wave and with discordant T wave.", distractors: ["bigeminy", "trigeminy", "pjc", "pac"] },
+        { id: "bigeminy", name: "Ventricular Bigeminy", category: "Ventricular", acuity: "warning", acuityLabel: "Grouped PVC", minHR: 60, maxHR: 100, defaultHR: 76, hrAdjustable: true, regularityText: "Paired (sinus + PVC)", rateText: "60–100 BPM", pWaveText: "Present on sinus beats", prText: "Normal on sinus beats", qrsText: "Alternating narrow/wide", abnormalBeatsText: "Every other beat is a PVC", pharm: "Correct electrolytes (K⁺, Mg²⁺); beta-blocker or antiarrhythmic if symptomatic", nonPharm: "Continuous telemetry; check perfusion (pulse deficit possible)", pearl: "Every other beat is a PVC (1 conducted beat alternating with 1 wide PVC).", distractors: ["trigeminy", "pvc", "dpaced", "av2_1"] },
         { id: "trigeminy", name: "Ventricular Trigeminy", category: "Ventricular", acuity: "warning", acuityLabel: "Grouped PVC", minHR: 58, maxHR: 96, defaultHR: 72, hrAdjustable: true, regularityText: "Grouped every 3rd beat", rateText: "60–100 BPM", pWaveText: "Present on sinus beats", prText: "Normal on sinus beats", qrsText: "2 narrow + 1 wide", abnormalBeatsText: "Every 3rd beat is a PVC", pharm: "Correct K⁺/Mg²⁺ imbalances; beta-blocker if frequent or symptomatic", nonPharm: "Continuous telemetry; assess oxygenation, stress, and stimulant intake", pearl: "Every third beat is a PVC (two conducted sinus beats followed by one wide PVC).", distractors: ["bigeminy", "pvc", "sinus_pause", "mobitz1"] },
         { id: "ivr", name: "Idioventricular Rhythm", category: "Ventricular", acuity: "critical", acuityLabel: "Escape", minHR: 20, maxHR: 40, defaultHR: 32, hrAdjustable: true, regularityText: "Regular (slow)", rateText: "20–40 BPM", pWaveText: "Absent or dissociated", prText: "None", qrsText: "Wide (≥ 0.12 s)", abnormalBeatsText: "Ventricular escape beats", pharm: "Avoid antiarrhythmics (lidocaine/amiodarone) — they suppress the escape pacemaker", nonPharm: "Check pulse immediately; CPR if pulseless; transcutaneous pacing if perfusing", pearl: "Slow (20–40 bpm), regular wide QRS (≥ 0.12 s) with no conducted P waves.", distractors: ["aivr", "av3", "junctional", "asystole"] },
         { id: "aivr", name: "Accelerated Idioventricular (AIVR)", category: "Ventricular", acuity: "critical", acuityLabel: "Accelerated", minHR: 45, maxHR: 100, defaultHR: 72, hrAdjustable: true, regularityText: "Regular", rateText: "45–100 BPM", pWaveText: "Absent or dissociated", prText: "None", qrsText: "Wide (≥ 0.12 s)", abnormalBeatsText: "Wide ventricular beats", pharm: "Usually self-limiting (reperfusion rhythm); avoid suppressing with antiarrhythmics", nonPharm: "Monitor closely for hemodynamic stability & signs of STEMI reperfusion", pearl: "Regular wide QRS at 45–100 bpm without conducted P waves; slower than VT.", distractors: ["vtach", "ivr", "vpaced", "nsr"] },
@@ -1755,6 +1773,7 @@
           "control-bar", "monitor-bezel", "ecg-canvas", "status-chip", "status-text",
           "heart-mini-widget", "heart-mini-dot", "heart-mini-canvas",
           "hr-inline-wrap", "hr-slider", "hr-slider-val", "btn-hr-reset",
+          "sim-pearl-inline", "sim-pearl-viewport", "sim-pearl-track", "sim-pearl-text", "sim-pearl-text-dup",
           "caliper-inline", "cal-ms", "cal-small", "cal-large", "cal-bpm",
           "btn-caliper-lock", "caliper-lock-icon", "caliper-lock-label",
           "btn-caliper-march", "caliper-march-label", "btn-caliper-reset",
@@ -1762,7 +1781,6 @@
           "ref-card-rr", "ref-card-pp", "ref-card-pr", "ref-card-qrs", "ref-card-qt", "ref-card-qtc",
           "ref-int-rr", "ref-int-pp", "ref-int-pr", "ref-int-qrs", "ref-int-qt", "ref-int-qtc",
           "ref-treatment-section", "ref-pharm", "ref-nonpharm",
-          "ref-pearls-section", "ref-pearls-text",
           "ref-regularity", "ref-rate", "ref-pwave", "ref-pr", "ref-qrs", "ref-abnormal",
           "interval-popover", "interval-popover-mode", "interval-popover-range", "interval-popover-status",
           "quiz-view", "quiz-setup", "quiz-active", "quiz-summary",
@@ -1793,8 +1811,34 @@
         }
       }
 
+      function setCharStatus(node, statusClass) {
+        if (!node) return;
+        const base = "char-v";
+        setClassCached(node, statusClass ? (base + " " + statusClass) : base);
+      }
+
+      function renderAcuityBox(r) {
+        if (!el["ref-badge"]) return;
+        setTextCached(el["ref-badge"], r.acuityLabel);
+        setClassCached(el["ref-badge"], "acuity-badge " + r.acuity);
+      }
+
+      function renderTreatmentList(ulNode, rawText) {
+        if (!ulNode) return;
+        const items = String(rawText || "")
+          .split(";")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        ulNode.innerHTML = items.map((item) => "<li>" + item + "</li>").join("");
+      }
+
+      function renderTreatmentOptions(r) {
+        renderTreatmentList(el["ref-pharm"], r.pharm);
+        renderTreatmentList(el["ref-nonpharm"], r.nonPharm);
+      }
+
       /* =========================================================
-       * 4. MATHEMATICAL WAVEFORM SYNTHESIS (30 RHYTHMS)
+       * 4. MATHEMATICAL WAVEFORM SYNTHESIS (35 RHYTHMS)
        * ========================================================= */
       function gauss(t, center, width, amp) {
         const d = (t - center) / width;
@@ -1811,6 +1855,11 @@
         if (rhythmId === "bigeminy") return (((beatIdx % 2) + 2) % 2) === 1;
         if (rhythmId === "trigeminy") return (((beatIdx % 3) + 3) % 3) === 2;
         return false;
+      }
+
+      function isPJCBeat(beatIdx, rhythmId) {
+        if (rhythmId !== "pjc") return false;
+        return (((beatIdx % 5) + 5) % 5) === 3;
       }
 
       function sampleECG(tSec, rhythmId, hr) {
@@ -1920,6 +1969,16 @@
           }
           return mv;
         }
+        if (rhythmId === "av2_1") {
+          const pIdx = Math.floor(tSec / rr);
+          const conducts = (((pIdx % 2) + 2) % 2) === 0;
+          const dt = tSec - pIdx * rr;
+          let mv = gauss(dt, 0.14, 0.024, 0.17);
+          if (conducts) {
+            mv += gauss(dt, 0.286, 0.008, -0.12) + gauss(dt, 0.31, 0.011, 1.18) + gauss(dt, 0.334, 0.009, -0.25) + gauss(dt, 0.53, 0.042, 0.25);
+          }
+          return mv;
+        }
         if (rhythmId === "av3") {
           const pPos = ((tSec % 0.8) + 0.8) % 0.8;
           const qPos = ((tSec % rr) + rr) % rr;
@@ -1931,6 +1990,19 @@
 
         if (isPVCBeat(beatIdx, rhythmId)) {
           return gauss(dt, 0.16, 0.024, -0.22) + gauss(dt, 0.21, 0.038, 1.38) + gauss(dt, 0.27, 0.032, -0.68) + gauss(dt, 0.43, 0.058, -0.38);
+        }
+        if (isPJCBeat(beatIdx, rhythmId)) {
+          const pDt = dt - rr * 0.74;
+          return gauss(pDt, 0.14, 0.022, -0.13) + gauss(pDt, 0.21, 0.008, -0.10) + gauss(pDt, 0.232, 0.0105, 1.18) + gauss(pDt, 0.256, 0.0085, -0.24) + gauss(pDt, 0.44, 0.042, 0.25);
+        }
+        if (rhythmId === "rbbb") {
+          return gauss(dt, 0.16, 0.024, 0.17) + gauss(dt, 0.292, 0.010, -0.14) + gauss(dt, 0.32, 0.014, 1.18) + gauss(dt, 0.354, 0.018, -0.44) + gauss(dt, 0.382, 0.024, -0.20) + gauss(dt, 0.56, 0.048, -0.18);
+        }
+        if (rhythmId === "lbbb") {
+          return gauss(dt, 0.16, 0.024, 0.17) + gauss(dt, 0.295, 0.022, 0.54) + gauss(dt, 0.33, 0.026, 1.24) + gauss(dt, 0.368, 0.022, 0.62) + gauss(dt, 0.56, 0.058, -0.34);
+        }
+        if (rhythmId === "wpw") {
+          return gauss(dt, 0.18, 0.022, 0.17) + gauss(dt, 0.242, 0.026, 0.36) + gauss(dt, 0.285, 0.014, 1.22) + gauss(dt, 0.314, 0.011, -0.26) + gauss(dt, 0.49, 0.046, -0.22);
         }
         if (rhythmId === "vpaced") {
           return gauss(dt, 0.28, 0.004, 1.38) + gauss(dt, 0.32, 0.022, -0.2) + gauss(dt, 0.36, 0.036, 1.12) + gauss(dt, 0.415, 0.03, -0.45) + gauss(dt, 0.59, 0.052, -0.24);
@@ -2046,11 +2118,16 @@
         if (rhythmId === "dpaced") return mk(rrMs + " ms", rrMs + " ms", "160 ms", "148 ms", 430, "Set DDD 60,000 / " + safeHR, "A-spike → P interval");
         if (rhythmId === "mobitz1") return mk("Grouped", rrMs + " ms", "160→300→Drop", "88 ms", 410, "Grouped R-R + pause", "Constant 60,000 / " + safeHR);
         if (rhythmId === "mobitz2") return mk("Reg/Drop", rrMs + " ms", "160 ms", "104 ms", 410, "Regular w/ dropped QRS", "Constant 60,000 / " + safeHR);
+        if (rhythmId === "av2_1") return mk((rrMs * 2) + " ms", rrMs + " ms", "170 ms", "96 ms", 410, "Every 2nd P conducts", "Constant 60,000 / " + safeHR);
+        if (rhythmId === "rbbb") return mk(rrMs + " ms", rrMs + " ms", "160 ms", "136 ms", 430, "60,000 / " + safeHR, "Normal P–P");
+        if (rhythmId === "lbbb") return mk(rrMs + " ms", rrMs + " ms", "168 ms", "152 ms", 450, "60,000 / " + safeHR, "Normal P–P");
+        if (rhythmId === "wpw") return mk(rrMs + " ms", rrMs + " ms", "96 ms", "124 ms", 420, "60,000 / " + safeHR, "Short PR accessory tract");
         if (rhythmId === "av3") return mk(rrMs + " ms", "800 ms", "Variable", "124 ms", 440, "Vent. 60,000 / " + safeHR, "Atrial 60,000 / 75 BPM");
         if (rhythmId === "av1") return mk(rrMs + " ms", rrMs + " ms", "290 ms", "88 ms", 400);
         if (rhythmId === "junctional" || rhythmId === "accel_junctional" || rhythmId === "jtach") return mk(rrMs + " ms", rrMs + " ms", "100 ms", "88 ms", 400);
         if (rhythmId === "svt") return mk(rrMs + " ms", "Absent", "N/A", "84 ms", Math.max(260, Math.round(rrMs * 0.62)));
         if (rhythmId === "pvc" || rhythmId === "bigeminy" || rhythmId === "trigeminy") return mk("Irreg", rrMs + " ms", "160 ms", "140 ms", 400);
+        if (rhythmId === "pjc") return mk("Irreg", rrMs + " ms", "100 ms", "88 ms", 400, "Early PJC + incomplete pause", "Atrial 60,000 / " + safeHR);
         return mk(rrMs + " ms", rrMs + " ms", "160 ms", "88 ms", Math.round(Math.max(300, Math.min(460, 400 - (safeHR - 72) * 1.1))));
       }
 
@@ -2993,12 +3070,15 @@
 
         el["ref-card"].classList.toggle("hidden", isQuiz || isIdle);
         el["hr-inline-wrap"].classList.toggle("hidden", isQuiz || isIdle);
+        el["sim-pearl-inline"].classList.toggle("hidden", isQuiz || isIdle);
         el["quiz-view"].classList.toggle("hidden", !isQuiz);
 
         if (isIdle) {
           startIdleCycle();
+        } else {
+          requestAnimationFrame(syncPearlTicker);
         }
-        updateLabelLock();
+        updateHoverAndLabelLocks();
         renderECG();
       }
 
@@ -3017,7 +3097,7 @@
         }
       }
 
-      function updateLabelLock() {
+      function updateHoverAndLabelLocks() {
         const locked = state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered;
         el["btn-labels"].disabled = locked;
         el["btn-labels"].setAttribute("aria-label", locked ? "Waveform Labels Locked" : (state.showLabels ? "Waveform Labels On" : "Waveform Labels Off"));
@@ -3029,7 +3109,7 @@
         state.lastFrameTs = null;
         if (state.isPaused) stopFlatlineTone();
         updatePauseUI();
-        updateLabelLock();
+        updateHoverAndLabelLocks();
         renderECG();
       }
 
@@ -3053,9 +3133,40 @@
         const q = state.searchQuery.trim().toLowerCase();
         list.innerHTML = "";
 
-        const filtered = q
+        const categoryOrder = [
+          "Sinus",
+          "AV Block",
+          "Conduction",
+          "Pre-Excitation",
+          "Atrial",
+          "Supraventricular",
+          "Junctional",
+          "Ventricular",
+          "Arrest",
+          "Paced"
+        ];
+        const acuityOrder = {
+          normal: 0,
+          warning: 1,
+          critical: 2
+        };
+
+        const filtered = (q
           ? RHYTHMS.filter((r) => r.name.toLowerCase().includes(q) || r.category.toLowerCase().includes(q))
-          : RHYTHMS;
+          : RHYTHMS.slice()
+        ).sort((a, b) => {
+          const catA = categoryOrder.indexOf(a.category);
+          const catB = categoryOrder.indexOf(b.category);
+          const rankCatA = catA === -1 ? categoryOrder.length : catA;
+          const rankCatB = catB === -1 ? categoryOrder.length : catB;
+          if (rankCatA !== rankCatB) return rankCatA - rankCatB;
+
+          const acqA = acuityOrder[a.acuity] ?? 99;
+          const acqB = acuityOrder[b.acuity] ?? 99;
+          if (acqA !== acqB) return acqA - acqB;
+
+          return a.name.localeCompare(b.name);
+        });
         setTextCached(el["rhythm-count"], String(filtered.length));
 
         const categories = [...new Set(filtered.map((r) => r.category))];
@@ -3086,44 +3197,44 @@
         });
       }
 
-      function renderTreatmentOptions(r) {
-        const toItems = (text) =>
-          String(text || "None required")
-            .split(";")
-            .map((s) => s.trim())
-            .filter(Boolean);
+      function syncPearlTicker() {
+        const viewport = el["sim-pearl-viewport"];
+        const track = el["sim-pearl-track"];
+        const primary = el["sim-pearl-text"];
+        const dup = el["sim-pearl-text-dup"];
+        if (!viewport || !track || !primary || !dup) return;
 
-        const pharmList = el["ref-pharm"];
-        const nonPharmList = el["ref-nonpharm"];
-        if (pharmList) {
-          pharmList.innerHTML = toItems(r.pharm).map((item) => "<li>" + item + "</li>").join("");
+        track.classList.remove("is-scrolling");
+        viewport.classList.remove("is-scrolling");
+        track.style.removeProperty("--pearl-shift");
+        track.style.removeProperty("--pearl-dur");
+        dup.classList.add("hidden");
+        setTextCached(dup, "");
+
+        const overflow = primary.scrollWidth - viewport.clientWidth;
+        if (overflow > 2) {
+          const text = primary.textContent || "";
+          setTextCached(dup, text);
+          dup.classList.remove("hidden");
+
+          const shiftPx = dup.offsetLeft - primary.offsetLeft;
+          if (shiftPx > 0) {
+            const speedPxPerSec = 42;
+            const durationSec = Math.max(8, Math.min(28, shiftPx / speedPxPerSec));
+            track.style.setProperty("--pearl-shift", (-shiftPx) + "px");
+            track.style.setProperty("--pearl-dur", durationSec.toFixed(1) + "s");
+            viewport.classList.add("is-scrolling");
+            track.classList.add("is-scrolling");
+          }
         }
-        if (nonPharmList) {
-          nonPharmList.innerHTML = toItems(r.nonPharm).map((item) => "<li>" + item + "</li>").join("");
-        }
-      }
-
-      function renderAcuityBox(r) {
-        const acuityMeta = {
-          normal: { badgeText: "Normal" },
-          warning: { badgeText: "Caution" },
-          critical: { badgeText: "Lethal" }
-        };
-        const meta = acuityMeta[r.acuity] || acuityMeta.normal;
-        setTextCached(el["ref-badge"], meta.badgeText);
-        setClassCached(el["ref-badge"], "acuity-badge " + r.acuity);
-      }
-
-      function applyCharStatus(node, statusClass) {
-        if (!node) return;
-        node.classList.remove("is-normal-muted", "is-abnormal", "is-critical");
-        if (statusClass) node.classList.add(statusClass);
       }
 
       function renderReferenceCard(id) {
         const r = RHYTHM_MAP[id];
         if (!r) return;
         setTextCached(el["ref-title"], r.name);
+        setTextCached(el["sim-pearl-text"], r.pearl || "");
+        requestAnimationFrame(syncPearlTicker);
         renderAcuityBox(r);
 
         const iv = computeIntervals(id, state.simHR);
@@ -3141,28 +3252,33 @@
         });
 
         renderTreatmentOptions(r);
-        if (el["ref-pearls-text"]) {
-          setTextCached(el["ref-pearls-text"], r.pearl || "");
-        }
         syncTreatmentSectionVisibility();
 
+        const isCrit = r.acuity === "critical";
+        const rateAbn = r.hrAdjustable && (state.simHR < 60 || state.simHR > 100);
+        const prAbn = /prolong|dissociat|not|absent|varies|lengthen|drop/i.test(r.prText);
+        const qrsAbn = /wide|no distinct|none/i.test(r.qrsText);
+        const pAbn = /absent|not discernible|fibrillatory|hidden/i.test(r.pWaveText);
+        const regAbn = !/^regular$/i.test(r.regularityText.trim());
+        const abnNone = /^none$/i.test(r.abnormalBeatsText.trim());
+
         setTextCached(el["ref-regularity"], r.regularityText);
+        setCharStatus(el["ref-regularity"], isCrit ? "is-critical" : (regAbn ? "is-abnormal" : "is-normal-muted"));
+
         setTextCached(el["ref-rate"], r.rateText);
+        setCharStatus(el["ref-rate"], isCrit ? "is-critical" : (rateAbn ? "is-abnormal" : "is-normal-muted"));
+
         setTextCached(el["ref-pwave"], r.pWaveText);
+        setCharStatus(el["ref-pwave"], isCrit ? "is-critical" : (pAbn ? "is-abnormal" : ""));
+
         setTextCached(el["ref-pr"], r.prText);
+        setCharStatus(el["ref-pr"], isCrit ? "is-critical" : (prAbn ? "is-abnormal" : ""));
+
         setTextCached(el["ref-qrs"], r.qrsText);
+        setCharStatus(el["ref-qrs"], isCrit ? "is-critical" : (qrsAbn ? "is-abnormal" : ""));
+
         setTextCached(el["ref-abnormal"], r.abnormalBeatsText);
-
-        const isCritical = r.acuity === "critical";
-        const isNormal = r.id === "nsr";
-        const hrOutOfRange = r.hrAdjustable && (state.simHR < 60 || state.simHR > 100);
-
-        applyCharStatus(el["ref-regularity"], isCritical ? "is-critical" : /irregular|chaotic|variable|pause|drop/i.test(r.regularityText) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
-        applyCharStatus(el["ref-rate"], isCritical ? "is-critical" : (hrOutOfRange || /<\s*60|>\s*100|150|200|300|brady|tachy|variable/i.test(r.rateText)) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
-        applyCharStatus(el["ref-pwave"], isCritical ? "is-critical" : /absent|retrograde|sawtooth|fibrillatory|inverted|dissociated/i.test(r.pWaveText) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
-        applyCharStatus(el["ref-pr"], isCritical ? "is-critical" : /prolonged|>\s*0\.20|variable|none|not measurable|lengthening/i.test(r.prText) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
-        applyCharStatus(el["ref-qrs"], isCritical ? "is-critical" : /wide|≥\s*0\.12|bizarre|absent|no distinct/i.test(r.qrsText) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
-        applyCharStatus(el["ref-abnormal"], isCritical ? "is-critical" : /^(none|no\b)/i.test((r.abnormalBeatsText || "").trim()) ? (isNormal ? "is-normal-muted" : "") : "is-abnormal");
+        setCharStatus(el["ref-abnormal"], abnNone ? "is-normal-muted" : (isCrit ? "is-critical" : "is-abnormal"));
 
         if (state.pinnedIntervalKey) {
           const pinnedCard = document.querySelector('.int-card[data-int-key="' + state.pinnedIntervalKey + '"]');
@@ -3171,7 +3287,7 @@
       }
 
       /* =========================================================
-       * 9. QUIZ ENGINE (FISHER-YATES, NON-REPEATING BAG, HARD 30)
+       * 9. QUIZ ENGINE (FISHER-YATES, NON-REPEATING BAG, HARD 35)
        * ========================================================= */
       function shuffleArray(arr) {
         const out = arr.slice();
@@ -3280,7 +3396,7 @@
         state.hardSearchQuery = "";
         if (el["hard-search"]) el["hard-search"].value = "";
 
-        updateLabelLock();
+        updateHoverAndLabelLocks();
 
         setTextCached(el["q-num"], String(state.quizIndex + 1));
         el["q-total-wrap"].classList.toggle("hidden", isEndless);
@@ -3327,7 +3443,7 @@
       function handleAnswer(selectedId) {
         if (state.quizAnswered) return;
         state.quizAnswered = true;
-        updateLabelLock();
+        updateHoverAndLabelLocks();
 
         const sc = state.currentScenario;
         const target = RHYTHM_MAP[sc.rhythmId];
@@ -3404,7 +3520,7 @@
       function showSummary() {
         state.quizPhase = "summary";
         updateHardLayoutClass();
-        updateLabelLock();
+        updateHoverAndLabelLocks();
         el["quiz-active"].classList.add("hidden");
         el["quiz-setup"].classList.add("hidden");
         el["quiz-summary"].classList.remove("hidden");
@@ -3509,7 +3625,7 @@
 
         el["btn-labels"].addEventListener("click", () => {
           state.showLabels = !state.showLabels;
-          updateLabelLock();
+          updateHoverAndLabelLocks();
           renderECG();
         });
 
@@ -3520,6 +3636,7 @@
           el["caliper-inline"].classList.toggle("hidden", !state.showCalipers);
           el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers);
           renderECG();
+          requestAnimationFrame(syncPearlTicker);
         });
 
         el["btn-caliper-lock"].addEventListener("click", () => {
@@ -3590,18 +3707,13 @@
         };
 
         el["monitor-bezel"].addEventListener("mousemove", (e) => {
-          if (!state.showCalipers) return;
+          if (!state.showCalipers || state.draggingCaliper) return;
           const { frac, y } = getCoords(e);
-          if (state.draggingCaliper) {
-            applyCaliperDrag(frac);
-          } else {
-            const minF = Math.min(state.caliperA, state.caliperB);
-            const maxF = Math.max(state.caliperA, state.caliperB);
-            const nearBar = y >= 56 && y <= 92 && frac > minF + 0.015 && frac < maxF - 0.015;
-            el["monitor-bezel"].classList.toggle("caliper-grab", nearBar);
-            el["monitor-bezel"].classList.toggle("caliper-cursor", !nearBar);
-          }
-          renderECG();
+          const minF = Math.min(state.caliperA, state.caliperB);
+          const maxF = Math.max(state.caliperA, state.caliperB);
+          const nearBar = y >= 56 && y <= 92 && frac > minF + 0.015 && frac < maxF - 0.015;
+          el["monitor-bezel"].classList.toggle("caliper-grab", nearBar);
+          el["monitor-bezel"].classList.toggle("caliper-cursor", !nearBar);
         });
 
         const onDown = (e) => {
@@ -3660,7 +3772,7 @@
           updateHardLayoutClass();
           el["quiz-summary"].classList.add("hidden");
           el["quiz-setup"].classList.remove("hidden");
-          updateLabelLock();
+          updateHoverAndLabelLocks();
           renderECG();
         });
         el["btn-back-sim"].addEventListener("click", () => setMode("simulator"));
@@ -3675,9 +3787,12 @@
         bindIntervalPopoverEvents();
 
         if (typeof ResizeObserver !== "undefined") {
-          new ResizeObserver(() => { gridCacheKey = ""; renderECG(); }).observe(el["monitor-bezel"]);
+          new ResizeObserver(() => { gridCacheKey = ""; renderECG(); syncPearlTicker(); }).observe(el["monitor-bezel"]);
+          if (el["control-bar"]) {
+            new ResizeObserver(() => { syncPearlTicker(); }).observe(el["control-bar"]);
+          }
         }
-        window.addEventListener("resize", () => { gridCacheKey = ""; renderECG(); });
+        window.addEventListener("resize", () => { gridCacheKey = ""; renderECG(); syncPearlTicker(); });
       }
 
       /* =========================================================
@@ -3787,26 +3902,26 @@
 
       function init() {
         cacheDOM();
+        setTextCached(el["rhythm-count"], String(RHYTHMS.length));
         renderRhythmSidebar();
         syncHRSlider(RHYTHM_MAP[state.simRhythmId]);
         renderReferenceCard(state.simRhythmId);
         syncTreatmentSectionVisibility();
-        updatePauseUI();
         updateSoundIcon();
-        updateLabelLock();
+        updatePauseUI();
+        updateHoverAndLabelLocks();
         bindEvents();
-        renderECG();
         initBackgroundDiagnostics();
+        renderECG();
+        renderMiniHeart(0, state.sweepTime);
         scheduleLoop();
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
-        try {
-          init();
-        } catch (err) {
-          console.error("Nairu ECG init error:", err);
-        }
-      });
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
