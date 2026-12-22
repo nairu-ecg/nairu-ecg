@@ -819,7 +819,7 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin: 6px 0 4px;
+      margin: 8px 0 4px;
     }
     .interval-grid-2x3 {
       display: grid;
@@ -889,66 +889,130 @@
       color: #F87171;
     }
 
-    /* Revamped AHA/ACLS Treatment Options Section */
-    .treatment-options {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+    /* Key Characteristics — framed telemetry card */
+    .char-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--inner-highlight);
     }
+    .char-group + .char-group {
+      border-top: 1px solid var(--border-hairline);
+    }
+    .char-group-label {
+      padding: 5px 10px;
+      background: rgba(16, 24, 34, 0.72);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .char-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+    }
+    .char-row + .char-row {
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+    }
+    .char-k {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .char-v {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+      max-width: 155px;
+      line-height: 1.25;
+    }
+    .char-v.is-normal-muted { color: var(--accent-green-neutral); }
+    .char-v.is-abnormal { color: #FCD34D; }
+    .char-v.is-critical { color: #FCA5A5; }
+
+    /* Treatment Options — framed telemetry card matching .char-card */
     .tx-card {
       background: var(--bg-input);
-      border: 1px solid var(--border-hairline);
-      border-radius: 7px;
-      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--inner-highlight);
     }
-    .tx-card.pharm { border-left: 3px solid var(--accent-teal); }
-    .tx-card.nonpharm { border-left: 3px solid #FBBF24; }
-    .tx-head {
+    .tx-section + .tx-section {
+      border-top: 1px solid var(--border-hairline);
+    }
+    .tx-section-header {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 5px;
-      font-size: 0.59rem;
+      gap: 7px;
+      padding: 5px 10px;
+      background: rgba(16, 24, 34, 0.72);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
       font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      color: var(--text-secondary);
     }
-    .tx-card.pharm .tx-head { color: #2DD4BF; }
-    .tx-card.nonpharm .tx-head { color: #FBBF24; }
-    .tx-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      flex-shrink: 0;
+    .tx-section-header--pharm { border-left: 3px solid var(--accent-teal); color: #2DD4BF; }
+    .tx-section-header--nonpharm { border-left: 3px solid #FBBF24; color: #FBBF24; }
+    .tx-section-body {
+      padding: 7px 10px;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      color: var(--text-primary);
     }
-    .tx-card.pharm .tx-dot { background: #2DD4BF; }
-    .tx-card.nonpharm .tx-dot { background: #FBBF24; }
+    .tx-section-body--pharm { border-left: 3px solid rgba(45, 212, 191, 0.45); }
+    .tx-section-body--nonpharm { border-left: 3px solid rgba(251, 191, 36, 0.45); }
     .tx-list {
       list-style: disc;
       padding-left: 14px;
       display: flex;
       flex-direction: column;
       gap: 3px;
-      font-size: 0.69rem;
-      color: var(--text-primary);
-      line-height: 1.35;
     }
 
-    /* Clinical Pearls Box (Simulator Mode, below Treatment Options) */
-    .pearls-box {
+    /* Clinical Pearls — framed telemetry card matching .char-card */
+    .pearl-card {
       background: var(--bg-input);
-      border: 1px solid var(--border-hairline);
-      border-left: 2px solid var(--accent-cyan);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-size: 0.69rem;
-      color: var(--text-primary);
-      line-height: 1.4;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--inner-highlight);
     }
-    .char-row { display: flex; flex-direction: column; gap: 1px; }
-    .char-k { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700; }
-    .char-v { color: #F8FAFC; font-family: var(--font-mono); font-size: 0.69rem; line-height: 1.25; }
-    .char-v.is-abnormal { color: #F87171; }
+    .pearl-card-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      background: rgba(16, 24, 34, 0.72);
+      border-bottom: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+    }
+    .pearl-card-body {
+      padding: 8px 10px;
+      border-left: 3px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.69rem;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
 
     /* Quiz Mode Panel */
     .quiz-panel-section { display: flex; flex-direction: column; gap: 9px; }
@@ -1147,7 +1211,6 @@
       }
       .monitor-bezel { height: 300px; }
       .rhythm-list { max-height: 240px; }
-      .hover-tooltip { left: 10px; right: 10px; top: auto; bottom: 8px; }
       .idle-ambient-hud { flex-direction: column; align-items: flex-start; }
       .idle-reel-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -1406,36 +1469,68 @@
 
         <div>
           <div class="section-label">Key Characteristics</div>
-          <div class="char-list">
-            <div class="char-row"><span class="char-k">Rhythm Regularity</span><span id="ref-regularity" class="char-v">Regular</span></div>
-            <div class="char-row"><span class="char-k">Rate</span><span id="ref-rate" class="char-v">60–100 BPM</span></div>
-            <div class="char-row"><span class="char-k">P Wave Presence</span><span id="ref-pwave" class="char-v">Upright, before every QRS</span></div>
-            <div class="char-row"><span class="char-k">PR Interval</span><span id="ref-pr" class="char-v">0.12–0.20 s</span></div>
-            <div class="char-row"><span class="char-k">QRS Complex</span><span id="ref-qrs" class="char-v">&lt; 0.12 s (narrow)</span></div>
-            <div class="char-row"><span class="char-k">Presence of Abnormal Beats</span><span id="ref-abnormal" class="char-v">None</span></div>
+          <div class="char-card">
+            <div class="char-group">
+              <div class="char-group-label">Rhythm &amp; Rate</div>
+              <div class="char-row">
+                <span class="char-k">Regularity</span>
+                <span id="ref-regularity" class="char-v">Regular</span>
+              </div>
+              <div class="char-row">
+                <span class="char-k">Rate</span>
+                <span id="ref-rate" class="char-v">60–100 BPM</span>
+              </div>
+            </div>
+
+            <div class="char-group">
+              <div class="char-group-label">Conduction &amp; Morphology</div>
+              <div class="char-row">
+                <span class="char-k">P Wave</span>
+                <span id="ref-pwave" class="char-v">Upright, before every QRS</span>
+              </div>
+              <div class="char-row">
+                <span class="char-k">PR Interval</span>
+                <span id="ref-pr" class="char-v">0.12–0.20 s</span>
+              </div>
+              <div class="char-row">
+                <span class="char-k">QRS Complex</span>
+                <span id="ref-qrs" class="char-v">&lt; 0.12 s (narrow)</span>
+              </div>
+            </div>
+
+            <div class="char-group">
+              <div class="char-group-label">Ectopy</div>
+              <div class="char-row">
+                <span class="char-k">Abnormal Beats</span>
+                <span id="ref-abnormal" class="char-v">None</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- AHA/ACLS Treatment Options (visible in Simulator mode below Key Characteristics) -->
         <div id="ref-treatment-section">
           <div class="section-label">Treatment Options (AHA / ACLS)</div>
-          <div class="treatment-options">
-            <div class="tx-card pharm">
-              <div class="tx-head"><span class="tx-dot"></span><span>Pharmacological Interventions</span></div>
-              <ul id="ref-pharm" class="tx-list"></ul>
+          <div class="tx-card">
+            <div class="tx-section">
+              <div class="tx-section-header tx-section-header--pharm">Pharmacological Interventions</div>
+              <div class="tx-section-body tx-section-body--pharm">
+                <ul id="ref-pharm" class="tx-list"></ul>
+              </div>
             </div>
-            <div class="tx-card nonpharm">
-              <div class="tx-head"><span class="tx-dot"></span><span>Non-Pharmacological Interventions</span></div>
-              <ul id="ref-nonpharm" class="tx-list"></ul>
+            <div class="tx-section">
+              <div class="tx-section-header tx-section-header--nonpharm">Non-Pharmacological Interventions</div>
+              <div class="tx-section-body tx-section-body--nonpharm">
+                <ul id="ref-nonpharm" class="tx-list"></ul>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Clinical Pearls Box (visible in Simulator mode below Treatment Options) -->
         <div id="ref-pearls-section">
           <div class="section-label">Clinical Pearls</div>
-          <div class="pearls-box">
-            <span id="ref-pearls-text"></span>
+          <div class="pearl-card">
+            <div class="pearl-card-header">Bedside Takeaway</div>
+            <div id="ref-pearls-text" class="pearl-card-body"></div>
           </div>
         </div>
       </div>
@@ -1527,7 +1622,7 @@
     </aside>
   </main>
 
-  <!-- Mutually Exclusive Hover / Click Normal-Range Popover -->
+  <!-- Mutually Exclusive Hover / Click Interval Normal-Range Popover -->
   <div id="interval-popover" class="interval-popover hidden" role="tooltip" aria-hidden="true">
     <div id="interval-popover-mode" class="interval-popover-mode">Hover • RR</div>
     <div id="interval-popover-range" class="interval-popover-range">Normal: 600–1000 ms</div>
@@ -1611,7 +1706,6 @@
         lastSoundBeatIdx: -1,
         lastSoundRhythmId: null,
         lastAlarmPulseTs: 0,
-        hoverFrac: null,
 
         pinnedIntervalKey: null,
         hoverIntervalKey: null,
@@ -1643,7 +1737,6 @@
       const el = {};
       const textCache = new Map();
       const classCache = new Map();
-      let lastHoverIntSig = "";
       let lastHeartSig = "";
 
       function cacheDOM() {
@@ -1662,10 +1755,10 @@
           "control-bar", "monitor-bezel", "ecg-canvas", "status-chip", "status-text",
           "heart-mini-widget", "heart-mini-dot", "heart-mini-canvas",
           "hr-inline-wrap", "hr-slider", "hr-slider-val", "btn-hr-reset",
-        "caliper-inline", "cal-ms", "cal-small", "cal-large", "cal-bpm",
-        "btn-caliper-lock", "caliper-lock-icon", "caliper-lock-label",
-        "btn-caliper-march", "caliper-march-label", "btn-caliper-reset",
-        "ref-card", "ref-title", "ref-badge",
+          "caliper-inline", "cal-ms", "cal-small", "cal-large", "cal-bpm",
+          "btn-caliper-lock", "caliper-lock-icon", "caliper-lock-label",
+          "btn-caliper-march", "caliper-march-label", "btn-caliper-reset",
+          "ref-card", "ref-title", "ref-badge",
           "ref-card-rr", "ref-card-pp", "ref-card-pr", "ref-card-qrs", "ref-card-qt", "ref-card-qtc",
           "ref-int-rr", "ref-int-pp", "ref-int-pr", "ref-int-qrs", "ref-int-qt", "ref-int-qtc",
           "ref-treatment-section", "ref-pharm", "ref-nonpharm",
@@ -1998,46 +2091,6 @@
         if (top < 8) top = rect.bottom + 8;
         pop.style.left = Math.round(left) + "px";
         pop.style.top = Math.round(top) + "px";
-      }
-
-      function describeFeatureAt(tSec, rhythmId, hr) {
-        if (rhythmId === "asystole") return { title: "Isoelectric Flatline", badge: "No Activity", desc: "Absence of organized electrical activity." };
-        if (rhythmId === "vfib") return { title: "Fibrillatory Baseline", badge: "Chaotic", desc: "Disorganized ventricular activity with zero output." };
-        if (rhythmId === "tdp") return { title: "Twisting Polymorphic QRS", badge: "Torsades", desc: "Oscillating polymorphic VT around the baseline." };
-        if (rhythmId === "vtach") return { title: "Wide Monomorphic QRS", badge: "Ventricular", desc: "Broad ventricular depolarization (≥ 0.12 s)." };
-        if (rhythmId === "ivr" || rhythmId === "aivr") return { title: "Wide Escape QRS", badge: rhythmId === "aivr" ? "AIVR" : "IVR", desc: "Wide ventricular depolarization from an escape focus." };
-
-        const rr = 60 / Math.max(20, hr || 72);
-        if (rhythmId === "aflutter") {
-          const bp = ((tSec % rr) + rr) % rr;
-          return Math.abs(bp - 0.062) < 0.042
-            ? { title: "QRS Complex", badge: "Conducted", desc: "Narrow ventricular beat following atrial flutter." }
-            : { title: "Flutter Waves (F)", badge: "Atrial ~300", desc: "Repeating sawtooth atrial re-entry baseline." };
-        }
-        const beatIdx = Math.floor(tSec / rr);
-        const dt = tSec - beatIdx * rr;
-        if (isPVCBeat(beatIdx, rhythmId)) {
-          return (dt > 0.12 && dt < 0.32)
-            ? { title: "PVC Wide QRS", badge: "Ectopic", desc: "Premature wide ventricular beat with no P wave." }
-            : { title: "Compensatory Pause", badge: "Baseline", desc: "Pause following premature ventricular beat." };
-        }
-        let qrsCenter = 0.32, pOffset = 0.16;
-        if (rhythmId === "av1") { qrsCenter = 0.40; pOffset = 0.29; }
-        else if (rhythmId === "svt") { qrsCenter = Math.min(0.14, rr * 0.42); }
-        else if (rhythmId === "sinus_tach") { qrsCenter = Math.min(0.24, rr * 0.44); pOffset = 0.14; }
-        else if (rhythmId === "junctional" || rhythmId === "accel_junctional") { qrsCenter = 0.36; pOffset = 0.10; }
-        else if (rhythmId === "jtach") { qrsCenter = Math.min(0.22, rr * 0.44); pOffset = 0.095; }
-
-        if (rhythmId !== "svt" && Math.abs(dt - (qrsCenter - pOffset)) < 0.048) {
-          return { title: "P Wave", badge: "Atrial", desc: "Atrial depolarization wave preceding QRS." };
-        }
-        if (Math.abs(dt - qrsCenter) <= 0.045) {
-          return { title: "QRS Complex", badge: "Ventricular", desc: "Rapid ventricular depolarization." };
-        }
-        if (Math.abs(dt - (qrsCenter + Math.min(0.22, rr * 0.32))) <= 0.085) {
-          return { title: "T Wave", badge: "Repolarization", desc: "Ventricular repolarization phase." };
-        }
-        return { title: "Isoelectric Baseline", badge: "Resting", desc: "Electrical resting phase between heartbeats." };
       }
 
       /* =========================================================
@@ -2945,7 +2998,7 @@
         if (isIdle) {
           startIdleCycle();
         }
-        updateHoverAndLabelLocks();
+        updateLabelLock();
         renderECG();
       }
 
@@ -2964,7 +3017,7 @@
         }
       }
 
-      function updateHoverAndLabelLocks() {
+      function updateLabelLock() {
         const locked = state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered;
         el["btn-labels"].disabled = locked;
         el["btn-labels"].setAttribute("aria-label", locked ? "Waveform Labels Locked" : (state.showLabels ? "Waveform Labels On" : "Waveform Labels Off"));
@@ -2976,7 +3029,7 @@
         state.lastFrameTs = null;
         if (state.isPaused) stopFlatlineTone();
         updatePauseUI();
-        updateHoverAndLabelLocks();
+        updateLabelLock();
         renderECG();
       }
 
@@ -3061,6 +3114,12 @@
         setClassCached(el["ref-badge"], "acuity-badge " + r.acuity);
       }
 
+      function applyCharStatus(node, statusClass) {
+        if (!node) return;
+        node.classList.remove("is-normal-muted", "is-abnormal", "is-critical");
+        if (statusClass) node.classList.add(statusClass);
+      }
+
       function renderReferenceCard(id) {
         const r = RHYTHM_MAP[id];
         if (!r) return;
@@ -3089,11 +3148,21 @@
 
         setTextCached(el["ref-regularity"], r.regularityText);
         setTextCached(el["ref-rate"], r.rateText);
-        el["ref-rate"].classList.toggle("is-abnormal", r.hrAdjustable && (state.simHR < 60 || state.simHR > 100));
         setTextCached(el["ref-pwave"], r.pWaveText);
         setTextCached(el["ref-pr"], r.prText);
         setTextCached(el["ref-qrs"], r.qrsText);
         setTextCached(el["ref-abnormal"], r.abnormalBeatsText);
+
+        const isCritical = r.acuity === "critical";
+        const isNormal = r.id === "nsr";
+        const hrOutOfRange = r.hrAdjustable && (state.simHR < 60 || state.simHR > 100);
+
+        applyCharStatus(el["ref-regularity"], isCritical ? "is-critical" : /irregular|chaotic|variable|pause|drop/i.test(r.regularityText) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
+        applyCharStatus(el["ref-rate"], isCritical ? "is-critical" : (hrOutOfRange || /<\s*60|>\s*100|150|200|300|brady|tachy|variable/i.test(r.rateText)) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
+        applyCharStatus(el["ref-pwave"], isCritical ? "is-critical" : /absent|retrograde|sawtooth|fibrillatory|inverted|dissociated/i.test(r.pWaveText) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
+        applyCharStatus(el["ref-pr"], isCritical ? "is-critical" : /prolonged|>\s*0\.20|variable|none|not measurable|lengthening/i.test(r.prText) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
+        applyCharStatus(el["ref-qrs"], isCritical ? "is-critical" : /wide|≥\s*0\.12|bizarre|absent|no distinct/i.test(r.qrsText) ? "is-abnormal" : isNormal ? "is-normal-muted" : "");
+        applyCharStatus(el["ref-abnormal"], isCritical ? "is-critical" : /^(none|no\b)/i.test((r.abnormalBeatsText || "").trim()) ? (isNormal ? "is-normal-muted" : "") : "is-abnormal");
 
         if (state.pinnedIntervalKey) {
           const pinnedCard = document.querySelector('.int-card[data-int-key="' + state.pinnedIntervalKey + '"]');
@@ -3211,7 +3280,7 @@
         state.hardSearchQuery = "";
         if (el["hard-search"]) el["hard-search"].value = "";
 
-        updateHoverAndLabelLocks();
+        updateLabelLock();
 
         setTextCached(el["q-num"], String(state.quizIndex + 1));
         el["q-total-wrap"].classList.toggle("hidden", isEndless);
@@ -3258,7 +3327,7 @@
       function handleAnswer(selectedId) {
         if (state.quizAnswered) return;
         state.quizAnswered = true;
-        updateHoverAndLabelLocks();
+        updateLabelLock();
 
         const sc = state.currentScenario;
         const target = RHYTHM_MAP[sc.rhythmId];
@@ -3335,7 +3404,7 @@
       function showSummary() {
         state.quizPhase = "summary";
         updateHardLayoutClass();
-        updateHoverAndLabelLocks();
+        updateLabelLock();
         el["quiz-active"].classList.add("hidden");
         el["quiz-setup"].classList.add("hidden");
         el["quiz-summary"].classList.remove("hidden");
@@ -3440,7 +3509,7 @@
 
         el["btn-labels"].addEventListener("click", () => {
           state.showLabels = !state.showLabels;
-          updateHoverAndLabelLocks();
+          updateLabelLock();
           renderECG();
         });
 
@@ -3591,7 +3660,7 @@
           updateHardLayoutClass();
           el["quiz-summary"].classList.add("hidden");
           el["quiz-setup"].classList.remove("hidden");
-          updateHoverAndLabelLocks();
+          updateLabelLock();
           renderECG();
         });
         el["btn-back-sim"].addEventListener("click", () => setMode("simulator"));
@@ -3724,7 +3793,7 @@
         syncTreatmentSectionVisibility();
         updatePauseUI();
         updateSoundIcon();
-        updateHoverAndLabelLocks();
+        updateLabelLock();
         bindEvents();
         renderECG();
         initBackgroundDiagnostics();
