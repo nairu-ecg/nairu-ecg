@@ -612,7 +612,6 @@
     .monitor-bezel.caliper-cursor { cursor: ew-resize; }
     .monitor-bezel.caliper-grab { cursor: grab; }
     .monitor-bezel.caliper-grabbing { cursor: grabbing; }
-    .monitor-bezel.hover-cursor { cursor: crosshair; }
 
     #ecg-canvas {
       display: block;
@@ -674,7 +673,6 @@
       transition: opacity 0.2s ease, border-color 0.2s ease;
     }
     .heart-mini-widget:hover { border-color: rgba(148, 163, 184, 0.36); }
-    /* Idle Mode: hide 3D Model widget completely */
     .center-stage.idle-stage .heart-mini-widget,
     body.mode-idle .heart-mini-widget,
     body[data-mode="idle"] .heart-mini-widget {
@@ -724,84 +722,6 @@
       height: 126px;
       display: block;
     }
-
-    /* Docked Paused-Only Hover Inspection Strip */
-    .hover-tooltip {
-      position: absolute;
-      top: 8px;
-      left: 286px;
-      right: 168px;
-      z-index: 12;
-      pointer-events: none;
-      background: rgba(11, 17, 23, 0.96);
-      border: 1px solid rgba(56, 189, 248, 0.65);
-      border-radius: 8px;
-      padding: 6px 10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.72);
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow: hidden;
-    }
-    .ht-summary {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 140px;
-      max-width: 195px;
-      flex-shrink: 0;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-      padding-right: 10px;
-    }
-    .ht-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .ht-title { font-size: 0.74rem; font-weight: 700; color: #7DD3FC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ht-badge {
-      font-family: var(--font-mono); font-size: 0.56rem; font-weight: 700;
-      padding: 1px 5px; border-radius: 4px;
-      background: rgba(52, 211, 153, 0.16); color: #6EE7B7;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      flex-shrink: 0;
-    }
-    .ht-desc { font-size: 0.61rem; line-height: 1.25; color: #CBD5E1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ht-metrics {
-      display: flex; justify-content: space-between; gap: 8px;
-      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-      font-size: 0.59rem; color: var(--text-secondary);
-    }
-
-    .ht-int-table {
-      flex: 1;
-      min-width: 0;
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.57rem;
-    }
-    .ht-int-table th {
-      text-align: left;
-      font-size: 0.51rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 700;
-      padding: 0 4px 2px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .ht-int-table td {
-      padding: 1.5px 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      vertical-align: middle;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-    .ht-int-table tr:last-child td { border-bottom: none; }
-    .ht-col-name { color: #7DD3FC; font-weight: 700; }
-    .ht-col-val { color: #F8FAFC; font-weight: 700; }
-    .ht-col-val.is-abnormal { color: #F87171; }
-    .ht-col-formula { color: #94A3B8; font-size: 0.53rem; max-width: 135px; overflow: hidden; text-overflow: ellipsis; }
-    .ht-col-range { color: #6EE7B7; font-size: 0.54rem; }
 
     /* Slim Inline Control Bar Underneath Canvas */
     .control-bar {
@@ -1396,32 +1316,6 @@
             <canvas id="heart-mini-canvas" width="280" height="252" aria-label="Animated volumetric heart conduction model"></canvas>
           </div>
         </div>
-
-        <!-- Docked Paused-Only Hover Inspection Strip -->
-        <div id="hover-tooltip" class="hover-tooltip hidden" role="region" aria-label="Hover Inspection Telemetry">
-          <div class="ht-summary">
-            <div class="ht-head">
-              <span id="ht-title" class="ht-title">P Wave</span>
-              <span id="ht-badge" class="ht-badge">Atrial</span>
-            </div>
-            <div id="ht-desc" class="ht-desc"></div>
-            <div class="ht-metrics">
-              <span id="ht-mv">+0.00 mV</span>
-              <span id="ht-ms">0.00 s (0 ms)</span>
-            </div>
-          </div>
-          <table class="ht-int-table" aria-label="Calculated ECG Intervals">
-            <thead>
-              <tr>
-                <th>Int</th>
-                <th>Current</th>
-                <th>Formula</th>
-                <th>Normal</th>
-              </tr>
-            </thead>
-            <tbody id="ht-int-body"></tbody>
-          </table>
-        </div>
       </div>
 
       <!-- Slim Inline Control Bar Underneath Canvas -->
@@ -1768,11 +1662,10 @@
           "control-bar", "monitor-bezel", "ecg-canvas", "status-chip", "status-text",
           "heart-mini-widget", "heart-mini-dot", "heart-mini-canvas",
           "hr-inline-wrap", "hr-slider", "hr-slider-val", "btn-hr-reset",
-          "caliper-inline", "cal-ms", "cal-small", "cal-large", "cal-bpm",
-          "btn-caliper-lock", "caliper-lock-icon", "caliper-lock-label",
-          "btn-caliper-march", "caliper-march-label", "btn-caliper-reset",
-          "hover-tooltip", "ht-title", "ht-badge", "ht-desc", "ht-mv", "ht-ms", "ht-int-body",
-          "ref-card", "ref-title", "ref-badge",
+        "caliper-inline", "cal-ms", "cal-small", "cal-large", "cal-bpm",
+        "btn-caliper-lock", "caliper-lock-icon", "caliper-lock-label",
+        "btn-caliper-march", "caliper-march-label", "btn-caliper-reset",
+        "ref-card", "ref-title", "ref-badge",
           "ref-card-rr", "ref-card-pp", "ref-card-pr", "ref-card-qrs", "ref-card-qt", "ref-card-qtc",
           "ref-int-rr", "ref-int-pp", "ref-int-pr", "ref-int-qrs", "ref-int-qt", "ref-int-qtc",
           "ref-treatment-section", "ref-pharm", "ref-nonpharm",
@@ -2160,12 +2053,6 @@
         return { rhythmId: state.simRhythmId, hr: state.simHR };
       }
 
-      function isHoverAllowed() {
-        if (!state.isPaused) return false;
-        if (state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered) return false;
-        return true;
-      }
-
       function getCanvasMetrics() {
         const canvas = el["ecg-canvas"];
         const bezel = el["monitor-bezel"];
@@ -2183,7 +2070,6 @@
         return { ctx, width, height, dpr };
       }
 
-      // Offscreen DPR-scaled ECG grid cache (single drawImage blit per frame)
       function ensureGridCache(width, height, dpr, isDark) {
         const key = width + "x" + height + "@" + dpr.toFixed(2) + (isDark ? ":dark" : ":paper");
         if (gridCacheCanvas && gridCacheKey === key) return gridCacheCanvas;
@@ -2296,7 +2182,6 @@
         setTextCached(el["cal-bpm"], estBpm > 0 ? estBpm + " BPM" : "--");
 
         ctx.save();
-        // Optional march-out ghost legs
         if (state.marchOut && spanPx > 14) {
           ctx.strokeStyle = "rgba(56, 189, 248, 0.32)";
           ctx.lineWidth = 1.2;
@@ -2314,7 +2199,6 @@
           ctx.setLineDash([]);
         }
 
-        // Translucent span tint
         ctx.fillStyle = state.caliperLocked ? "rgba(245, 158, 11, 0.09)" : "rgba(56, 189, 248, 0.08)";
         ctx.fillRect(minX, 0, spanPx, height);
 
@@ -2324,18 +2208,15 @@
         ctx.beginPath();
         ctx.moveTo(xA, 0); ctx.lineTo(xA, height);
         ctx.moveTo(xB, 0); ctx.lineTo(xB, height);
-        // Horizontal drag bar
         ctx.moveTo(minX, 74); ctx.lineTo(maxX, 74);
         ctx.stroke();
 
-        // Handles
         ctx.fillStyle = legColor;
         ctx.beginPath();
         ctx.arc(xA, 74, 4.5, 0, Math.PI * 2);
         ctx.arc(xB, 74, 4.5, 0, Math.PI * 2);
         ctx.fill();
 
-        // Measurement pill above bar
         const midX = (minX + maxX) / 2;
         const label = dtMs + " ms" + (estBpm > 0 ? " • " + estBpm + " BPM" : "");
         ctx.font = '700 10px "JetBrains Mono", monospace';
@@ -2361,14 +2242,12 @@
         const isDark = state.gridTheme === "dark";
         const activeTime = state.mode === "quiz" ? state.quizSweepTime : state.sweepTime;
 
-        // Update live BPM badge (cached)
         const bpmStr = active.rhythmId === "asystole" ? "0" : (active.rhythmId === "vfib" ? "---" : String(active.hr || 0));
         setTextCached(el["bpm-value"], bpmStr);
         const isQuiz = state.mode === "quiz";
         const bpmClass = isQuiz ? "bpm-badge" : ("bpm-badge" + (r && r.acuity === "critical" ? " critical" : r && r.acuity === "warning" ? " warning" : ""));
         setClassCached(el["quiz-bpm-badge"], bpmClass);
 
-        // Blit offscreen DPR-scaled ECG grid cache
         const gridCanvas = ensureGridCache(width, height, dpr, isDark);
         ctx.drawImage(gridCanvas, 0, 0, width, height);
 
@@ -2383,8 +2262,6 @@
         const baselineY = height * 0.56;
         const mvToPx = Math.min(height * 0.25, 92);
         const pxPerSec = width / WINDOW_SECONDS;
-        // Dense sub-pixel time stepping aligned to activeTime prevents aliasing/flickering
-        // on sharp QRS spikes and high-frequency rhythms (VFib, Torsades, VTach, SVT, AFlutter)
         const isHighFreq = ["vfib", "tdp", "vtach", "svt", "aflutter"].includes(active.rhythmId);
         const sampleDt = isHighFreq
           ? Math.max(0.0015, Math.min(0.003, 0.9 / Math.max(1, pxPerSec)))
@@ -2415,60 +2292,6 @@
 
         drawWaveformLabels(ctx, width, height, activeTime, active.rhythmId, active.hr, isDark);
         drawCalipers(ctx, width, height);
-
-        if (isHoverAllowed() && state.hoverFrac !== null && !state.draggingCaliper) {
-          const hx = state.hoverFrac * width;
-          const htSec = activeTime + state.hoverFrac * WINDOW_SECONDS;
-          const hmv = sampleECG(htSec, active.rhythmId, active.hr);
-          const hy = baselineY - hmv * mvToPx;
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
-          ctx.lineWidth = 1.2;
-          ctx.setLineDash([3, 3]);
-          ctx.moveTo(hx, 0);
-          ctx.lineTo(hx, height);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.fillStyle = "#38BDF8";
-          ctx.beginPath();
-          ctx.arc(hx, hy, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = "#0B1117";
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.restore();
-
-          const feat = describeFeatureAt(htSec, active.rhythmId, active.hr);
-          const iv = computeIntervals(active.rhythmId, active.hr);
-          setTextCached(el["ht-title"], feat.title);
-          setTextCached(el["ht-badge"], feat.badge);
-          setTextCached(el["ht-desc"], feat.desc);
-          setTextCached(el["ht-mv"], (hmv >= 0 ? "+" : "") + hmv.toFixed(2) + " mV");
-          const secInWin = state.hoverFrac * WINDOW_SECONDS;
-          setTextCached(el["ht-ms"], secInWin.toFixed(2) + " s (" + Math.round(secInWin * 1000) + " ms)");
-
-          const intSig = active.rhythmId + "|" + active.hr;
-          if (intSig !== lastHoverIntSig) {
-            lastHoverIntSig = intSig;
-            el["ht-int-body"].innerHTML = iv.rows.map((row) => {
-              const abn = isIntervalAbnormal(row.key, row.val) ? " is-abnormal" : "";
-              return (
-                '<tr title="Normal range: ' + row.range + '">' +
-                  '<td class="ht-col-name">' + row.key + "</td>" +
-                  '<td class="ht-col-val' + abn + '">' + row.val + "</td>" +
-                  '<td class="ht-col-formula">' + row.formula + "</td>" +
-                  '<td class="ht-col-range">' + row.range + "</td>" +
-                "</tr>"
-              );
-            }).join("");
-          }
-          el["hover-tooltip"].classList.remove("hidden");
-        } else {
-          el["hover-tooltip"].classList.add("hidden");
-        }
       }
 
       /* =========================================================
@@ -3037,7 +2860,6 @@
           state.lastSoundBeatIdx = -1;
           state.lastSoundRhythmId = null;
           state.idleSecondsLeft = 30;
-          lastHoverIntSig = "";
 
           syncHRSlider(next);
           renderReferenceCard(next.id);
@@ -3089,11 +2911,8 @@
         }
         state.mode = newMode;
         state.lastFrameTs = null;
-        state.hoverFrac = null;
         state.hoverIntervalKey = null;
         clearIntervalPin();
-        lastHoverIntSig = "";
-        el["hover-tooltip"].classList.add("hidden");
 
         syncTreatmentSectionVisibility();
 
@@ -3150,17 +2969,11 @@
         el["btn-labels"].disabled = locked;
         el["btn-labels"].setAttribute("aria-label", locked ? "Waveform Labels Locked" : (state.showLabels ? "Waveform Labels On" : "Waveform Labels Off"));
         el["btn-labels"].classList.toggle("btn-active-cyan", !locked && state.showLabels);
-        if (!isHoverAllowed()) {
-          state.hoverFrac = null;
-          el["hover-tooltip"].classList.add("hidden");
-        }
-        el["monitor-bezel"].classList.toggle("hover-cursor", isHoverAllowed() && !state.showCalipers);
       }
 
       function togglePause() {
         state.isPaused = !state.isPaused;
         state.lastFrameTs = null;
-        if (!state.isPaused) { state.hoverFrac = null; el["hover-tooltip"].classList.add("hidden"); }
         if (state.isPaused) stopFlatlineTone();
         updatePauseUI();
         updateHoverAndLabelLocks();
@@ -3210,7 +3023,6 @@
               state.simHR = r.defaultHR;
               state.sweepTime = 0;
               state.lastFrameTs = null;
-              lastHoverIntSig = "";
               syncHRSlider(r);
               renderRhythmSidebar();
               renderReferenceCard(r.id);
@@ -3667,7 +3479,6 @@
         el["hr-slider"].addEventListener("input", (e) => {
           state.simHR = Number(e.target.value);
           setTextCached(el["hr-slider-val"], state.simHR + " BPM");
-          lastHoverIntSig = "";
           renderReferenceCard(state.simRhythmId);
           renderECG();
         });
@@ -3676,7 +3487,6 @@
           const r = RHYTHM_MAP[state.simRhythmId];
           if (r && r.hrAdjustable) {
             state.simHR = r.defaultHR;
-            lastHoverIntSig = "";
             syncHRSlider(r);
             renderReferenceCard(r.id);
             renderECG();
@@ -3711,30 +3521,17 @@
         };
 
         el["monitor-bezel"].addEventListener("mousemove", (e) => {
+          if (!state.showCalipers) return;
           const { frac, y } = getCoords(e);
-          if (state.showCalipers && state.draggingCaliper) {
+          if (state.draggingCaliper) {
             applyCaliperDrag(frac);
-            state.hoverFrac = null;
-          } else if (state.showCalipers) {
+          } else {
             const minF = Math.min(state.caliperA, state.caliperB);
             const maxF = Math.max(state.caliperA, state.caliperB);
             const nearBar = y >= 56 && y <= 92 && frac > minF + 0.015 && frac < maxF - 0.015;
             el["monitor-bezel"].classList.toggle("caliper-grab", nearBar);
             el["monitor-bezel"].classList.toggle("caliper-cursor", !nearBar);
-            if (isHoverAllowed()) state.hoverFrac = frac;
-          } else if (isHoverAllowed()) {
-            state.hoverFrac = frac;
-          } else {
-            state.hoverFrac = null;
-            el["hover-tooltip"].classList.add("hidden");
-            return;
           }
-          renderECG();
-        });
-
-        el["monitor-bezel"].addEventListener("mouseleave", () => {
-          state.hoverFrac = null;
-          el["hover-tooltip"].classList.add("hidden");
           renderECG();
         });
 
@@ -3756,7 +3553,6 @@
             state.draggingCaliper = dA <= dB ? "A" : "B";
             applyCaliperDrag(frac);
           }
-          el["hover-tooltip"].classList.add("hidden");
           renderECG();
         };
 
