@@ -450,28 +450,17 @@
       border-bottom: 1px solid var(--border-hairline);
       display: flex;
       flex-direction: column;
-      gap: 7px;
-    }
-    .sidebar-title-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--text-primary);
-    }
-    .sidebar-title-row span:last-child {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--text-muted);
+      justify-content: center;
+      gap: 7px;
     }
     .search-wrap {
       position: relative;
       display: flex;
       align-items: center;
       width: 100%;
+      max-width: 212px;
+      margin: 0 auto;
     }
     .search-icon-svg {
       position: absolute;
@@ -553,12 +542,24 @@
       flex-shrink: 0;
       padding: 6px 12px;
       border-top: 1px solid rgba(51, 65, 85, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       font-size: 9.5px;
       line-height: 1.35;
       letter-spacing: 0.02em;
       color: rgba(148, 163, 184, 0.38);
       user-select: none;
       transition: color 0.18s ease;
+    }
+    .sidebar-watermark:hover { color: rgba(148, 163, 184, 0.78); }
+    .version-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      opacity: 0.72;
+      letter-spacing: 0.04em;
     }
     .sidebar-watermark:hover { color: rgba(148, 163, 184, 0.78); }
 
@@ -1586,10 +1587,6 @@
     <!-- LEFT SIDEBAR (232px) -->
     <aside id="rhythm-sidebar" class="sidebar" aria-label="Clinical Rhythm Selector">
       <div class="sidebar-head">
-        <div class="sidebar-title-row">
-          <span>Clinical Rhythms</span>
-          <span id="rhythm-count">35</span>
-        </div>
         <div class="search-wrap">
           <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
@@ -1599,7 +1596,7 @@
         </div>
       </div>
       <div id="rhythm-list" class="rhythm-list"></div>
-      <div class="sidebar-watermark">Developed by Nairu. 2026-2027.</div>
+      <div class="sidebar-watermark"><span>Developed by Nairu. 2026-2027.</span><span id="sidebar-version" class="version-tag">v1.0.1</span></div>
     </aside>
 
     <!-- CENTER STAGE (1fr) -->
@@ -1726,7 +1723,7 @@
         </div>
       </div>
 
-      <div id="idle-watermark-corner" class="idle-watermark-corner hidden">Developed by Nairu. 2026-2027.</div>
+      <div id="idle-watermark-corner" class="idle-watermark-corner hidden">Developed by Nairu. 2026-2027. &bull; <span id="idle-version">v1.0.1</span></div>
     </section>
 
     <!-- RIGHT PANEL (292px / 560px in Hard Quiz Mode) -->
@@ -1881,6 +1878,7 @@
       /* =========================================================
        * 1. CLINICAL RHYTHM DEFINITIONS (35 RHYTHMS)
        * ========================================================= */
+      const APP_VERSION = "v1.0.1";
       const RHYTHMS = [
         { id: "nsr", name: "Normal Sinus Rhythm", category: "Sinus", acuity: "normal", acuityLabel: "Normal", minHR: 60, maxHR: 100, defaultHR: 72, hrAdjustable: true, regularityText: "Regular", rateText: "60–100 BPM", pWaveText: "Upright, before every QRS", prText: "0.12–0.20 s (normal)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "None required", nonPharm: "Routine monitoring & reassurance", pearl: "Upright P before every narrow QRS; fixed PR 0.12–0.20 s and steady R–R at 60–100 bpm.", distractors: ["sinus_brady", "sinus_tach", "sinus_arrhythmia", "av1"] },
         { id: "sinus_brady", name: "Sinus Bradycardia", category: "Sinus", acuity: "warning", acuityLabel: "Caution", minHR: 40, maxHR: 59, defaultHR: 50, hrAdjustable: true, regularityText: "Regular", rateText: "< 60 BPM", pWaveText: "Upright, before every QRS", prText: "0.12–0.20 s (normal)", qrsText: "< 0.12 s (narrow)", abnormalBeatsText: "None", pharm: "If symptomatic: Atropine 1 mg IV q3–5 min (max 3 mg); dopamine or epinephrine infusion", nonPharm: "Observe if stable; transcutaneous pacing if unstable", pearl: "Identical Lead II morphology to NSR (upright P, fixed PR, narrow QRS), just < 60 bpm.", distractors: ["nsr", "junctional", "mobitz1", "av3"] },
@@ -1996,11 +1994,12 @@
           "btn-sound", "sound-icon",
           "btn-grid", "grid-icon",
           "btn-calipers",
-          "workstation", "rhythm-sidebar", "rhythm-count", "rhythm-search", "rhythm-list",
+          "workstation", "rhythm-sidebar", "rhythm-search", "rhythm-list",
           "center-stage", "idle-ambient-hud", "idle-acuity-pill", "idle-rhythm-title", "idle-pearl-line",
           "idle-ring-fill", "idle-countdown", "idle-reel-strip",
           "idle-key-regularity", "idle-key-rate", "idle-key-pwave",
           "idle-key-pr", "idle-key-qrs", "idle-key-abnormal", "idle-watermark-corner",
+          "sidebar-version", "idle-version",
           "control-bar", "monitor-bezel", "ecg-canvas", "status-chip", "status-text",
           "heart-mini-widget", "heart-mini-dot", "heart-mini-canvas",
           "hr-inline-wrap", "hr-slider", "hr-slider-val", "btn-hr-reset",
@@ -3330,7 +3329,6 @@
 
           return a.name.localeCompare(b.name);
         });
-        setTextCached(el["rhythm-count"], String(filtered.length));
 
         const categories = [...new Set(filtered.map((r) => r.category))];
         categories.forEach((cat) => {
@@ -4002,12 +4000,8 @@
        * ========================================================= */
       function init() {
         cacheDOM();
-        try {
-          const savedTheme = localStorage.getItem("nairu_ecg_grid_theme");
-          if (savedTheme === "paper" || savedTheme === "dark") {
-            state.gridTheme = savedTheme;
-          }
-        } catch (e) {}
+        setTextCached(el["sidebar-version"], APP_VERSION);
+        setTextCached(el["idle-version"], APP_VERSION);
         updateGridThemeUI();
         renderRhythmSidebar();
         syncHRSlider(RHYTHM_MAP[state.simRhythmId]);
