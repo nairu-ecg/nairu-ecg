@@ -2843,7 +2843,7 @@
             stopIdleCycle();
             return;
           }
-          if (state.isPaused) return;
+          // Countdown continues uninterrupted even when the ECG strip is paused
           state.idleSecondsLeft -= 1;
           if (state.idleSecondsLeft <= 0) {
             pickNextIdleRhythm(false);
