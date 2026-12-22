@@ -27,6 +27,7 @@
       --accent-red-soft: rgba(239, 68, 68, 0.15);
       --accent-cyan: #38BDF8;
       --accent-cyan-soft: rgba(56, 189, 248, 0.14);
+      --accent-teal: #2DD4BF;
       --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -100,15 +101,6 @@
       color: #F8FAFC;
     }
 
-    .header-watermark {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.02em;
-      color: rgba(148, 163, 184, 0.48);
-      white-space: nowrap;
-      user-select: none;
-    }
-
     .mode-switcher {
       display: inline-flex;
       background: var(--bg-input);
@@ -148,23 +140,6 @@
       height: 13px;
       flex-shrink: 0;
       display: block;
-    }
-
-    .active-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-hairline);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 240px;
     }
 
     .acuity-dot {
@@ -238,17 +213,6 @@
       color: #FCD34D;
     }
     .btn-xs { padding: 3px 7px; font-size: 0.68rem; }
-
-    .kbd {
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 600;
-      padding: 0 4px;
-      border-radius: 3px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-secondary);
-    }
 
     /* =========================================================
      * ZERO-SCROLL 3-COLUMN WORKSTATION GRID
@@ -950,14 +914,19 @@
       gap: 6px;
     }
     .int-card {
+      position: relative;
       background: var(--bg-input);
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
       padding: 6px 8px;
-      cursor: help;
-      transition: border-color 0.14s ease;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
     }
     .int-card:hover { border-color: rgba(56, 189, 248, 0.45); }
+    .int-card.is-pinned {
+      border-color: rgba(56, 189, 248, 0.72);
+      background: rgba(56, 189, 248, 0.09);
+    }
     .int-card .k { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
     .int-card .v {
       font-family: var(--font-mono);
@@ -968,6 +937,89 @@
       margin-top: 1px;
     }
     .int-card .v.is-abnormal { color: #F87171; }
+
+    /* Mutually Exclusive Hover / Click Interval Normal-Range Popover */
+    .interval-popover {
+      position: fixed;
+      z-index: 120;
+      min-width: 170px;
+      max-width: 240px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(8, 13, 20, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.62);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+    }
+    .interval-popover-mode {
+      font-size: 0.52rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7DD3FC;
+      margin-bottom: 2px;
+    }
+    .interval-popover-range {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+    .interval-popover-status {
+      margin-top: 2px;
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: #6EE7B7;
+    }
+    .interval-popover-status.is-abnormal {
+      color: #F87171;
+    }
+
+    /* Revamped AHA/ACLS Treatment Options Section */
+    .treatment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .tx-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .tx-card.pharm { border-left: 3px solid var(--accent-teal); }
+    .tx-card.nonpharm { border-left: 3px solid #FBBF24; }
+    .tx-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 0.59rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .tx-card.pharm .tx-head { color: #2DD4BF; }
+    .tx-card.nonpharm .tx-head { color: #FBBF24; }
+    .tx-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .tx-card.pharm .tx-dot { background: #2DD4BF; }
+    .tx-card.nonpharm .tx-dot { background: #FBBF24; }
+    .tx-list {
+      list-style: disc;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.69rem;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
 
     .char-list {
       display: flex;
@@ -983,20 +1035,6 @@
     .char-k { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700; }
     .char-v { color: #F8FAFC; font-family: var(--font-mono); font-size: 0.69rem; line-height: 1.25; }
     .char-v.is-abnormal { color: #F87171; }
-
-    .tx-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-hairline);
-      border-radius: 7px;
-      padding: 8px 10px;
-    }
-    .tx-row { display: flex; flex-direction: column; gap: 1px; }
-    .tx-k { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.06em; color: #7DD3FC; font-weight: 700; }
-    .tx-v { font-size: 0.7rem; color: var(--text-primary); line-height: 1.32; }
-    .tx-v.is-none { color: var(--text-muted); font-style: italic; }
 
     .pearl-box {
       margin-top: 8px;
@@ -1195,7 +1233,6 @@
     .bd-stat { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.7rem; }
 
     @media (max-width: 1180px) {
-      .header-watermark { display: none; }
       .workstation.quiz-layout.hard-active { grid-template-columns: minmax(0, 1fr) 440px; }
     }
 
@@ -1217,7 +1254,7 @@
     }
   </style>
 </head>
-<body>
+<body class="mode-simulator" data-mode="simulator">
   <!-- Compact 48px Top Header -->
   <header class="topbar">
     <div class="topbar-left">
@@ -1233,7 +1270,6 @@
         </svg>
       </div>
       <span class="brand-title">Nairu ECG</span>
-      <span class="header-watermark">Developed by Nairu. 2026-2027.</span>
 
       <div class="mode-switcher" role="tablist" aria-label="Application Mode">
         <button id="tab-simulator" class="mode-btn active" role="tab" aria-selected="true" type="button">
@@ -1259,11 +1295,6 @@
     </div>
 
     <div class="topbar-center">
-      <span id="header-rhythm-pill" class="active-pill">
-        <span id="header-acuity-dot" class="acuity-dot normal"></span>
-        <span id="header-rhythm-name">Normal Sinus Rhythm</span>
-      </span>
-
       <div id="quiz-bpm-badge" class="bpm-badge" aria-label="Displayed Heart Rate" title="Normal adult HR: 60–100 BPM">
         <span id="bpm-value" class="bpm-num">72</span>
         <span class="bpm-unit">BPM</span>
@@ -1271,23 +1302,20 @@
     </div>
 
     <div class="topbar-right">
-      <button id="btn-pause" class="btn btn-primary" type="button" title="Play/Pause strip (Spacebar)">
+      <button id="btn-pause" class="btn btn-primary" type="button" title="Play/Pause strip (Spacebar)" aria-label="Pause strip">
         <svg id="pause-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="6" y="4" width="4" height="16" rx="1"></rect>
           <rect x="14" y="4" width="4" height="16" rx="1"></rect>
         </svg>
-        <span id="pause-label">Pause</span>
-        <span class="kbd">Space</span>
       </button>
-      <button id="btn-sound" class="btn" type="button" title="Toggle heart rhythm beep sounds">
+      <button id="btn-sound" class="btn" type="button" title="Toggle heart rhythm beep sounds" aria-label="Sound Off">
         <svg id="sound-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <line x1="23" y1="9" x2="17" y2="15"></line>
           <line x1="17" y1="9" x2="23" y2="15"></line>
         </svg>
-        <span id="sound-label">Sound: Off</span>
       </button>
-      <button id="btn-grid" class="btn" type="button" title="Toggle Phosphor Dark vs Pink Paper">
+      <button id="btn-grid" class="btn" type="button" title="Toggle Phosphor Dark vs Pink Paper" aria-label="Grid Theme: Phosphor">
         <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2"></rect>
           <line x1="3" y1="9" x2="21" y2="9"></line>
@@ -1295,9 +1323,8 @@
           <line x1="9" y1="3" x2="9" y2="21"></line>
           <line x1="15" y1="3" x2="15" y2="21"></line>
         </svg>
-        <span id="grid-label">Phosphor</span>
       </button>
-      <button id="btn-calipers" class="btn" type="button" title="Toggle draggable measurement calipers">
+      <button id="btn-calipers" class="btn" type="button" title="Toggle draggable measurement calipers" aria-label="Calipers Off">
         <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="6" y1="3" x2="6" y2="21"></line>
           <line x1="18" y1="3" x2="18" y2="21"></line>
@@ -1305,14 +1332,12 @@
           <polyline points="9 9 6 12 9 15"></polyline>
           <polyline points="15 9 18 12 15 15"></polyline>
         </svg>
-        <span>Calipers: <span id="calipers-state">Off</span></span>
       </button>
-      <button id="btn-labels" class="btn" type="button" title="Toggle waveform labels">
+      <button id="btn-labels" class="btn" type="button" title="Toggle waveform labels" aria-label="Waveform Labels Off">
         <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
           <line x1="7" y1="7" x2="7.01" y2="7"></line>
         </svg>
-        <span>Labels: <span id="labels-state">Off</span></span>
       </button>
     </div>
   </header>
@@ -1496,26 +1521,12 @@
         <div>
           <div class="section-label">Calculated Intervals (Bazett)</div>
           <div class="interval-grid-2x3">
-            <div id="ref-card-rr" class="int-card" title="Normal range: 600–1000 ms"><div class="k">RR</div><div id="ref-int-rr" class="v">--</div></div>
-            <div id="ref-card-pp" class="int-card" title="Normal range: 600–1000 ms"><div class="k">PP</div><div id="ref-int-pp" class="v">--</div></div>
-            <div id="ref-card-pr" class="int-card" title="Normal range: 120–200 ms"><div class="k">PR</div><div id="ref-int-pr" class="v">--</div></div>
-            <div id="ref-card-qrs" class="int-card" title="Normal range: ≤ 120 ms"><div class="k">QRS</div><div id="ref-int-qrs" class="v">--</div></div>
-            <div id="ref-card-qt" class="int-card" title="Normal range: 350–440 ms"><div class="k">QT</div><div id="ref-int-qt" class="v">--</div></div>
-            <div id="ref-card-qtc" class="int-card" title="Normal range: 350–460 ms"><div class="k">QTc</div><div id="ref-int-qtc" class="v">--</div></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="section-label">Treatment Options</div>
-          <div class="tx-grid">
-            <div class="tx-row">
-              <span class="tx-k">Pharmacological</span>
-              <span id="ref-pharm" class="tx-v is-none">None</span>
-            </div>
-            <div class="tx-row">
-              <span class="tx-k">Non-Pharmacological</span>
-              <span id="ref-nonpharm" class="tx-v is-none">Observation</span>
-            </div>
+            <div id="ref-card-rr" class="int-card" data-int-key="RR" tabindex="0" role="button" aria-label="RR interval"><div class="k">RR</div><div id="ref-int-rr" class="v">--</div></div>
+            <div id="ref-card-pp" class="int-card" data-int-key="PP" tabindex="0" role="button" aria-label="PP interval"><div class="k">PP</div><div id="ref-int-pp" class="v">--</div></div>
+            <div id="ref-card-pr" class="int-card" data-int-key="PR" tabindex="0" role="button" aria-label="PR interval"><div class="k">PR</div><div id="ref-int-pr" class="v">--</div></div>
+            <div id="ref-card-qrs" class="int-card" data-int-key="QRS" tabindex="0" role="button" aria-label="QRS interval"><div class="k">QRS</div><div id="ref-int-qrs" class="v">--</div></div>
+            <div id="ref-card-qt" class="int-card" data-int-key="QT" tabindex="0" role="button" aria-label="QT interval"><div class="k">QT</div><div id="ref-int-qt" class="v">--</div></div>
+            <div id="ref-card-qtc" class="int-card" data-int-key="QTc" tabindex="0" role="button" aria-label="QTc interval"><div class="k">QTc</div><div id="ref-int-qtc" class="v">--</div></div>
           </div>
         </div>
 
@@ -1523,11 +1534,26 @@
           <div class="section-label">Key Characteristics</div>
           <div class="char-list">
             <div class="char-row"><span class="char-k">Rhythm Regularity</span><span id="ref-regularity" class="char-v">Regular</span></div>
-            <div class="char-row"><span class="char-k">Rate</span><span id="ref-rate" class="char-v" title="Normal range: 60–100 bpm">60–100 BPM</span></div>
+            <div class="char-row"><span class="char-k">Rate</span><span id="ref-rate" class="char-v">60–100 BPM</span></div>
             <div class="char-row"><span class="char-k">P Wave Presence</span><span id="ref-pwave" class="char-v">Upright, before every QRS</span></div>
-            <div class="char-row"><span class="char-k">PR Interval</span><span id="ref-pr" class="char-v" title="Normal range: 120–200 ms">0.12–0.20 s</span></div>
-            <div class="char-row"><span class="char-k">QRS Complex</span><span id="ref-qrs" class="char-v" title="Normal range: ≤ 120 ms">&lt; 0.12 s (narrow)</span></div>
+            <div class="char-row"><span class="char-k">PR Interval</span><span id="ref-pr" class="char-v">0.12–0.20 s</span></div>
+            <div class="char-row"><span class="char-k">QRS Complex</span><span id="ref-qrs" class="char-v">&lt; 0.12 s (narrow)</span></div>
             <div class="char-row"><span class="char-k">Presence of Abnormal Beats</span><span id="ref-abnormal" class="char-v">None</span></div>
+          </div>
+        </div>
+
+        <!-- Revamped AHA/ACLS Treatment Options (visible in Simulator mode below Key Characteristics) -->
+        <div id="ref-treatment-section">
+          <div class="section-label">Treatment Options (AHA / ACLS)</div>
+          <div class="treatment-options">
+            <div class="tx-card pharm">
+              <div class="tx-head"><span class="tx-dot"></span><span>Pharmacological Interventions</span></div>
+              <ul id="ref-pharm" class="tx-list"></ul>
+            </div>
+            <div class="tx-card nonpharm">
+              <div class="tx-head"><span class="tx-dot"></span><span>Non-Pharmacological Interventions</span></div>
+              <ul id="ref-nonpharm" class="tx-list"></ul>
+            </div>
           </div>
         </div>
 
@@ -1541,7 +1567,7 @@
       <div id="quiz-view" class="quiz-panel-section hidden">
         <div id="quiz-setup" class="quiz-setup">
           <h2>Clinical Rhythm Quiz</h2>
-          <p>Identify Lead II rhythms in neutral monochrome trace mode. Heart rate (BPM) remains hidden until after you submit an answer.</p>
+          <p>Identify Lead II rhythms in neutral monochrome trace mode. Heart rate (BPM) remains visible in Quiz Mode.</p>
 
           <div class="section-label">Difficulty</div>
           <div id="diff-grid" class="diff-grid">
@@ -1624,6 +1650,13 @@
     </aside>
   </main>
 
+  <!-- Mutually Exclusive Hover / Click Normal-Range Popover -->
+  <div id="interval-popover" class="interval-popover hidden" role="tooltip" aria-hidden="true">
+    <div id="interval-popover-mode" class="interval-popover-mode">Hover • RR</div>
+    <div id="interval-popover-range" class="interval-popover-range">Normal: 600–1000 ms</div>
+    <div id="interval-popover-status" class="interval-popover-status">Within normal adult range</div>
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -1666,9 +1699,17 @@
 
       const RHYTHM_MAP = Object.fromEntries(RHYTHMS.map((r) => [r.id, r]));
       const WINDOW_SECONDS = 6.0;
+      const INTERVAL_RANGES = {
+        RR: "600–1000 ms",
+        PP: "600–1000 ms",
+        PR: "120–200 ms",
+        QRS: "≤ 120 ms",
+        QT: "350–440 ms",
+        QTc: "350–460 ms"
+      };
 
       /* =========================================================
-       * 2. STATE (Isolated sweepTime & quizSweepTime, Static HR)
+       * 2. STATE (Isolated sweepTime & quizSweepTime)
        * ========================================================= */
       const state = {
         mode: "simulator",
@@ -1694,6 +1735,9 @@
         lastSoundRhythmId: null,
         lastAlarmPulseTs: 0,
         hoverFrac: null,
+
+        pinnedIntervalKey: null,
+        hoverIntervalKey: null,
 
         caliperA: 0.25,
         caliperB: 0.42,
@@ -1727,12 +1771,12 @@
 
       function cacheDOM() {
         const ids = [
-          "tab-simulator", "tab-quiz", "tab-idle", "header-acuity-dot", "header-rhythm-name",
+          "tab-simulator", "tab-quiz", "tab-idle",
           "quiz-bpm-badge", "bpm-value",
-          "btn-pause", "pause-icon", "pause-label",
-          "btn-sound", "sound-icon", "sound-label",
-          "btn-grid", "grid-label",
-          "btn-calipers", "calipers-state", "btn-labels", "labels-state",
+          "btn-pause", "pause-icon",
+          "btn-sound", "sound-icon",
+          "btn-grid",
+          "btn-calipers", "btn-labels",
           "workstation", "rhythm-sidebar", "rhythm-count", "rhythm-search", "rhythm-list",
           "center-stage", "idle-ambient-hud", "idle-acuity-pill", "idle-rhythm-title", "idle-pearl-line",
           "idle-ring-fill", "idle-countdown", "idle-reel-strip",
@@ -1749,8 +1793,9 @@
           "ref-card", "ref-title", "ref-badge",
           "ref-card-rr", "ref-card-pp", "ref-card-pr", "ref-card-qrs", "ref-card-qt", "ref-card-qtc",
           "ref-int-rr", "ref-int-pp", "ref-int-pr", "ref-int-qrs", "ref-int-qt", "ref-int-qtc",
-          "ref-regularity", "ref-rate", "ref-pwave", "ref-pr", "ref-qrs", "ref-abnormal",
-          "ref-pharm", "ref-nonpharm", "ref-pearl",
+          "ref-treatment-section", "ref-pharm", "ref-nonpharm",
+          "ref-regularity", "ref-rate", "ref-pwave", "ref-pr", "ref-qrs", "ref-abnormal", "ref-pearl",
+          "interval-popover", "interval-popover-mode", "interval-popover-range", "interval-popover-status",
           "quiz-view", "quiz-setup", "quiz-active", "quiz-summary",
           "diff-grid", "len-grid", "btn-start-quiz",
           "q-num", "q-total-wrap", "q-total", "q-score", "q-answered", "q-acc",
@@ -1949,7 +1994,7 @@
       }
 
       /* =========================================================
-       * 5. INTERVALS & ADULT NORMAL-RANGE EVALUATION
+       * 5. INTERVALS, ADULT NORMAL-RANGE EVALUATION & POPOVERS
        * ========================================================= */
       function isIntervalAbnormal(key, valStr) {
         const s = String(valStr || "").trim();
@@ -2038,6 +2083,45 @@
         if (rhythmId === "svt") return mk(rrMs + " ms", "Absent", "N/A", "84 ms", Math.max(260, Math.round(rrMs * 0.62)));
         if (rhythmId === "pvc" || rhythmId === "bigeminy" || rhythmId === "trigeminy") return mk("Irreg", rrMs + " ms", "160 ms", "140 ms", 400);
         return mk(rrMs + " ms", rrMs + " ms", "160 ms", "88 ms", Math.round(Math.max(300, Math.min(460, 400 - (safeHR - 72) * 1.1))));
+      }
+
+      function hideIntervalPopover() {
+        el["interval-popover"].classList.add("hidden");
+        el["interval-popover"].setAttribute("aria-hidden", "true");
+      }
+
+      function clearIntervalPin() {
+        state.pinnedIntervalKey = null;
+        document.querySelectorAll(".int-card.is-pinned").forEach((c) => c.classList.remove("is-pinned"));
+        if (!state.hoverIntervalKey) hideIntervalPopover();
+      }
+
+      function showIntervalPopover(key, modeLabel, cardEl) {
+        const range = INTERVAL_RANGES[key];
+        if (!range || !cardEl) return;
+        const iv = computeIntervals(state.simRhythmId, state.simHR);
+        const row = iv.rows.find((r) => r.key === key);
+        const valStr = row ? row.val : "--";
+        const abn = isIntervalAbnormal(key, valStr);
+
+        setTextCached(el["interval-popover-mode"], modeLabel + " • " + key);
+        setTextCached(el["interval-popover-range"], "Normal: " + range);
+        setTextCached(el["interval-popover-status"], abn ? "Out of range (" + valStr + ")" : "Within normal range (" + valStr + ")");
+        el["interval-popover-status"].classList.toggle("is-abnormal", abn);
+
+        const pop = el["interval-popover"];
+        pop.classList.remove("hidden");
+        pop.setAttribute("aria-hidden", "false");
+
+        const rect = cardEl.getBoundingClientRect();
+        const popW = pop.offsetWidth || 180;
+        const popH = pop.offsetHeight || 60;
+        let left = rect.left + rect.width / 2 - popW / 2;
+        left = Math.max(8, Math.min(window.innerWidth - popW - 8, left));
+        let top = rect.top - popH - 8;
+        if (top < 8) top = rect.bottom + 8;
+        pop.style.left = Math.round(left) + "px";
+        pop.style.top = Math.round(top) + "px";
       }
 
       function describeFeatureAt(tSec, rhythmId, hr) {
@@ -2304,7 +2388,6 @@
         const r = RHYTHM_MAP[active.rhythmId];
         const isDark = state.gridTheme === "dark";
         const isQuiz = state.mode === "quiz";
-        const hideQuizBPM = isQuiz && state.quizPhase === "active" && !state.quizAnswered;
         const activeTime = isQuiz ? state.quizSweepTime : state.sweepTime;
 
         const gridBuf = ensureGridCache(width, height, dpr, isDark);
@@ -2315,17 +2398,12 @@
 
         const bpmEl = el["bpm-value"];
         const badgeEl = el["quiz-bpm-badge"];
-        if (hideQuizBPM) {
-          setTextCached(bpmEl, "--");
-          setClassCached(badgeEl, "bpm-badge quiz-hidden");
+        setTextCached(bpmEl, active.rhythmId === "vfib" ? "---" : String(active.hr));
+        if (isQuiz) {
+          setClassCached(badgeEl, "bpm-badge");
         } else {
-          setTextCached(bpmEl, active.rhythmId === "vfib" ? "---" : String(active.hr));
-          if (isQuiz) {
-            setClassCached(badgeEl, "bpm-badge");
-          } else {
-            const cls = "bpm-badge" + (r && r.acuity === "critical" ? " critical" : r && r.acuity === "warning" ? " warning" : "");
-            setClassCached(badgeEl, cls);
-          }
+          const cls = "bpm-badge" + (r && r.acuity === "critical" ? " critical" : r && r.acuity === "warning" ? " warning" : "");
+          setClassCached(badgeEl, cls);
         }
 
         let traceColor = "#111827";
@@ -2512,10 +2590,12 @@
         };
 
         if (isCorrect) {
+          // Ascending C5 -> E5 -> G5 clinical confirmation chime
           playNote(523.25, 0.00, 0.16, 0.085, "sine");
           playNote(659.25, 0.08, 0.18, 0.085, "sine");
           playNote(783.99, 0.16, 0.28, 0.09, "sine");
         } else {
+          // Muted descending E4 -> C#4 two-pulse caution tone
           playNote(329.63, 0.00, 0.14, 0.075, "triangle");
           playNote(277.18, 0.15, 0.22, 0.075, "triangle");
         }
@@ -2523,7 +2603,7 @@
 
       function updateSoundIcon() {
         const on = state.soundEnabled;
-        setTextCached(el["sound-label"], on ? "Sound: On" : "Sound: Off");
+        el["btn-sound"].setAttribute("aria-label", on ? "Sound On" : "Sound Off");
         el["btn-sound"].classList.toggle("btn-active-cyan", on);
         el["sound-icon"].innerHTML = on
           ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
@@ -2989,6 +3069,15 @@
         }, 1000);
       }
 
+      function syncTreatmentSectionVisibility() {
+        const isSim = state.mode === "simulator";
+        document.body.classList.toggle("mode-simulator", isSim);
+        document.body.setAttribute("data-mode", state.mode);
+        if (el["ref-treatment-section"]) {
+          el["ref-treatment-section"].hidden = false;
+        }
+      }
+
       function setMode(newMode) {
         if (state.mode === "idle" && newMode !== "idle") {
           stopIdleCycle();
@@ -2998,8 +3087,12 @@
         state.mode = newMode;
         state.lastFrameTs = null;
         state.hoverFrac = null;
+        state.hoverIntervalKey = null;
+        clearIntervalPin();
         lastHoverIntSig = "";
         el["hover-tooltip"].classList.add("hidden");
+
+        syncTreatmentSectionVisibility();
 
         const isQuiz = newMode === "quiz";
         const isIdle = newMode === "idle";
@@ -3052,19 +3145,19 @@
           chip.classList.add("paused");
           setTextCached(el["status-text"], "PAUSED");
           el["pause-icon"].innerHTML = '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
-          setTextCached(el["pause-label"], "Resume");
+          el["btn-pause"].setAttribute("aria-label", "Resume strip");
         } else {
           chip.classList.remove("paused");
           setTextCached(el["status-text"], "LIVE");
           el["pause-icon"].innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>';
-          setTextCached(el["pause-label"], "Pause");
+          el["btn-pause"].setAttribute("aria-label", "Pause strip");
         }
       }
 
       function updateHoverAndLabelLocks() {
         const locked = state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered;
         el["btn-labels"].disabled = locked;
-        setTextCached(el["labels-state"], locked ? "Locked" : (state.showLabels ? "On" : "Off"));
+        el["btn-labels"].setAttribute("aria-label", locked ? "Waveform Labels Locked" : (state.showLabels ? "Waveform Labels On" : "Waveform Labels Off"));
         el["btn-labels"].classList.toggle("btn-active-cyan", !locked && state.showLabels);
         if (!isHoverAllowed()) {
           state.hoverFrac = null;
@@ -3138,9 +3231,21 @@
         });
       }
 
-      function applyIntervalColor(node, key, valStr) {
-        const abn = isIntervalAbnormal(key, valStr);
-        node.classList.toggle("is-abnormal", abn);
+      function renderTreatmentOptions(r) {
+        const toItems = (text) =>
+          String(text || "None required")
+            .split(";")
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+        const pharmList = el["ref-pharm"];
+        const nonPharmList = el["ref-nonpharm"];
+        if (pharmList) {
+          pharmList.innerHTML = toItems(r.pharm).map((item) => "<li>" + item + "</li>").join("");
+        }
+        if (nonPharmList) {
+          nonPharmList.innerHTML = toItems(r.nonPharm).map((item) => "<li>" + item + "</li>").join("");
+        }
       }
 
       function renderReferenceCard(id) {
@@ -3152,18 +3257,20 @@
 
         const iv = computeIntervals(id, state.simHR);
         const intMap = [
-          ["RR", el["ref-int-rr"], el["ref-card-rr"], iv.rr, "600–1000 ms"],
-          ["PP", el["ref-int-pp"], el["ref-card-pp"], iv.pp, "600–1000 ms"],
-          ["PR", el["ref-int-pr"], el["ref-card-pr"], iv.pr, "120–200 ms"],
-          ["QRS", el["ref-int-qrs"], el["ref-card-qrs"], iv.qrs, "≤ 120 ms"],
-          ["QT", el["ref-int-qt"], el["ref-card-qt"], iv.qt, "350–440 ms"],
-          ["QTc", el["ref-int-qtc"], el["ref-card-qtc"], iv.qtc, "350–460 ms"]
+          ["RR", el["ref-int-rr"], iv.rr],
+          ["PP", el["ref-int-pp"], iv.pp],
+          ["PR", el["ref-int-pr"], iv.pr],
+          ["QRS", el["ref-int-qrs"], iv.qrs],
+          ["QT", el["ref-int-qt"], iv.qt],
+          ["QTc", el["ref-int-qtc"], iv.qtc]
         ];
-        intMap.forEach(([key, valNode, cardNode, val, range]) => {
+        intMap.forEach(([key, valNode, val]) => {
           setTextCached(valNode, val);
-          applyIntervalColor(valNode, key, val);
-          cardNode.title = key + " normal range: " + range;
+          valNode.classList.toggle("is-abnormal", isIntervalAbnormal(key, val));
         });
+
+        renderTreatmentOptions(r);
+        syncTreatmentSectionVisibility();
 
         setTextCached(el["ref-regularity"], r.regularityText);
         setTextCached(el["ref-rate"], r.rateText);
@@ -3172,19 +3279,12 @@
         setTextCached(el["ref-pr"], r.prText);
         setTextCached(el["ref-qrs"], r.qrsText);
         setTextCached(el["ref-abnormal"], r.abnormalBeatsText);
-
-        const pharmVal = r.pharm || "None";
-        const nonPharmVal = r.nonPharm || "Observation";
-        if (el["ref-pharm"]) {
-          el["ref-pharm"].textContent = pharmVal;
-          el["ref-pharm"].classList.toggle("is-none", /^none\b/i.test(pharmVal.trim()));
-        }
-        if (el["ref-nonpharm"]) {
-          el["ref-nonpharm"].textContent = nonPharmVal;
-          el["ref-nonpharm"].classList.toggle("is-none", /^none\b/i.test(nonPharmVal.trim()));
-        }
-
         setTextCached(el["ref-pearl"], r.pearl);
+
+        if (state.pinnedIntervalKey) {
+          const pinnedCard = document.querySelector('.int-card[data-int-key="' + state.pinnedIntervalKey + '"]');
+          if (pinnedCard) showIntervalPopover(state.pinnedIntervalKey, "Pinned", pinnedCard);
+        }
       }
 
       /* =========================================================
@@ -3459,6 +3559,44 @@
       /* =========================================================
        * 10. EVENT BINDINGS & SAFE BOOTSTRAP
        * ========================================================= */
+      function bindIntervalPopoverEvents() {
+        const cards = document.querySelectorAll(".int-card[data-int-key]");
+        cards.forEach((card) => {
+          const key = card.getAttribute("data-int-key");
+          card.addEventListener("mouseenter", () => {
+            if (state.pinnedIntervalKey) return;
+            state.hoverIntervalKey = key;
+            showIntervalPopover(key, "Hover", card);
+          });
+          card.addEventListener("mouseleave", () => {
+            if (state.hoverIntervalKey === key) state.hoverIntervalKey = null;
+            if (!state.pinnedIntervalKey) hideIntervalPopover();
+          });
+          card.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (state.pinnedIntervalKey === key) {
+              clearIntervalPin();
+              return;
+            }
+            state.hoverIntervalKey = null;
+            cards.forEach((c) => c.classList.remove("is-pinned"));
+            state.pinnedIntervalKey = key;
+            card.classList.add("is-pinned");
+            showIntervalPopover(key, "Pinned", card);
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+
+        document.addEventListener("click", () => {
+          if (state.pinnedIntervalKey) clearIntervalPin();
+        });
+      }
+
       function bindEvents() {
         el["tab-simulator"].addEventListener("click", () => setMode("simulator"));
         el["tab-quiz"].addEventListener("click", () => setMode("quiz"));
@@ -3486,7 +3624,7 @@
 
         el["btn-grid"].addEventListener("click", () => {
           state.gridTheme = state.gridTheme === "dark" ? "paper" : "dark";
-          setTextCached(el["grid-label"], state.gridTheme === "dark" ? "Phosphor" : "Paper");
+          el["btn-grid"].setAttribute("aria-label", "Grid Theme: " + (state.gridTheme === "dark" ? "Phosphor" : "Paper"));
           el["btn-grid"].classList.toggle("btn-active-cyan", state.gridTheme === "paper");
           renderECG();
         });
@@ -3499,7 +3637,7 @@
 
         el["btn-calipers"].addEventListener("click", () => {
           state.showCalipers = !state.showCalipers;
-          setTextCached(el["calipers-state"], state.showCalipers ? "On" : "Off");
+          el["btn-calipers"].setAttribute("aria-label", state.showCalipers ? "Calipers On" : "Calipers Off");
           el["btn-calipers"].classList.toggle("btn-active-cyan", state.showCalipers);
           el["caliper-inline"].classList.toggle("hidden", !state.showCalipers);
           el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers);
@@ -3673,6 +3811,8 @@
           }
         });
 
+        bindIntervalPopoverEvents();
+
         if (typeof ResizeObserver !== "undefined") {
           new ResizeObserver(() => { gridCacheKey = ""; renderECG(); }).observe(el["monitor-bezel"]);
         }
@@ -3740,13 +3880,6 @@
               startIdleCycle();
               record("warn", "Idle timer resynced", true);
             }
-            if (state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered) {
-              if (el["bpm-value"] && el["bpm-value"].textContent !== "--") {
-                setTextCached(el["bpm-value"], "--");
-                setClassCached(el["quiz-bpm-badge"], "bpm-badge quiz-hidden");
-                record("warn", "Quiz BPM concealment restored", true);
-              }
-            }
           } catch (err) {
             record("error", "Health check error: " + err.message, false);
           }
@@ -3760,7 +3893,24 @@
             caliperLocked: state.caliperLocked,
             audioState: audioCtx ? audioCtx.state : "inactive",
             idleSecondsLeft: state.idleSecondsLeft,
+            pinnedIntervalKey: state.pinnedIntervalKey,
             logs: logs.slice()
+          }),
+          checkTreatmentOptions: () => ({
+            sectionExists: Boolean(el["ref-treatment-section"]),
+            hiddenInSimulator: state.mode === "simulator" && el["ref-treatment-section"].hidden,
+            pharmItems: el["ref-pharm"] ? el["ref-pharm"].children.length : 0,
+            nonPharmItems: el["ref-nonpharm"] ? el["ref-nonpharm"].children.length : 0
+          }),
+          checkPopoverMutualExclusion: () => ({
+            pinnedKey: state.pinnedIntervalKey,
+            hoverKey: state.hoverIntervalKey,
+            mutuallyExclusive: !(state.pinnedIntervalKey && state.hoverIntervalKey)
+          }),
+          checkLoopHealth: () => ({
+            rafScheduled: state.rafScheduled,
+            documentHidden: document.hidden,
+            gridCached: Boolean(gridCacheCanvas)
           }),
           clear: () => { logs.length = 0; }
         };
@@ -3780,6 +3930,7 @@
         syncHRSlider(RHYTHM_MAP[state.simRhythmId]);
         updateHeaderPill();
         renderReferenceCard(state.simRhythmId);
+        syncTreatmentSectionVisibility();
         updatePauseUI();
         updateSoundIcon();
         updateHoverAndLabelLocks();
