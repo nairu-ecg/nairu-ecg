@@ -1,4 +1,4 @@
-Nairu ECG — Patch Notes (v1.1.0)
+Nairu ECG — Patch Notes (v1.2.0)
 
 Overview
 
