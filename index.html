@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="x-nairu-build" content="v1.1.0" />
+  <meta name="x-nairu-build" content="v1.2.0" />
   <title>Nairu ECG — Telemetry Simulator &amp; Clinical Quiz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -424,6 +424,86 @@
     }
     .btn-xs { padding: 3px 7px; font-size: 0.68rem; }
 
+    /* Topbar Tools Popover */
+    .tools-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .tools-popover {
+      position: fixed;
+      top: 52px;
+      right: 14px;
+      z-index: 150;
+      min-width: 210px;
+      padding: 6px;
+      border-radius: 10px;
+      background: var(--bg-panel-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), var(--inner-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      backdrop-filter: blur(12px);
+    }
+    html[data-theme="light"] .tools-popover {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: rgba(15, 23, 42, 0.16);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+    }
+    .tools-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .tools-item:hover {
+      background: var(--bg-input);
+      border-color: var(--border-hairline);
+    }
+    .tools-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tools-status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+    }
+    .tools-item.is-on {
+      background: var(--accent-cyan-soft);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #7DD3FC;
+    }
+    html[data-theme="light"] .tools-item.is-on {
+      color: #0369A1;
+    }
+    .tools-item.is-on .tools-status-pill {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.48);
+      color: inherit;
+    }
+
     /* =========================================================
      * ZERO-SCROLL 3-COLUMN WORKSTATION GRID
      * ========================================================= */
@@ -595,6 +675,21 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .rhythm-empty-state {
+      margin: 18px 8px;
+      padding: 16px 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-input);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      line-height: 1.38;
+    }
 
     .sidebar-watermark {
       flex-shrink: 0;
@@ -736,8 +831,16 @@
     .idle-hud-controls {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex-shrink: 0;
+    }
+    .idle-nav-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 1;
+      border-radius: 999px;
     }
 
     .idle-ring-wrap {
@@ -996,6 +1099,10 @@
       transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     .heart-mini-widget:hover { border-color: rgba(148, 163, 184, 0.36); }
+    .heart-mini-widget.is-caliper-dragging {
+      opacity: 0.12;
+      pointer-events: none;
+    }
     .center-stage.idle-stage .heart-mini-widget,
     body.mode-idle .heart-mini-widget,
     body[data-mode="idle"] .heart-mini-widget {
@@ -1173,12 +1280,16 @@
       gap: 10px;
     }
     .ref-header {
+      position: sticky;
+      top: -12px;
+      z-index: 12;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
+      margin: -12px -12px 8px;
+      padding: 12px 12px 9px;
+      background: var(--bg-panel);
       border-bottom: 1px solid var(--border-hairline);
     }
     .ref-title {
@@ -1230,7 +1341,23 @@
       border-color: rgba(56, 189, 248, 0.72);
       background: rgba(56, 189, 248, 0.09);
     }
+    .int-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
     .int-card .k { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
+    .int-delta {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent-green-neutral);
+    }
+    .int-delta.is-abnormal {
+      color: #F87171;
+    }
     .int-card .v {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -1240,6 +1367,21 @@
       margin-top: 1px;
     }
     .int-card .v.is-abnormal { color: #F87171; }
+    .int-pin-range {
+      display: none;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.54rem;
+      font-weight: 600;
+      color: #7DD3FC;
+      line-height: 1.2;
+    }
+    html[data-theme="light"] .int-pin-range {
+      color: #0369A1;
+    }
+    .int-card.is-pinned .int-pin-range {
+      display: block;
+    }
 
     /* Mutually Exclusive Hover / Click Interval Normal-Range Popover */
     .interval-popover {
@@ -1482,26 +1624,44 @@
     .hard-picker-wrap { display: flex; flex-direction: column; gap: 6px; }
     .hard-list {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
     }
     .hard-opt-btn {
       width: 100%;
       text-align: left;
-      padding: 4px 6px;
-      border-radius: 5px;
+      padding: 6px 8px;
+      border-radius: 6px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-input);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 0.62rem;
-      line-height: 1.18;
+      font-size: 0.68rem;
+      line-height: 1.24;
       font-weight: 500;
       cursor: pointer;
       display: flex;
-      align-items: center;
-      min-height: 30px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      min-height: 38px;
       transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .hard-opt-cat {
+      font-family: var(--font-mono);
+      font-size: 0.52rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      line-height: 1;
+    }
+    .hard-opt-btn:hover .hard-opt-cat,
+    .hard-opt-btn:focus-visible .hard-opt-cat {
+      opacity: 1;
     }
     .hard-opt-btn:hover:not(:disabled) { border-color: var(--accent-cyan); background: var(--bg-panel-elevated); }
     .hard-opt-btn:disabled { cursor: default; opacity: 0.55; }
@@ -1611,36 +1771,37 @@
 
       <div class="mode-switcher" role="tablist" aria-label="Application Mode">
         <button id="tab-simulator" class="mode-btn active" role="tab" aria-selected="true" type="button">
-          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
           </svg>
           <span>Simulator</span>
         </button>
         <button id="tab-quiz" class="mode-btn" role="tab" aria-selected="false" type="button">
-          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
           </svg>
           <span>Quiz Mode</span>
         </button>
         <button id="tab-idle" class="mode-btn" role="tab" aria-selected="false" type="button">
-          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
           <span>Idle</span>
         </button>
       </div>
     </div>
 
-    <div class="topbar-center"></div>
-
     <div class="topbar-right">
-      <div id="quiz-bpm-badge" class="bpm-badge" aria-label="Displayed Heart Rate" title="Normal adult HR: 60–100 BPM">
+      <div id="quiz-bpm-badge" class="bpm-badge" aria-live="polite" title="Current Heart Rate (BPM)">
         <span id="bpm-value" class="bpm-num">72</span>
         <span class="bpm-unit">BPM</span>
       </div>
 
-      <!-- Strip Tools Group -->
+      <span class="topbar-divider" aria-hidden="true"></span>
+
+      <!-- Strip Primary Control -->
       <button id="btn-pause" class="btn" type="button" title="Pause / Resume ECG Strip (Space)" aria-label="Pause strip">
         <svg id="pause-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="6" y="4" width="4" height="16" rx="1"></rect>
@@ -1648,36 +1809,65 @@
         </svg>
       </button>
 
-      <button id="btn-calipers" class="btn" type="button" title="Toggle draggable measurement calipers (auto-pauses strip)" aria-label="Calipers Off">
-        <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="6" y1="3" x2="6" y2="21"></line>
-          <line x1="18" y1="3" x2="18" y2="21"></line>
-          <line x1="6" y1="12" x2="18" y2="12"></line>
-          <polyline points="9 9 6 12 9 15"></polyline>
-          <polyline points="15 9 18 12 15 15"></polyline>
-        </svg>
-      </button>
+      <!-- Compact Tools Popover (Calipers, Sound, Theme) -->
+      <div class="tools-wrap">
+        <button id="btn-tools" class="btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tools-popover" title="Strip & Display Tools">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span>Tools</span>
+        </button>
 
-      <span class="topbar-divider" aria-hidden="true"></span>
+        <div id="tools-popover" class="tools-popover hidden" role="menu" aria-label="Strip and display tools">
+          <button id="btn-calipers" class="tools-item" type="button" role="menuitemcheckbox" aria-checked="false" title="Toggle draggable measurement calipers (auto-pauses strip)" aria-label="Calipers Off">
+            <span class="tools-item-left">
+              <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="6" y1="3" x2="6" y2="21"></line>
+                <line x1="18" y1="3" x2="18" y2="21"></line>
+                <line x1="6" y1="12" x2="18" y2="12"></line>
+                <polyline points="9 9 6 12 9 15"></polyline>
+                <polyline points="15 9 18 12 15 15"></polyline>
+              </svg>
+              <span>Calipers</span>
+            </span>
+            <span id="tools-calipers-status" class="tools-status-pill">Off</span>
+          </button>
 
-      <!-- Display & Audio Group -->
-      <button id="btn-sound" class="btn" type="button" title="Toggle heart rhythm beep sounds" aria-label="Sound Off">
-        <svg id="sound-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
+          <button id="btn-sound" class="tools-item" type="button" role="menuitemcheckbox" aria-checked="false" title="Toggle heart rhythm beep sounds" aria-label="Sound Off">
+            <span class="tools-item-left">
+              <svg id="sound-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <span>Sound</span>
+            </span>
+            <span id="tools-sound-status" class="tools-status-pill">Off</span>
+          </button>
 
-      <button id="btn-grid" class="btn" type="button" title="Switch to Light Mode (G)" aria-label="Theme: Dark (Phosphor)">
-        <svg id="grid-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-          <line x1="3" y1="9" x2="21" y2="9"></line>
-          <line x1="3" y1="15" x2="21" y2="15"></line>
-          <line x1="9" y1="3" x2="9" y2="21"></line>
-          <line x1="15" y1="3" x2="15" y2="21"></line>
-        </svg>
-      </button>
+          <button id="btn-grid" class="tools-item" type="button" role="menuitem" title="Switch to Light Mode (G)" aria-label="Theme: Dark (Phosphor)">
+            <span class="tools-item-left">
+              <svg id="grid-icon" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="3" y1="15" x2="21" y2="15"></line>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <line x1="15" y1="3" x2="15" y2="21"></line>
+              </svg>
+              <span>Theme / Grid</span>
+            </span>
+            <span id="tools-grid-status" class="tools-status-pill">Dark</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1702,7 +1892,7 @@
         </div>
       </div>
       <div id="rhythm-list" class="rhythm-list"></div>
-      <div class="sidebar-watermark"><span>Developed by Nairu. 2026-2027.</span><span id="sidebar-version" class="version-tag">v1.1.0</span></div>
+      <div class="sidebar-watermark"><span>Developed by Nairu. 2026-2027.</span><span id="sidebar-version" class="version-tag">v1.2.0</span></div>
     </aside>
 
     <!-- CENTER STAGE (1fr) -->
@@ -1725,6 +1915,8 @@
           </div>
         </div>
         <div class="idle-hud-controls">
+          <button id="btn-idle-prev" class="btn btn-xs idle-nav-btn" type="button" title="Previous rhythm" aria-label="Previous rhythm">&lsaquo;</button>
+          <button id="btn-idle-next" class="btn btn-xs idle-nav-btn" type="button" title="Next rhythm" aria-label="Next rhythm">&rsaquo;</button>
           <button id="btn-idle-clean" class="btn btn-xs" type="button" title="Toggle 6-card strip for calmer background study" aria-pressed="false">Clean Trace</button>
           <div class="idle-ring-wrap" aria-label="Next rhythm countdown">
             <svg class="idle-ring-svg" viewBox="0 0 58 58">
@@ -1750,7 +1942,7 @@
         <div id="bezel-pearl-pill" class="bezel-pearl-pill hidden" aria-live="polite"></div>
 
         <!-- Compact Floating Mini 3-D Heart Model Widget -->
-        <div id="heart-mini-widget" class="heart-mini-widget" role="region" aria-label="Mini 3-D Heart Model">
+        <div id="heart-mini-widget" class="heart-mini-widget" role="region" aria-label="Mini 3-D Heart Model" title="Tracks the active cardiac conduction phase in real time (SA node, AV node, ventricles)">
           <div class="heart-mini-header">
             <span class="heart-mini-title">
               <span id="heart-mini-dot" class="heart-mini-dot"></span>
@@ -1834,7 +2026,7 @@
         </div>
       </div>
 
-      <div id="idle-watermark-corner" class="idle-watermark-corner hidden">Developed by Nairu. 2026-2027. &bull; <span id="idle-version" class="version-tag">v1.1.0</span></div>
+      <div id="idle-watermark-corner" class="idle-watermark-corner hidden">Developed by Nairu. 2026-2027. &bull; <span id="idle-version" class="version-tag">v1.2.0</span></div>
     </section>
 
     <!-- RIGHT PANEL (292px / 560px in Hard Quiz Mode) -->
@@ -1847,12 +2039,12 @@
 
         <div class="section-label">Intervals (Hover or Click for Normal Range)</div>
         <div class="interval-grid-2x3">
-          <div id="ref-card-rr" class="int-card" data-int-key="RR" tabindex="0"><div class="k">RR</div><div id="ref-int-rr" class="v">--</div></div>
-          <div id="ref-card-pp" class="int-card" data-int-key="PP" tabindex="0"><div class="k">PP</div><div id="ref-int-pp" class="v">--</div></div>
-          <div id="ref-card-pr" class="int-card" data-int-key="PR" tabindex="0"><div class="k">PR</div><div id="ref-int-pr" class="v">--</div></div>
-          <div id="ref-card-qrs" class="int-card" data-int-key="QRS" tabindex="0"><div class="k">QRS</div><div id="ref-int-qrs" class="v">--</div></div>
-          <div id="ref-card-qt" class="int-card" data-int-key="QT" tabindex="0"><div class="k">QT</div><div id="ref-int-qt" class="v">--</div></div>
-          <div id="ref-card-qtc" class="int-card" data-int-key="QTc" tabindex="0"><div class="k">QTc</div><div id="ref-int-qtc" class="v">--</div></div>
+          <div id="ref-card-rr" class="int-card" data-int-key="RR" tabindex="0"><div class="int-card-head"><span class="k">RR</span><span id="ref-delta-rr" class="int-delta" aria-hidden="true">✓</span></div><div id="ref-int-rr" class="v">--</div><div class="int-pin-range">Normal: 600–1000 ms</div></div>
+          <div id="ref-card-pp" class="int-card" data-int-key="PP" tabindex="0"><div class="int-card-head"><span class="k">PP</span><span id="ref-delta-pp" class="int-delta" aria-hidden="true">✓</span></div><div id="ref-int-pp" class="v">--</div><div class="int-pin-range">Normal: 600–1000 ms</div></div>
+          <div id="ref-card-pr" class="int-card" data-int-key="PR" tabindex="0"><div class="int-card-head"><span class="k">PR</span><span id="ref-delta-pr" class="int-delta" aria-hidden="true">✓</span></div><div id="ref-int-pr" class="v">--</div><div class="int-pin-range">Normal: 120–200 ms</div></div>
+          <div id="ref-card-qrs" class="int-card" data-int-key="QRS" tabindex="0"><div class="int-card-head"><span class="k">QRS</span><span id="ref-delta-qrs" class="int-delta" aria-hidden="true">✓</span></div><div id="ref-int-qrs" class="v">--</div><div class="int-pin-range">Normal: &le; 120 ms</div></div>
+          <div id="ref-card-qt" class="int-card" data-int-key="QT" tabindex="0"><div class="int-card-head"><span class="k">QT</span><span id="ref-delta-qt" class="int-delta" aria-hidden="true">✓</span></div><div id="ref-int-qt" class="v">--</div><div class="int-pin-range">Normal: 350–440 ms</div></div>
+          <div id="ref-card-qtc" class="int-card" data-int-key="QTc" tabindex="0"><div class="int-card-head"><span class="k">QTc</span><span id="ref-delta-qtc" class="int-delta" aria-hidden="true">✓</span></div><div id="ref-int-qtc" class="v">--</div><div class="int-pin-range">Normal: 350–460 ms</div></div>
         </div>
 
         <div class="section-label">Key Characteristics</div>
@@ -2031,7 +2223,7 @@
       ];
 
       const RHYTHM_MAP = Object.fromEntries(RHYTHMS.map((r) => [r.id, r]));
-      const APP_VERSION = "v1.1.0";
+      const APP_VERSION = "v1.2.0";
       const WINDOW_SECONDS = 6.0;
       const INTERVAL_RANGES = {
         RR: "600–1000 ms",
@@ -2062,6 +2254,8 @@
         idleTimerId: null,
         idleSecondsLeft: 30,
         idleFadeTimeoutId: null,
+        idleHistory: [],
+        toolsOpen: false,
 
         sweepTime: 0,
         quizSweepTime: 0,
@@ -2108,11 +2302,12 @@
           "tab-simulator", "tab-quiz", "tab-idle",
           "quiz-bpm-badge", "bpm-value",
           "btn-pause", "pause-icon",
+          "btn-tools", "tools-popover", "tools-calipers-status", "tools-sound-status", "tools-grid-status",
           "btn-sound", "sound-icon",
           "btn-grid", "grid-icon",
           "btn-calipers",
           "workstation", "rhythm-sidebar", "rhythm-search", "rhythm-search-clear", "acuity-filter-bar", "rhythm-list",
-          "center-stage", "idle-ambient-hud", "btn-idle-clean", "idle-acuity-pill", "idle-rhythm-title", "idle-pearl-line",
+          "center-stage", "idle-ambient-hud", "btn-idle-prev", "btn-idle-next", "btn-idle-clean", "idle-acuity-pill", "idle-rhythm-title", "idle-pearl-line",
           "idle-ring-fill", "idle-countdown", "idle-reel-strip",
           "idle-key-regularity", "idle-key-rate", "idle-key-pwave",
           "idle-key-pr", "idle-key-qrs", "idle-key-abnormal", "idle-watermark-corner",
@@ -2126,6 +2321,7 @@
           "btn-caliper-march", "caliper-march-label", "btn-caliper-reset",
           "ref-card", "ref-title", "ref-badge",
           "ref-card-rr", "ref-card-pp", "ref-card-pr", "ref-card-qrs", "ref-card-qt", "ref-card-qtc",
+          "ref-delta-rr", "ref-delta-pp", "ref-delta-pr", "ref-delta-qrs", "ref-delta-qt", "ref-delta-qtc",
           "ref-int-rr", "ref-int-pp", "ref-int-pr", "ref-int-qrs", "ref-int-qt", "ref-int-qtc",
           "ref-treatment-section", "ref-pharm", "ref-nonpharm",
           "ref-regularity", "ref-rate", "ref-pwave", "ref-pr", "ref-qrs", "ref-abnormal",
@@ -2402,6 +2598,42 @@
         if (key === "QTc") return n < 350 || n > 460;
         if (key === "HR") return n < 60 || n > 100;
         return false;
+      }
+
+      function getIntervalDelta(key, valStr) {
+        const s = String(valStr || "").trim();
+        if (s === "Prolonged") return { sym: "↑", abn: true };
+        if (!s || s === "N/A" || s === "Chaotic" || s === "Absent" || s === "Variable" || s === "Grouped" || s === "Irreg" || s === "Reg/Drop" || s.indexOf("–") !== -1 || s.indexOf("/") !== -1 || s.indexOf("→") !== -1) {
+          return { sym: "•", abn: true };
+        }
+        const m = s.match(/(-?\d+(?:\.\d+)?)/);
+        if (!m) return { sym: "✓", abn: false };
+        const n = parseFloat(m[1]);
+        if (key === "RR" || key === "PP") {
+          if (n > 1000) return { sym: "↑", abn: true };
+          if (n < 600) return { sym: "↓", abn: true };
+          return { sym: "✓", abn: false };
+        }
+        if (key === "PR") {
+          if (n > 200) return { sym: "↑", abn: true };
+          if (n < 120) return { sym: "↓", abn: true };
+          return { sym: "✓", abn: false };
+        }
+        if (key === "QRS") {
+          if (n > 120) return { sym: "↑", abn: true };
+          return { sym: "✓", abn: false };
+        }
+        if (key === "QT") {
+          if (n > 440) return { sym: "↑", abn: true };
+          if (n < 350) return { sym: "↓", abn: true };
+          return { sym: "✓", abn: false };
+        }
+        if (key === "QTc") {
+          if (n > 460) return { sym: "↑", abn: true };
+          if (n < 350) return { sym: "↓", abn: true };
+          return { sym: "✓", abn: false };
+        }
+        return { sym: "✓", abn: false };
       }
 
       function computeIntervals(rhythmId, hr) {
@@ -2820,10 +3052,20 @@
       function updateSoundIcon() {
         const on = state.soundEnabled;
         el["btn-sound"].setAttribute("aria-label", on ? "Sound On" : "Sound Off");
-        el["btn-sound"].classList.toggle("btn-active-cyan", on);
+        el["btn-sound"].setAttribute("aria-checked", String(on));
+        el["btn-sound"].classList.toggle("is-on", on);
+        if (el["tools-sound-status"]) setTextCached(el["tools-sound-status"], on ? "On" : "Off");
         el["sound-icon"].innerHTML = on
           ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
           : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      }
+
+      function setToolsPopoverOpen(open) {
+        state.toolsOpen = Boolean(open);
+        if (!el["tools-popover"] || !el["btn-tools"]) return;
+        el["tools-popover"].classList.toggle("hidden", !state.toolsOpen);
+        el["btn-tools"].setAttribute("aria-expanded", String(state.toolsOpen));
+        el["btn-tools"].classList.toggle("btn-active-cyan", state.toolsOpen || state.showCalipers || state.soundEnabled);
       }
 
       function toggleSound() {
@@ -2836,6 +3078,7 @@
           stopFlatlineTone();
         }
         updateSoundIcon();
+        el["btn-tools"].classList.toggle("btn-active-cyan", state.toolsOpen || state.showCalipers || state.soundEnabled);
       }
 
       function processRhythmAudio(ts, activeTime) {
@@ -3247,29 +3490,24 @@
           '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>' +
           '</svg>' +
           'Clinical Pearl:</span> <span>' + r.pearl + '</span>';
+
         setTextCached(el["idle-acuity-pill"], r.acuityLabel);
         setClassCached(el["idle-acuity-pill"], "idle-acuity-pill " + r.acuity);
 
-        const keyFields = [
-          ["idle-key-regularity", r.regularityText],
-          ["idle-key-rate", r.rateText],
-          ["idle-key-pwave", r.pWaveText],
-          ["idle-key-pr", r.prText],
-          ["idle-key-qrs", r.qrsText],
-          ["idle-key-abnormal", r.abnormalBeatsText]
-        ];
-        keyFields.forEach(([domId, val]) => {
-          const text = val || "None";
-          const node = el[domId];
-          setTextCached(node, text);
-          node.classList.toggle("is-none", /^none\b/i.test(text.trim()));
-        });
+        setTextCached(el["idle-key-regularity"], r.regularityText);
+        setTextCached(el["idle-key-rate"], r.rateText);
+        setTextCached(el["idle-key-pwave"], r.pWaveText);
+        setTextCached(el["idle-key-pr"], r.prText);
+        setTextCached(el["idle-key-qrs"], r.qrsText);
+        setTextCached(el["idle-key-abnormal"], r.abnormalBeatsText);
+        el["idle-key-abnormal"].classList.toggle("is-none", /^none$/i.test(r.abnormalBeatsText.trim()));
       }
 
-      function pickNextIdleRhythm(isInitial) {
-        const candidates = RHYTHMS.filter((r) => r.id !== state.simRhythmId);
-        const next = candidates[Math.floor(Math.random() * candidates.length)] || RHYTHMS[0];
-
+      function commitIdleRhythm(next, isInitial, recordHistory) {
+        if (recordHistory && state.simRhythmId && state.simRhythmId !== next.id) {
+          state.idleHistory.push(state.simRhythmId);
+          if (state.idleHistory.length > 35) state.idleHistory.shift();
+        }
         const commit = () => {
           state.simRhythmId = next.id;
           state.simHR = next.defaultHR;
@@ -3298,8 +3536,26 @@
         state.idleFadeTimeoutId = setTimeout(commit, 220);
       }
 
+      function pickNextIdleRhythm(isInitial) {
+        const candidates = RHYTHMS.filter((r) => r.id !== state.simRhythmId);
+        const next = candidates[Math.floor(Math.random() * candidates.length)] || RHYTHMS[0];
+        commitIdleRhythm(next, isInitial, !isInitial);
+      }
+
+      function pickPrevIdleRhythm() {
+        const prevId = state.idleHistory.pop();
+        if (prevId && RHYTHM_MAP[prevId]) {
+          commitIdleRhythm(RHYTHM_MAP[prevId], false, false);
+          return;
+        }
+        const idx = RHYTHMS.findIndex((r) => r.id === state.simRhythmId);
+        const fallback = RHYTHMS[(idx - 1 + RHYTHMS.length) % RHYTHMS.length] || RHYTHMS[0];
+        commitIdleRhythm(fallback, false, false);
+      }
+
       function startIdleCycle() {
         stopIdleCycle();
+        state.idleHistory = [];
         state.isPaused = false;
         updatePauseUI();
         pickNextIdleRhythm(true);
@@ -3391,13 +3647,15 @@
         if (state.isPaused) {
           chip.classList.add("paused");
           setTextCached(el["status-text"], "PAUSED");
-          el["pause-icon"].innerHTML = '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+          el["btn-pause"].classList.add("btn-active-amber");
           el["btn-pause"].setAttribute("aria-label", "Resume strip");
+          el["pause-icon"].innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
         } else {
           chip.classList.remove("paused");
           setTextCached(el["status-text"], "LIVE");
-          el["pause-icon"].innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>';
+          el["btn-pause"].classList.remove("btn-active-amber");
           el["btn-pause"].setAttribute("aria-label", "Pause strip");
+          el["pause-icon"].innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>';
         }
       }
 
@@ -3410,28 +3668,25 @@
       }
 
       function syncHRSlider(r) {
-        if (!r.hrAdjustable) {
-          el["hr-slider"].disabled = true;
-          el["btn-hr-reset"].disabled = true;
-          setTextCached(el["hr-slider-val"], r.id === "asystole" ? "0 BPM" : "N/A");
-          return;
+        if (!r || !el["hr-slider"]) return;
+        const adjustable = Boolean(r.hrAdjustable);
+        el["hr-slider"].disabled = !adjustable;
+        el["btn-hr-reset"].disabled = !adjustable;
+        if (adjustable) {
+          el["hr-slider"].min = String(r.minHR);
+          el["hr-slider"].max = String(r.maxHR);
+          el["hr-slider"].value = String(state.simHR);
+          setTextCached(el["hr-slider-val"], state.simHR + " BPM");
+        } else {
+          el["hr-slider"].min = "0";
+          el["hr-slider"].max = "0";
+          el["hr-slider"].value = "0";
+          setTextCached(el["hr-slider-val"], r.id === "asystole" ? "0 BPM" : "Chaotic");
         }
-        el["hr-slider"].disabled = false;
-        el["btn-hr-reset"].disabled = false;
-        el["hr-slider"].min = String(r.minHR);
-        el["hr-slider"].max = String(r.maxHR);
-        el["hr-slider"].value = String(state.simHR);
-        setTextCached(el["hr-slider-val"], state.simHR + " BPM");
       }
 
-      function renderRhythmSidebar() {
-        const list = el["rhythm-list"];
+      function getFilteredSortedRhythms() {
         const q = state.searchQuery.trim().toLowerCase();
-        if (el["rhythm-search-clear"]) {
-          el["rhythm-search-clear"].classList.toggle("hidden", !q);
-        }
-        list.innerHTML = "";
-
         const categoryOrder = [
           "Sinus",
           "AV Block",
@@ -3450,7 +3705,7 @@
           critical: 2
         };
 
-        const filtered = (RHYTHMS.filter((r) => {
+        return (RHYTHMS.filter((r) => {
           const matchesAcuity = state.acuityFilter === "all" || r.acuity === state.acuityFilter;
           const matchesQuery = !q || r.name.toLowerCase().includes(q) || r.category.toLowerCase().includes(q);
           return matchesAcuity && matchesQuery;
@@ -3467,6 +3722,56 @@
 
           return a.name.localeCompare(b.name);
         });
+      }
+
+      function selectSimulatorRhythm(r) {
+        if (!r) return;
+        state.simRhythmId = r.id;
+        state.simHR = r.defaultHR;
+        state.sweepTime = 0;
+        state.lastFrameTs = null;
+        syncHRSlider(r);
+        renderRhythmSidebar();
+        renderReferenceCard(r.id);
+        renderECG();
+        const activeBtn = el["rhythm-list"].querySelector(".rhythm-btn.active");
+        if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+          activeBtn.scrollIntoView({ block: "nearest" });
+        }
+      }
+
+      function clearSidebarFilters() {
+        state.searchQuery = "";
+        state.acuityFilter = "all";
+        el["rhythm-search"].value = "";
+        el["acuity-filter-bar"].querySelectorAll(".acuity-filter-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.acuity === "all");
+        });
+        renderRhythmSidebar();
+      }
+
+      function renderRhythmSidebar() {
+        const list = el["rhythm-list"];
+        const q = state.searchQuery.trim().toLowerCase();
+        if (el["rhythm-search-clear"]) {
+          el["rhythm-search-clear"].classList.toggle("hidden", !q);
+        }
+        list.innerHTML = "";
+
+        const filtered = getFilteredSortedRhythms();
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "rhythm-empty-state";
+          empty.innerHTML = '<span>No rhythms match your filters.</span>';
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "btn btn-xs btn-primary";
+          clearBtn.textContent = "Clear filters";
+          clearBtn.addEventListener("click", clearSidebarFilters);
+          empty.appendChild(clearBtn);
+          list.appendChild(empty);
+          return;
+        }
 
         const categories = [...new Set(filtered.map((r) => r.category))];
         categories.forEach((cat) => {
@@ -3481,16 +3786,7 @@
             btn.className = "rhythm-btn" + (r.id === state.simRhythmId ? " active" : "");
             btn.innerHTML = '<span class="acuity-dot ' + r.acuity + '"></span><span class="rhythm-btn-name">' + r.name + '</span>';
             btn.title = r.name;
-            btn.addEventListener("click", () => {
-              state.simRhythmId = r.id;
-              state.simHR = r.defaultHR;
-              state.sweepTime = 0;
-              state.lastFrameTs = null;
-              syncHRSlider(r);
-              renderRhythmSidebar();
-              renderReferenceCard(r.id);
-              renderECG();
-            });
+            btn.addEventListener("click", () => selectSimulatorRhythm(r));
             list.appendChild(btn);
           });
         });
@@ -3539,16 +3835,21 @@
 
         const iv = computeIntervals(id, state.simHR);
         const intMap = [
-          ["RR", el["ref-int-rr"], iv.rr],
-          ["PP", el["ref-int-pp"], iv.pp],
-          ["PR", el["ref-int-pr"], iv.pr],
-          ["QRS", el["ref-int-qrs"], iv.qrs],
-          ["QT", el["ref-int-qt"], iv.qt],
-          ["QTc", el["ref-int-qtc"], iv.qtc]
+          ["RR", el["ref-int-rr"], el["ref-delta-rr"], iv.rr],
+          ["PP", el["ref-int-pp"], el["ref-delta-pp"], iv.pp],
+          ["PR", el["ref-int-pr"], el["ref-delta-pr"], iv.pr],
+          ["QRS", el["ref-int-qrs"], el["ref-delta-qrs"], iv.qrs],
+          ["QT", el["ref-int-qt"], el["ref-delta-qt"], iv.qt],
+          ["QTc", el["ref-int-qtc"], el["ref-delta-qtc"], iv.qtc]
         ];
-        intMap.forEach(([key, valNode, val]) => {
+        intMap.forEach(([key, valNode, deltaNode, val]) => {
           setTextCached(valNode, val);
           valNode.classList.toggle("is-abnormal", isIntervalAbnormal(key, val));
+          if (deltaNode) {
+            const d = getIntervalDelta(key, val);
+            setTextCached(deltaNode, d.sym);
+            deltaNode.classList.toggle("is-abnormal", d.abn);
+          }
         });
 
         renderTreatmentOptions(r);
@@ -3654,7 +3955,7 @@
           btn.type = "button";
           btn.className = "hard-opt-btn";
           btn.dataset.id = r.id;
-          btn.textContent = r.name;
+          btn.innerHTML = '<span>' + r.name + '</span><span class="hard-opt-cat">' + r.category + '</span>';
           btn.disabled = state.quizAnswered;
           btn.addEventListener("click", () => handleAnswer(r.id));
           el["hard-list"].appendChild(btn);
@@ -3862,7 +4163,10 @@
         if (el["btn-grid"]) {
           el["btn-grid"].setAttribute("aria-label", isPaper ? "Theme: Light (Pink Paper)" : "Theme: Dark (Phosphor)");
           el["btn-grid"].setAttribute("title", isPaper ? "Switch to Dark Mode (G)" : "Switch to Light Mode (G)");
-          el["btn-grid"].classList.toggle("btn-active-cyan", isPaper);
+          el["btn-grid"].classList.toggle("is-on", isPaper);
+        }
+        if (el["tools-grid-status"]) {
+          setTextCached(el["tools-grid-status"], isPaper ? "Light" : "Dark");
         }
         if (el["grid-icon"]) {
           el["grid-icon"].innerHTML = isPaper
@@ -3920,6 +4224,15 @@
         el["tab-quiz"].addEventListener("click", () => setMode("quiz"));
         el["tab-idle"].addEventListener("click", () => setMode("idle"));
         el["btn-pause"].addEventListener("click", togglePause);
+        el["btn-tools"].addEventListener("click", (e) => {
+          e.stopPropagation();
+          setToolsPopoverOpen(!state.toolsOpen);
+        });
+        document.addEventListener("click", (e) => {
+          if (state.toolsOpen && !e.target.closest(".tools-wrap")) {
+            setToolsPopoverOpen(false);
+          }
+        });
         el["btn-sound"].addEventListener("click", toggleSound);
         el["btn-grid"].addEventListener("click", toggleGridTheme);
 
@@ -3935,43 +4248,36 @@
         });
         el["acuity-filter-bar"].querySelectorAll(".acuity-filter-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
+            el["acuity-filter-bar"].querySelectorAll(".acuity-filter-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
             state.acuityFilter = btn.dataset.acuity || "all";
-            el["acuity-filter-bar"].querySelectorAll(".acuity-filter-btn").forEach((b) => {
-              b.classList.toggle("active", b === btn);
-            });
             renderRhythmSidebar();
           });
         });
 
+        el["btn-idle-prev"].addEventListener("click", () => {
+          if (state.mode !== "idle") return;
+          pickPrevIdleRhythm();
+        });
+        el["btn-idle-next"].addEventListener("click", () => {
+          if (state.mode !== "idle") return;
+          pickNextIdleRhythm(false);
+        });
         el["btn-idle-clean"].addEventListener("click", () => {
           state.idleCleanTrace = !state.idleCleanTrace;
-          el["btn-idle-clean"].setAttribute("aria-pressed", String(state.idleCleanTrace));
           el["btn-idle-clean"].classList.toggle("btn-active-cyan", state.idleCleanTrace);
-          el["idle-reel-strip"].classList.toggle("is-clean-hidden", state.idleCleanTrace);
-        });
-
-        el["btn-toggle-fb-choices"].addEventListener("click", () => {
-          state.quizBreakdownExpanded = !state.quizBreakdownExpanded;
-          el["fb-choices"].classList.toggle("hidden", !state.quizBreakdownExpanded);
-          el["btn-toggle-fb-choices"].setAttribute("aria-expanded", String(state.quizBreakdownExpanded));
-          setTextCached(
-            el["btn-toggle-fb-choices"],
-            state.quizBreakdownExpanded ? "Hide Option Breakdown" : "Show Option Breakdown"
-          );
-        });
-
-        el["hard-search"].addEventListener("input", (e) => {
-          state.hardSearchQuery = e.target.value || "";
-          renderHardPickerList();
+          el["btn-idle-clean"].setAttribute("aria-pressed", String(state.idleCleanTrace));
+          el["idle-reel-strip"].classList.toggle("is-clean-hidden", state.mode === "idle" && state.idleCleanTrace);
+          setTextCached(el["btn-idle-clean"], state.idleCleanTrace ? "Show Cards" : "Clean Trace");
+          renderECG();
         });
 
         el["hr-slider"].addEventListener("input", (e) => {
-          state.simHR = parseInt(e.target.value, 10) || 72;
+          state.simHR = Number(e.target.value);
           setTextCached(el["hr-slider-val"], state.simHR + " BPM");
           renderReferenceCard(state.simRhythmId);
           renderECG();
         });
-
         el["btn-hr-reset"].addEventListener("click", () => {
           const r = RHYTHM_MAP[state.simRhythmId];
           if (!r || !r.hrAdjustable) return;
@@ -3983,18 +4289,34 @@
 
         el["btn-calipers"].addEventListener("click", () => {
           state.showCalipers = !state.showCalipers;
-          if (state.showCalipers && !state.isPaused) {
+          if (state.showCalipers) {
             state.isPaused = true;
-            state.lastFrameTs = null;
-            stopFlatlineTone();
             updatePauseUI();
+            el["btn-calipers"].setAttribute("aria-label", "Calipers On");
+            el["btn-calipers"].setAttribute("aria-checked", "true");
+            el["btn-calipers"].classList.add("is-on");
+            if (el["tools-calipers-status"]) setTextCached(el["tools-calipers-status"], "On");
+            el["caliper-inline"].classList.remove("hidden");
+            el["monitor-bezel"].classList.toggle("caliper-grab", state.caliperLocked);
+            el["monitor-bezel"].classList.toggle("caliper-cursor", !state.caliperLocked);
+          } else {
+            state.caliperLocked = false;
+            state.marchOut = false;
+            el["btn-caliper-lock"].classList.remove("btn-active-amber");
+            el["btn-caliper-march"].classList.remove("btn-active-cyan");
+            setTextCached(el["caliper-march-label"], "March Out: Off");
+            setTextCached(el["caliper-lock-label"], "Lock");
+            el["caliper-lock-icon"].innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+            el["btn-calipers"].setAttribute("aria-label", "Calipers Off");
+            el["btn-calipers"].setAttribute("aria-checked", "false");
+            el["btn-calipers"].classList.remove("is-on");
+            if (el["tools-calipers-status"]) setTextCached(el["tools-calipers-status"], "Off");
+            el["caliper-inline"].classList.add("hidden");
+            el["monitor-bezel"].classList.remove("caliper-cursor", "caliper-grab", "caliper-grabbing");
           }
-          el["btn-calipers"].setAttribute("aria-label", state.showCalipers ? "Calipers On" : "Calipers Off");
-          el["btn-calipers"].classList.toggle("btn-active-cyan", state.showCalipers);
-          el["caliper-inline"].classList.toggle("hidden", !state.showCalipers);
+          el["btn-tools"].classList.toggle("btn-active-cyan", state.toolsOpen || state.showCalipers || state.soundEnabled);
           syncCaliperPearlLayout();
-          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers && !state.caliperLocked);
-          el["monitor-bezel"].classList.toggle("caliper-grab", state.showCalipers && state.caliperLocked);
+          requestAnimationFrame(syncPearlTicker);
           renderECG();
         });
 
@@ -4005,8 +4327,10 @@
           el["caliper-lock-icon"].innerHTML = state.caliperLocked
             ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>'
             : '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
-          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers && !state.caliperLocked);
-          el["monitor-bezel"].classList.toggle("caliper-grab", state.showCalipers && state.caliperLocked);
+          if (state.showCalipers) {
+            el["monitor-bezel"].classList.toggle("caliper-grab", state.caliperLocked);
+            el["monitor-bezel"].classList.toggle("caliper-cursor", !state.caliperLocked);
+          }
           renderECG();
         });
 
@@ -4021,164 +4345,191 @@
           state.caliperA = 0.25;
           state.caliperB = 0.42;
           state.caliperLocked = false;
+          state.marchOut = false;
           el["btn-caliper-lock"].classList.remove("btn-active-amber");
+          el["btn-caliper-march"].classList.remove("btn-active-cyan");
+          setTextCached(el["caliper-march-label"], "March Out: Off");
           setTextCached(el["caliper-lock-label"], "Lock");
           el["caliper-lock-icon"].innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
-          el["monitor-bezel"].classList.toggle("caliper-cursor", state.showCalipers);
-          el["monitor-bezel"].classList.remove("caliper-grab");
           renderECG();
         });
 
-        const bezel = el["monitor-bezel"];
-        const getFracFromClientX = (clientX) => {
-          const rect = bezel.getBoundingClientRect();
-          return Math.max(0.02, Math.min(0.98, (clientX - rect.left) / Math.max(1, rect.width)));
-        };
-
-        bezel.addEventListener("pointerdown", (e) => {
+        el["monitor-bezel"].addEventListener("pointerdown", (e) => {
           if (!state.showCalipers) return;
-          const frac = getFracFromClientX(e.clientX);
-          state.dragStartFrac = frac;
-          state.dragStartA = state.caliperA;
-          state.dragStartB = state.caliperB;
+          if (e.target.closest("#heart-mini-widget")) return;
+          const rect = el["monitor-bezel"].getBoundingClientRect();
+          const frac = Math.max(0.01, Math.min(0.99, (e.clientX - rect.left) / rect.width));
           if (state.caliperLocked) {
             state.draggingCaliper = "both";
+            state.dragStartFrac = frac;
+            state.dragStartA = state.caliperA;
+            state.dragStartB = state.caliperB;
+            el["monitor-bezel"].classList.add("caliper-grabbing");
           } else {
-            const dA = Math.abs(frac - state.caliperA);
-            const dB = Math.abs(frac - state.caliperB);
-            state.draggingCaliper = dA <= dB ? "A" : "B";
-            if (state.draggingCaliper === "A") state.caliperA = frac;
-            else state.caliperB = frac;
+            state.draggingCaliper = Math.abs(frac - state.caliperA) <= Math.abs(frac - state.caliperB) ? "A" : "B";
+            if (state.draggingCaliper === "A") state.caliperA = frac; else state.caliperB = frac;
           }
-          bezel.setPointerCapture(e.pointerId);
-          bezel.classList.add("caliper-grabbing");
-          if (el["sim-pearl-track"]) el["sim-pearl-track"].classList.add("is-dragging-paused");
+          el["monitor-bezel"].setPointerCapture(e.pointerId);
+          el["heart-mini-widget"].classList.add("is-caliper-dragging");
           renderECG();
         });
 
-        bezel.addEventListener("pointermove", (e) => {
+        el["monitor-bezel"].addEventListener("pointermove", (e) => {
           if (!state.showCalipers || !state.draggingCaliper) return;
-          const frac = getFracFromClientX(e.clientX);
-          if (state.draggingCaliper === "A") {
-            state.caliperA = frac;
-          } else if (state.draggingCaliper === "B") {
-            state.caliperB = frac;
-          } else if (state.draggingCaliper === "both") {
+          const rect = el["monitor-bezel"].getBoundingClientRect();
+          const frac = Math.max(0.01, Math.min(0.99, (e.clientX - rect.left) / rect.width));
+          if (state.draggingCaliper === "both") {
+            const span = Math.abs(state.dragStartB - state.dragStartA);
             const delta = frac - state.dragStartFrac;
-            const span = state.dragStartB - state.dragStartA;
-            let nextA = state.dragStartA + delta;
-            let nextB = nextA + span;
-            if (nextA < 0.02) { nextA = 0.02; nextB = nextA + span; }
-            if (nextB > 0.98) { nextB = 0.98; nextA = nextB - span; }
-            state.caliperA = Math.max(0.02, Math.min(0.98, nextA));
-            state.caliperB = Math.max(0.02, Math.min(0.98, nextB));
+            let newA = state.dragStartA + delta;
+            let newB = state.dragStartB + delta;
+            const minV = Math.min(newA, newB);
+            const maxV = Math.max(newA, newB);
+            if (minV < 0.01) {
+              if (newA <= newB) { newA = 0.01; newB = 0.01 + span; }
+              else { newB = 0.01; newA = 0.01 + span; }
+            } else if (maxV > 0.99) {
+              if (newA >= newB) { newA = 0.99; newB = 0.99 - span; }
+              else { newB = 0.99; newA = 0.99 - span; }
+            }
+            state.caliperA = newA;
+            state.caliperB = newB;
+          } else {
+            if (state.draggingCaliper === "A") state.caliperA = frac; else state.caliperB = frac;
           }
           renderECG();
         });
 
         const endDrag = () => {
           state.draggingCaliper = null;
-          bezel.classList.remove("caliper-grabbing");
-          if (el["sim-pearl-track"]) el["sim-pearl-track"].classList.remove("is-dragging-paused");
+          el["monitor-bezel"].classList.remove("caliper-grabbing");
+          el["heart-mini-widget"].classList.remove("is-caliper-dragging");
         };
-        bezel.addEventListener("pointerup", endDrag);
-        bezel.addEventListener("pointercancel", endDrag);
+        el["monitor-bezel"].addEventListener("pointerup", endDrag);
+        el["monitor-bezel"].addEventListener("pointercancel", endDrag);
 
         el["diff-grid"].querySelectorAll(".diff-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            state.quizDifficulty = btn.dataset.diff || "normal";
-            el["diff-grid"].querySelectorAll(".diff-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            el["diff-grid"].querySelectorAll(".diff-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.quizDifficulty = btn.dataset.diff;
             updateHardLayoutClass();
           });
         });
 
         el["len-grid"].querySelectorAll(".len-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const raw = btn.dataset.len;
-            state.quizLength = raw === "endless" ? "endless" : parseInt(raw, 10);
-            el["len-grid"].querySelectorAll(".len-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            el["len-grid"].querySelectorAll(".len-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.quizLength = btn.dataset.len === "endless" ? "endless" : Number(btn.dataset.len);
           });
         });
 
+        el["hard-search"].addEventListener("input", (e) => {
+          state.hardSearchQuery = e.target.value || "";
+          renderHardPickerList();
+        });
+
         el["btn-start-quiz"].addEventListener("click", startQuiz);
+        el["btn-restart-quiz"].addEventListener("click", startQuiz);
         el["btn-end-quiz"].addEventListener("click", showSummary);
         el["btn-next-q"].addEventListener("click", () => {
           state.quizIndex += 1;
           loadQuestion();
         });
-        el["btn-restart-quiz"].addEventListener("click", startQuiz);
-        el["btn-back-sim"].addEventListener("click", () => setMode("simulator"));
+        el["btn-toggle-fb-choices"].addEventListener("click", () => {
+          state.quizBreakdownExpanded = !state.quizBreakdownExpanded;
+          el["fb-choices"].classList.toggle("hidden", !state.quizBreakdownExpanded);
+          el["btn-toggle-fb-choices"].setAttribute("aria-expanded", String(state.quizBreakdownExpanded));
+          setTextCached(el["btn-toggle-fb-choices"], state.quizBreakdownExpanded ? "Hide Option Breakdown" : "Show Option Breakdown");
+        });
+        el["btn-back-sim"].addEventListener("click", () => {
+          state.quizPhase = "setup";
+          el["quiz-active"].classList.add("hidden");
+          el["quiz-summary"].classList.add("hidden");
+          el["quiz-setup"].classList.remove("hidden");
+          setMode("simulator");
+        });
 
-        bindIntervalPopoverEvents();
-
-        window.addEventListener("keydown", (e) => {
-          const tag = e.target && e.target.tagName;
-          if (tag === "INPUT" || tag === "TEXTAREA") return;
-          if (e.code === "Space") { e.preventDefault(); togglePause(); }
-          else if (e.key === "g" || e.key === "G") { toggleGridTheme(); }
-          else if (e.key === "Escape") { clearIntervalPin(); }
-          else if (state.mode === "quiz" && state.quizPhase === "active" && state.quizDifficulty === "normal" && !state.quizAnswered) {
-            const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3 };
-            if (Object.prototype.hasOwnProperty.call(map, e.key)) {
-              const opt = state.currentOptions[map[e.key]];
-              if (opt) handleAnswer(opt);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && state.toolsOpen) {
+            setToolsPopoverOpen(false);
+            return;
+          }
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+          if (e.key === "/" && state.mode === "simulator") {
+            e.preventDefault();
+            el["rhythm-search"].focus();
+            el["rhythm-search"].select();
+            return;
+          }
+          if ((e.key === "ArrowDown" || e.key === "ArrowUp") && state.mode === "simulator") {
+            const visible = getFilteredSortedRhythms();
+            if (visible.length > 0) {
+              e.preventDefault();
+              const currIdx = visible.findIndex((r) => r.id === state.simRhythmId);
+              const nextIdx = e.key === "ArrowDown"
+                ? (currIdx + 1) % visible.length
+                : (currIdx - 1 + visible.length) % visible.length;
+              selectSimulatorRhythm(visible[nextIdx]);
             }
+            return;
+          }
+          if (state.mode === "quiz" && state.quizPhase === "active" && state.quizAnswered && (e.key === "Enter" || e.code === "Space")) {
+            e.preventDefault();
+            state.quizIndex += 1;
+            loadQuestion();
+            return;
+          }
+          if (e.code === "Space") { e.preventDefault(); togglePause(); return; }
+          if (e.key === "g" || e.key === "G") { toggleGridTheme(); return; }
+          if (state.mode === "quiz" && state.quizPhase === "active" && !state.quizAnswered && state.quizDifficulty === "normal") {
+            const idx = ["a", "b", "c", "d"].indexOf(e.key.toLowerCase());
+            if (idx !== -1 && state.currentOptions[idx]) handleAnswer(state.currentOptions[idx]);
           }
         });
 
         document.addEventListener("visibilitychange", () => {
-          state.lastFrameTs = null;
-          if (document.hidden) {
-            stopFlatlineTone();
-          } else {
-            scheduleLoop();
-          }
+          if (document.hidden) stopFlatlineTone();
+          else { state.lastFrameTs = null; scheduleLoop(); }
         });
 
         window.addEventListener("resize", () => {
-          renderECG();
-          syncPearlTicker();
+          gridCacheKey = "";
           if (state.pinnedIntervalKey) {
-            const card = document.querySelector('.int-card[data-int-key="' + state.pinnedIntervalKey + '"]');
-            if (card) showIntervalPopover(state.pinnedIntervalKey, "Pinned", card);
+            const pinnedCard = document.querySelector('.int-card[data-int-key="' + state.pinnedIntervalKey + '"]');
+            if (pinnedCard) showIntervalPopover(state.pinnedIntervalKey, "Pinned", pinnedCard);
           }
-        });
-      }
-
-      function init() {
-        try {
-          cacheDOM();
-          setTextCached(el["sidebar-version"], APP_VERSION);
-          setTextCached(el["idle-version"], APP_VERSION);
-          try {
-            const savedTheme = localStorage.getItem("nairu_ecg_grid_theme");
-            if (savedTheme === "paper" || savedTheme === "dark") {
-              state.gridTheme = savedTheme;
-            }
-          } catch (e) {}
-          updateGridThemeUI();
-          updateSoundIcon();
-          updatePauseUI();
-          syncTreatmentSectionVisibility();
-          syncCaliperPearlLayout();
-
-          const initialRhythm = RHYTHM_MAP[state.simRhythmId];
-          syncHRSlider(initialRhythm);
-          renderRhythmSidebar();
-          renderReferenceCard(state.simRhythmId);
-          bindEvents();
+          requestAnimationFrame(syncPearlTicker);
           renderECG();
-          scheduleLoop();
-        } catch (err) {
-          console.error("Nairu ECG init error:", err);
-        }
+        });
+
+        bindIntervalPopoverEvents();
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init, { once: true });
-      } else {
-        init();
+      /* =========================================================
+       * 11. BOOT
+       * ========================================================= */
+      function init() {
+        cacheDOM();
+        try {
+          const savedTheme = localStorage.getItem("nairu_ecg_grid_theme");
+          if (savedTheme === "dark" || savedTheme === "paper") state.gridTheme = savedTheme;
+        } catch (e) {}
+        updateGridThemeUI();
+        setTextCached(el["sidebar-version"], APP_VERSION);
+        setTextCached(el["idle-version"], APP_VERSION);
+        bindEvents();
+        renderRhythmSidebar();
+        syncHRSlider(RHYTHM_MAP[state.simRhythmId]);
+        renderReferenceCard(state.simRhythmId);
+        updatePauseUI();
+        updateSoundIcon();
+        renderECG();
+        scheduleLoop();
       }
+
+      init();
     })();
   </script>
 </body>
