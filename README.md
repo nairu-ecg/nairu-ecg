@@ -9,13 +9,21 @@ Interactive Lead II Monitor: Real-time synthesized waveforms with dark phosphor 
 3D Conduction Model: A compact floating heart widget synchronized to the active rhythm and conduction timing.
 Clinical Reference Rail: Computed intervals with hover/click adult normal-range popovers, key characteristics, clinical pearls, and AHA/ACLS treatment cards.
 Quiz Mode & Idle Reel: Normal (4-choice) and Hard (all-35-rhythm) quiz sessions with session summaries, plus an ambient Idle mode that cycles through rhythms with a countdown ring.
-Version Bump: v1.0.1 → v1.1.0 (Minor release — backward-compatible UI polish and workflow upgrades)
 
-Summary of Changes
-
-Topbar Ergonomics: Added a hairline divider separating Strip Tools (Pause, Calipers) from Display & Audio (Sound, Theme).
-Sidebar Search & Filtering: Removed the "Clinical Rhythms" title and 35 counter, centered the search input, added a clear (×) button when filtered, and added All / Normal / Caution / Lethal acuity filter pills.
-Control Bar & Caliper Priority: Anchored the active Clinical Pearl as a bezel pill when calipers are active, paused the pearl marquee while dragging calipers, and kept caliper telemetry prominent.
-Quiz Feedback Ergonomics: Made the per-option breakdown collapsible (Show Option Breakdown / Hide Option Breakdown) so Next Question remains immediately accessible.
-Idle Mode Restraint: Added a Clean Trace toggle to hide the 6-cell characteristics strip for calmer ambient viewing.
-Version Watermark: Updated APP_VERSION to v1.1.0 (and synced the build metadata tag and sidebar/Idle watermarks).
+Changelog — v1.2.0 (2026-12-27)
+Added
+• Top-bar Tools popover consolidating Calipers, Sound, and Grid/Theme toggles to keep the 48px header uncluttered on narrower macOS/split-screen windows.
+• Keyboard-first rhythm navigation: / focuses the sidebar search bar, and ↑ / ↓ step through the visible rhythm list.
+• Empty-state filter reset in the left sidebar when a search query + acuity filter returns no matches.
+• Sticky right-rail header in Simulator mode so the rhythm title and acuity badge stay anchored while scrolling Intervals, Key Characteristics, and AHA/ACLS cards.
+• Inline interval delta indicators (↑, ↓, ✓) and pinned normal-range subtitles inside the 2×3 interval grid.
+• Idle Mode Prev / Next (‹ / ›) controls next to the 30s countdown ring.
+• Quiz Mode keyboard advancement (Enter / Space to advance to the next question once answered).
+• 3D mini heart conduction tooltip and automatic fade while dragging calipers so the strip stays unobstructed.
+Changed
+• Hard Mode rhythm picker expanded from 3 tight columns to a more readable 2-column grid with taller hit targets to prevent truncation on long AV-block names.
+• Version bumped from v1.1.0 to v1.2.0.
+Fixed
+• Restored missing top-bar Mode Switcher (Simulator, Quiz Mode, Idle) and live BPM badge markup.
+• Restored togglePause, updatePauseUI, syncHRSlider, updateIdleReelContent, and acuity filter button bindings.
+• Removed the duplicate toggleSound definition so the Tools popover active indicator stays cleanly in sync.
